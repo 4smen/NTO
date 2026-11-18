@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -13,8 +14,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform moveAnimation;
     [SerializeField] private LayerMask walkableLayer;
 
-    [SerializeField] private float moveSpeed;
-    [SerializeField] private float angularSpeed;
+    [SerializeField] private float minDistBetweenDestinations = 2f;
 
     public bool canClick = true;
 
@@ -32,25 +32,6 @@ public class PlayerMovement : MonoBehaviour
     {
         clickAction.action.performed -= Move;
         clickAction.action.Disable();
-    }
-
-    void Start()
-    {
-        SetSpeed(moveSpeed);
-        agent.updateRotation = false;
-    }
-
-    void Update()
-    {
-        if (agent.pathPending || !agent.hasPath) return;
-
-        Vector3 dir = agent.desiredVelocity;
-        dir.y = 0f;
-        if (dir.sqrMagnitude < 0.01f) return;
-
-        Quaternion targetRot = Quaternion.LookRotation(dir);
-        agent.transform.rotation = Quaternion.RotateTowards(
-            agent.transform.rotation, targetRot, angularSpeed * Time.deltaTime);
     }
 
     void Move(InputAction.CallbackContext context)
@@ -73,14 +54,10 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    public void SetSpeed(float newSpeed)
-    {
-        agent.speed = newSpeed;
-    }
-
     public void SetDestination(RaycastHit hit)
     {
-        agent.velocity = Vector3.zero;
+        if (Vector3.Distance(agent.destination, hit.point) >= minDistBetweenDestinations) agent.velocity = Vector3.zero;
+
         agent.destination = hit.point;
 
         //поворот
@@ -89,7 +66,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (direction.sqrMagnitude >= 0.0001f) agent.transform.rotation = Quaternion.LookRotation(direction);
 
-        OnDestinationChangeCallback.Invoke(hit);
+        OnDestinationChangeCallback?.Invoke(hit);
     }
 
     IEnumerator ClickTimer()
