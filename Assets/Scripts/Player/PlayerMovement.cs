@@ -56,15 +56,15 @@ public class PlayerMovement : MonoBehaviour
 
     public void SetDestination(RaycastHit hit)
     {
-        if (Vector3.Distance(agent.destination, hit.point) >= minDistBetweenDestinations) agent.velocity = Vector3.zero;
+        //if (Vector3.Distance(agent.destination, hit.point) >= minDistBetweenDestinations) agent.velocity = Vector3.zero;
 
         agent.destination = hit.point;
 
-        //поворот
-        Vector3 direction = hit.point - agent.transform.position;
-        direction.y = 0f;
+        ////поворот
+        //Vector3 direction = hit.point - agent.transform.position;
+        //direction.y = 0f;
 
-        if (direction.sqrMagnitude >= 0.0001f) agent.transform.rotation = Quaternion.LookRotation(direction);
+        //if (direction.sqrMagnitude >= 0.0001f) agent.transform.rotation = Quaternion.LookRotation(direction);
 
         OnDestinationChangeCallback?.Invoke(hit);
     }
