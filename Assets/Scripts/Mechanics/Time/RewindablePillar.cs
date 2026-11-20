@@ -35,6 +35,7 @@ public class RewindablePillar : Rewindable
     public override bool Restore(RewindState past)
     {
         pillar.RestoreFromRewind(past.height, past.elevatorAtTop);
+        pillar.UpdateTypeAnimations(pillar.currentType);
         return true;
     }
 }

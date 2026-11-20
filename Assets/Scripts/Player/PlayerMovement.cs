@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     Pillar currentTile;
     public bool canClick = true;
 
-    public InputActionReference clickAction;
+    [SerializeField] private InputActionReference clickAction;
     public static event Action<RaycastHit> OnDestinationChangeCallback;
 
     //создаём ссылки
