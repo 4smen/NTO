@@ -1,39 +1,53 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 
 public class Pillar : MonoBehaviour
 {
     [SerializeField] private PillarSO pillarSO;
 
     [SerializeField] private MeshRenderer[] markers;
+    [SerializeField] private Transform rotatableContent;
 
     [SerializeField] private float markerChangeDelay = 0.4f;
 
     public Vector3 extendDirection = Vector3.up;
+    [SerializeField] private Vector3 rotationAxis = Vector3.up;
     public float cellSize = 1f;
     [SerializeField] private float moveSpeed = 3f;
+    [SerializeField] private float rotationSpeed = 180f; //градусы в секунду
     [SerializeField] private float anticipationDepth = 0.12f;
     [SerializeField] private float anticipationTime = 0.12f;
 
-    [SerializeField] private LineRenderer laserBeam;
+    [SerializeField] private LineRenderer laserRenderer;
+    [SerializeField] private Transform laserOrigin;
+    [SerializeField] private float maxLaserDistance = 10f;
+    [SerializeField] private LayerMask laserHitLayers;
+    [SerializeField] private Transform receiverFront;
+    [SerializeField] private float maxReceiveAngle = 30f;
 
-    public Base.PillarType CurrentType => pillarSO != null ? pillarSO.type : Base.PillarType.None;
-    public bool isActive { get; private set; }
+    [SerializeField] private Animator animator;
+
+    public Base.PillarType currentType => pillarSO != null ? pillarSO.type : Base.PillarType.None;
+    public bool isActive;
     public Vector2Int GridCoord { get; private set; }
 
-    [SerializeField] private LayerMask pressureLayer;
-    [SerializeField] private Vector3 detectionOffset = new Vector3(0f, 0.6f, 0f);
-    [SerializeField] private Vector3 detectionHalfExtents = new Vector3(0.4f, 0.2f, 0.4f);
-
     Vector3 baseLocalPos;
-    int currentHeightCells;
+    Pillar currentHitReceiver;
+    public int currentHeightCells;
+    public bool elevatorAtTop;
+    int weightsCount = 0;
     int inactiveHeightCells;
     int activeHeightCells;
-    bool elevatorAtTop;
+
     Coroutine moveRoutine;
+    Coroutine rotateRoutine;
     Coroutine markerRoutine;
+
 
     public event Action<bool> OnActivationChangedCallback;
     public static event Action OnMovedCallback;
@@ -51,26 +65,51 @@ public class Pillar : MonoBehaviour
             var values = Enum.GetValues(typeof(Base.PillarType));
             ChangeState((Base.PillarType)values.GetValue(UnityEngine.Random.Range(0, 9)));
         }
+
+        if (currentType == Base.PillarType.LaserSender && isActive)
+        {
+            UpdateLaserRaycast();
+        }
+        else if (currentHitReceiver != null)
+        {
+            currentHitReceiver.SetActiveState(false);
+            currentHitReceiver = null;
+        }
     }
 
-    void FixedUpdate()
+    //void FixedUpdate()
+    //{
+    //    if (CurrentType != Base.PillarType.Button) return;
+
+    //    Vector3 checkCenter = transform.TransformPoint(detectionOffset);
+
+    //    bool hasWeightOnTop = Physics.CheckBox(
+    //        checkCenter,
+    //        detectionHalfExtents,
+    //        transform.rotation,
+    //        pressureLayer,
+    //        QueryTriggerInteraction.Ignore
+    //    );
+
+    //    if (isActive != hasWeightOnTop)
+    //    {
+    //        SetActiveState(hasWeightOnTop);
+    //    }
+    //}
+
+    public void AddWeight(Transform player)
     {
-        if (CurrentType != Base.PillarType.Button) return;
+        print("оооо зашли");
+        weightsCount++;
+        if (currentType == Base.PillarType.Button) SetActiveState(weightsCount > 0);
+        OnPlayerStepOn(player);
+    }
 
-        Vector3 checkCenter = transform.TransformPoint(detectionOffset);
-
-        bool hasWeightOnTop = Physics.CheckBox(
-            checkCenter,
-            detectionHalfExtents,
-            transform.rotation,
-            pressureLayer,
-            QueryTriggerInteraction.Ignore
-        );
-
-        if (isActive != hasWeightOnTop)
-        {
-            SetActiveState(hasWeightOnTop);
-        }
+    public void RemoveWeight()
+    {
+        print("оооо вышли");
+        weightsCount = Mathf.Max(0, weightsCount - 1);
+        if (currentType == Base.PillarType.Button) SetActiveState(weightsCount > 0);
     }
 
 
@@ -80,18 +119,22 @@ public class Pillar : MonoBehaviour
         print($"жестоко проинициализировали {name}");
     }
 
-    public void ConfigureForLevel(Base.PillarType newType, int baseHeight, int targetActiveHeight, bool startActive = false)
+    public void ConfigureForLevel(Base.PillarType newType, int baseHeight, int targetActiveHeight, int rotation = 0, bool startActive = false)
     {
         inactiveHeightCells = baseHeight;
         activeHeightCells = targetActiveHeight;
         isActive = startActive;
         elevatorAtTop = false;
+        weightsCount = 0;
 
         ChangeState(newType);
 
         int initialHeight = isActive ? activeHeightCells : inactiveHeightCells;
         MoveToHeight(initialHeight, instant: false);
-        //UpdateLaserState();
+        RotateToQuaternion(rotation, instant: false);
+
+        UpdateLaserState();
+
         print($"жестоко проконфигурировали {name}: поменяли тип на {newType}");
     }
 
@@ -99,6 +142,8 @@ public class Pillar : MonoBehaviour
     public void ChangeState(Base.PillarType newType)
     {
         pillarSO = Base.Singletone.pillars.Find(v => v.type == newType);
+        UpdateTypeAnimations(newType);
+
         StartCoroutine(UpdateMarkers());
     }
 
@@ -107,40 +152,31 @@ public class Pillar : MonoBehaviour
         if (isActive == active) return;
         isActive = active;
 
-        if (CurrentType == Base.PillarType.Controller)
+        if (currentType == Base.PillarType.Controller)
         {
             MoveToHeight(isActive ? activeHeightCells : inactiveHeightCells);
         }
 
+        UpdateTypeAnimations(currentType);
         UpdateLaserState();
+
         OnActivationChangedCallback?.Invoke(isActive);
     }
 
-    public void ToggleActiveState() => SetActiveState(!isActive);
-
     public void OnPlayerStepOn(Transform player)
     {
-        if (CurrentType == Base.PillarType.Elevator ||
-            CurrentType == Base.PillarType.ElevatorUp ||
-            CurrentType == Base.PillarType.ElevatorDown)
+        if (currentType == Base.PillarType.Elevator)
         {
             elevatorAtTop = !elevatorAtTop;
             int targetHeight = elevatorAtTop ? activeHeightCells : inactiveHeightCells;
             MoveToHeight(targetHeight, carriedPassenger: player);
         }
-        else if (CurrentType == Base.PillarType.Target)
+        else if (currentType == Base.PillarType.Target)
         {
             Base.Singletone.GetComponent<RoomManager>().CompleteCurrentLevel();
         }
     }
 
-    public void Interact()
-    {
-        if (CurrentType == Base.PillarType.Button)
-        {
-            ToggleActiveState();
-        }
-    }
 
     public void MoveToHeight(int heightInCells, bool instant = false, Transform carriedPassenger = null)
     {
@@ -155,11 +191,17 @@ public class Pillar : MonoBehaviour
             return;
         }
 
-        moveRoutine = StartCoroutine(MoveWithAnticipationRoutine(targetPos, carriedPassenger));
+        moveRoutine = StartCoroutine(SmoothMove(targetPos, carriedPassenger));
     }
 
-    private IEnumerator MoveWithAnticipationRoutine(Vector3 targetPos, Transform passenger)
+    IEnumerator SmoothMove(Vector3 targetPos, Transform passenger)
     {
+        if (passenger != null)
+        {
+            passenger.position = new Vector3(transform.position.x, passenger.position.y, transform.position.z);
+            passenger.GetComponent<NavMeshAgent>().enabled = false;
+        }
+
         Vector3 startPos = transform.localPosition;
         Vector3 moveDir = (targetPos - startPos).normalized;
 
@@ -172,7 +214,6 @@ public class Pillar : MonoBehaviour
                 t += Time.deltaTime;
                 Vector3 prevPos = transform.position;
                 transform.localPosition = Vector3.Lerp(startPos, anticipationPos, t / anticipationTime);
-                if (passenger != null) passenger.position += (transform.position - prevPos);
                 yield return null;
             }
         }
@@ -193,7 +234,109 @@ public class Pillar : MonoBehaviour
         }
 
         transform.localPosition = targetPos;
+
         OnMovedCallback?.Invoke();
+
+        if (passenger != null) passenger.GetComponent<NavMeshAgent>().enabled = true;
+    }
+
+    public void RotateToQuaternion(int rotation, bool instant = false)
+    {
+        Quaternion targetQuat = Quaternion.AngleAxis(rotation, rotationAxis.normalized);
+
+        if (rotateRoutine != null) StopCoroutine(rotateRoutine);
+
+        if (instant)
+        {
+            rotatableContent.localRotation = targetQuat;
+            return;
+        }
+
+        rotateRoutine = StartCoroutine(SmoothRotation(targetQuat));
+    }
+
+    IEnumerator SmoothRotation(Quaternion targetQuat)
+    {
+        Quaternion startQuat = rotatableContent.localRotation;
+        float angle = Quaternion.Angle(startQuat, targetQuat);
+
+        if (angle < 0.01f)
+        {
+            rotatableContent.localRotation = targetQuat;
+            yield break;
+        }
+
+        float duration = angle / Mathf.Max(0.01f, rotationSpeed);
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+            rotatableContent.localRotation = Quaternion.Slerp(startQuat, targetQuat, t);
+            yield return null;
+        }
+
+        rotatableContent.localRotation = targetQuat;
+    }
+
+
+    void UpdateLaserRaycast()
+    {
+        Vector3 origin = laserOrigin.position;
+        Vector3 direction = -laserOrigin.up;
+        Vector3 endWorldPoint = new Vector3();
+        float hitDistance = maxLaserDistance;
+        Pillar hitReceiver = null;
+
+        if (Physics.Raycast(origin, direction, out RaycastHit hit, maxLaserDistance, laserHitLayers))
+        {
+            endWorldPoint = hit.point;
+
+            hitDistance = hit.distance;
+            print($"попали в {hit.collider.name}, дистанция: {hit.distance}");
+
+            Pillar targetPillar = hit.collider.GetComponentInParent<Pillar>();
+            if (targetPillar != null && targetPillar.currentType == Base.PillarType.LaserReceiver)
+            {
+                if (targetPillar.CanReceiveLaserFrom(-direction, hit.distance)) hitReceiver = targetPillar;
+            }
+            else if (hit.collider.CompareTag("Player")) print("мабой ты чё показал");
+        }
+        else
+        {
+            endWorldPoint = (origin + direction * maxLaserDistance);
+        }
+
+        laserRenderer.SetPosition(0, laserRenderer.transform.InverseTransformPoint(origin));
+        laserRenderer.SetPosition(1, laserRenderer.transform.InverseTransformPoint(endWorldPoint));
+
+        if (hitReceiver != currentHitReceiver)
+        {
+            if (currentHitReceiver != null) currentHitReceiver.SetActiveState(false);
+            currentHitReceiver = hitReceiver;
+            if (currentHitReceiver != null) currentHitReceiver.SetActiveState(true); //смешно выглядит
+        }
+    }
+
+    public bool CanReceiveLaserFrom(Vector3 incomingDirectionToReceiver, float distance)
+    {
+        if (currentType != Base.PillarType.LaserReceiver) return false;
+        if (distance > maxLaserDistance) return false;
+
+        Vector3 receiverForward = receiverFront != null ? -receiverFront.up : rotatableContent.forward;
+
+        float angle = Vector3.Angle(receiverForward, incomingDirectionToReceiver);
+        return angle <= maxReceiveAngle;
+    }
+
+
+    public Vector3 LocalPosForHeight(int h) =>
+    baseLocalPos + extendDirection.normalized * (h * cellSize);
+
+    public void RestoreFromRewind(int height, bool wasElevatorAtTop, Transform passenger = null)
+    {
+        elevatorAtTop = wasElevatorAtTop;
+        MoveToHeight(height, carriedPassenger: passenger);
     }
 
 
@@ -217,20 +360,15 @@ public class Pillar : MonoBehaviour
         }
     }
 
-    private void UpdateLaserState()
+    void UpdateLaserState()
     {
-        if (laserBeam == null) return;
-        bool showLaser = (CurrentType == Base.PillarType.LaserSender) && isActive;
-        laserBeam.gameObject.SetActive(showLaser);
+        bool showLaser = (currentType == Base.PillarType.LaserSender) && isActive;
+        laserRenderer.gameObject.SetActive(showLaser);
     }
 
-
-    private void OnDrawGizmosSelected()
+    void UpdateTypeAnimations(Base.PillarType newType)
     {
-        if (CurrentType != Base.PillarType.Button) return;
-
-        Gizmos.color = Color.cyan;
-        Gizmos.matrix = Matrix4x4.TRS(transform.TransformPoint(detectionOffset), transform.rotation, Vector3.one);
-        Gizmos.DrawWireCube(Vector3.zero, detectionHalfExtents * 2f);
+        animator.SetInteger("PillarType", (int)newType);
+        animator.SetBool("IsActive", isActive);
     }
 }

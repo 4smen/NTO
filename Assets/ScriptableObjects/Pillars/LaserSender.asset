@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4ea77759df2e6c4aa6fc72685554b87, type: 3}
   m_Name: LaserSender
   m_EditorClassIdentifier: Assembly-CSharp::PillarSO
-  type: 7
+  type: 5
   markersMaterials:
   - {fileID: 2100000, guid: e8c2bd9c11641ea4689f314bdf426142, type: 2}
   - {fileID: 2100000, guid: 0b2372c851796e647b0d5f424fb61594, type: 2}

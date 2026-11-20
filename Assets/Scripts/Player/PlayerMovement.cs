@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float minDistBetweenDestinations = 2f;
 
+    Pillar currentTile;
     public bool canClick = true;
 
     public InputActionReference clickAction;
@@ -32,6 +33,29 @@ public class PlayerMovement : MonoBehaviour
     {
         clickAction.action.performed -= Move;
         clickAction.action.Disable();
+    }
+
+    void Update()
+    {
+        if (Physics.Raycast(transform.position + Vector3.up * 0.2f, Vector3.down, out RaycastHit hit, 1.0f))
+        {
+            Pillar tileUnderFoot = hit.collider.GetComponentInParent<Pillar>();
+
+            if (tileUnderFoot != currentTile)
+            {
+                if (currentTile != null)
+                {
+                    currentTile.RemoveWeight();
+                }
+
+                currentTile = tileUnderFoot;
+
+                if (currentTile != null)
+                {
+                    currentTile.AddWeight(transform);
+                }
+            }
+        }
     }
 
     void Move(InputAction.CallbackContext context)

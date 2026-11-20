@@ -241,6 +241,14 @@ PrefabInstance:
       value: Plitka (11)
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -335,6 +343,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -425,6 +441,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (34)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -498,6 +530,14 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
@@ -577,6 +617,14 @@ PrefabInstance:
       value: Plitka (12)
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -648,6 +696,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -739,6 +803,14 @@ PrefabInstance:
     - target: {fileID: 5175631142518486347, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
@@ -843,6 +915,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -945,6 +1025,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -1029,6 +1117,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (27)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1287,6 +1391,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -1377,6 +1489,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (31)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1450,6 +1578,14 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
@@ -1539,6 +1675,14 @@ PrefabInstance:
     - target: {fileID: 5175631142518486347, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
@@ -1753,6 +1897,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1844,6 +2004,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -1929,6 +2097,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1943,11 +2127,6 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1363220667036926229, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
   m_PrefabInstance: {fileID: 629254200}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &456573867 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
-  m_PrefabInstance: {fileID: 1482756105}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &474054467
 PrefabInstance:
@@ -2008,6 +2187,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2094,6 +2289,14 @@ PrefabInstance:
     - target: {fileID: 5175631142518486347, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
@@ -2198,6 +2401,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -2288,6 +2499,14 @@ PrefabInstance:
       value: Plitka (7)
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -2359,6 +2578,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2447,6 +2682,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -2531,6 +2774,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (33)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2623,6 +2882,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -2703,6 +2970,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (21)
       objectReference: {fileID: 0}
+    - target: {fileID: 3418486974684602599, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8053051181443592778, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: m_Positions.Array.data[0].x
+      value: -2.0137458
+      objectReference: {fileID: 0}
+    - target: {fileID: 8053051181443592778, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: m_Positions.Array.data[0].z
+      value: 4.7727284
+      objectReference: {fileID: 0}
+    - target: {fileID: 8053051181443592778, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: m_Positions.Array.data[1].x
+      value: -2.0137458
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2776,6 +3075,14 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
@@ -2855,6 +3162,14 @@ PrefabInstance:
       value: Plitka
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -2927,6 +3242,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2997,6 +3328,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3017,8 +3364,11 @@ GameObject:
   m_Component:
   - component: {fileID: 668992404}
   - component: {fileID: 668992406}
+  - component: {fileID: 668992408}
   - component: {fileID: 668992405}
   - component: {fileID: 668992407}
+  - component: {fileID: 668992409}
+  - component: {fileID: 668992410}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -3040,6 +3390,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 978844787}
+  - {fileID: 1014344047}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &668992405
@@ -3062,9 +3413,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2
+  m_Height: 2.0893106
   m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: 0.9553447, z: 0}
 --- !u!195 &668992406
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -3107,6 +3458,64 @@ MonoBehaviour:
   minDistBetweenDestinations: 2
   canClick: 1
   clickAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!54 &668992408
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668992401}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &668992409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668992401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948bf559c24a9a447931b24b3e7c4f65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  item: {fileID: 0}
+  pickUpDist: 5
+  pickUpTime: 1
+  pickUpSlot: {fileID: 1014344047}
+  clickAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &668992410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668992401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63e80d825ced41243950179be3b0bdb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RewindablePlayer
+  minDistance: 0.3
+  snapRadius: 1.5
 --- !u!4 &696577678 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1363220667036926229, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
@@ -3198,6 +3607,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -3278,6 +3695,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3347,6 +3780,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3435,6 +3884,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -3471,7 +3928,7 @@ GameObject:
   - component: {fileID: 832575519}
   - component: {fileID: 832575518}
   m_Layer: 0
-  m_Name: Global Volume
+  m_Name: Grayscale
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3502,7 +3959,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 832575517}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3568,6 +4025,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3638,6 +4111,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3714,6 +4203,14 @@ PrefabInstance:
       value: Plitka (8)
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -3785,6 +4282,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3860,6 +4373,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4023,6 +4552,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4109,6 +4654,37 @@ Transform:
   - {fileID: 330585546}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 45, y: -45, z: 0}
+--- !u!1 &1014344046
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1014344047}
+  m_Layer: 6
+  m_Name: ItemSlot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1014344047
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1014344046}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 3.17, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 668992404}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1019074573 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1363220667036926229, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
@@ -4177,6 +4753,14 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
@@ -4251,6 +4835,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4321,6 +4921,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4385,6 +5001,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4455,6 +5087,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4541,6 +5189,14 @@ PrefabInstance:
     - target: {fileID: 5175631142518486347, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
@@ -4632,6 +5288,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3418486974684602599, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4299148464198316852, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -4643,6 +5303,14 @@ PrefabInstance:
     - target: {fileID: 5175631142518486347, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
@@ -4747,6 +5415,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -4837,6 +5513,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4906,6 +5598,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4982,6 +5690,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5051,6 +5775,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5122,6 +5862,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: pillarSO
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5191,6 +5951,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (22)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5270,6 +6046,14 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
@@ -5365,6 +6149,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -5450,6 +6242,14 @@ PrefabInstance:
       value: Plitka (4)
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -5522,6 +6322,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5592,6 +6408,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (35)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5661,6 +6493,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5753,6 +6601,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -5838,6 +6694,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5907,6 +6779,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5997,7 +6885,15 @@ PrefabInstance:
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: laserBeam
       value: 
-      objectReference: {fileID: 1482756112}
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
@@ -6017,126 +6913,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1482756112}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
 --- !u!4 &1482756106 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1363220667036926229, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
   m_PrefabInstance: {fileID: 1482756105}
   m_PrefabAsset: {fileID: 0}
---- !u!120 &1482756112
-LineRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 456573867}
-  m_Enabled: 0
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 0
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 0
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 0}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_Positions:
-  - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 1}
-  m_Parameters:
-    serializedVersion: 3
-    widthMultiplier: 1
-    widthCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    colorGradient:
-      serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 1}
-      key2: {r: 0, g: 0, b: 0, a: 0}
-      key3: {r: 0, g: 0, b: 0, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0, g: 0, b: 0, a: 0}
-      key6: {r: 0, g: 0, b: 0, a: 0}
-      key7: {r: 0, g: 0, b: 0, a: 0}
-      ctime0: 0
-      ctime1: 65535
-      ctime2: 0
-      ctime3: 0
-      ctime4: 0
-      ctime5: 0
-      ctime6: 0
-      ctime7: 0
-      atime0: 0
-      atime1: 65535
-      atime2: 0
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
-      m_Mode: 0
-      m_ColorSpace: -1
-      m_NumColorKeys: 2
-      m_NumAlphaKeys: 2
-    numCornerVertices: 0
-    numCapVertices: 0
-    alignment: 0
-    textureMode: 0
-    textureScale: {x: 1, y: 1}
-    shadowBias: 0.5
-    generateLightingData: 0
-  m_UseWorldSpace: 1
-  m_Loop: 0
-  m_ApplyActiveColorSpace: 1
 --- !u!1001 &1500127097
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6216,6 +6999,14 @@ PrefabInstance:
     - target: {fileID: 5175631142518486347, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
@@ -6313,6 +7104,14 @@ PrefabInstance:
     - target: {fileID: 5175631142518486347, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
@@ -6517,6 +7316,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6592,6 +7407,14 @@ PrefabInstance:
       value: Plitka (5)
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -6664,6 +7487,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6733,6 +7572,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6819,6 +7674,14 @@ PrefabInstance:
     - target: {fileID: 5175631142518486347, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
@@ -6968,6 +7831,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6978,6 +7857,146 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1363220667036926229, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
   m_PrefabInstance: {fileID: 1614912927}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1646884903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1646884908}
+  - component: {fileID: 1646884907}
+  - component: {fileID: 1646884906}
+  - component: {fileID: 1646884905}
+  - component: {fileID: 1646884904}
+  m_Layer: 0
+  m_Name: Box
+  m_TagString: Pickable
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!54 &1646884904
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646884903}
+  serializedVersion: 5
+  m_Mass: 10
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &1646884905
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646884903}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1646884906
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646884903}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 43aef1ed2508bbe448fd3a9abb0069c1, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1646884907
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646884903}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1646884908
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646884903}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.37, y: 1.15, z: -3.9}
+  m_LocalScale: {x: 1.2268736, y: 1.2268736, z: 1.2268736}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1706947955
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7037,6 +8056,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (30)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7113,6 +8148,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7183,6 +8234,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7252,6 +8319,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7340,6 +8423,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -7425,6 +8516,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7498,6 +8605,14 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
@@ -7701,6 +8816,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -7807,6 +8930,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -7892,6 +9023,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7914,6 +9061,7 @@ GameObject:
   - component: {fileID: 1932158114}
   - component: {fileID: 1932158116}
   - component: {fileID: 1932158117}
+  - component: {fileID: 1932158118}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -7984,8 +9132,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
   - {fileID: 11400000, guid: 336f34aacd0baae4590465d34db32a06, type: 2}
   - {fileID: 11400000, guid: d9b0ac768c2d7bc469a59c3c287a34a2, type: 2}
-  - {fileID: 11400000, guid: 15090aba57179ee4cb5f3dbd4992dfd1, type: 2}
-  - {fileID: 11400000, guid: 471ae76126bd9574fa7c3d145c3369f3, type: 2}
   - {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
   - {fileID: 11400000, guid: e9d8a161bccb07c4cb71a75353d3161b, type: 2}
   - {fileID: 11400000, guid: e72312a3a3507f34e85eb81740aaf038, type: 2}
@@ -8009,6 +9155,29 @@ MonoBehaviour:
   floorContainer: {fileID: 2060029065}
   eastWallContainer: {fileID: 1609364007}
   westWallContainer: {fileID: 9002123}
+--- !u!114 &1932158118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932158113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1356cc4b2066a2c4a913d1bf70547e52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RewindManager
+  startRewindSeconds: 3
+  hardCapSeconds: 20
+  cooldown: 8
+  cam: {fileID: 330585545}
+  rewindableMask:
+    serializedVersion: 2
+    m_Bits: 256
+  highlightLayer: 8
+  grayVolume: {fileID: 832575518}
+  fadeSpeed: 6
+  ghostMaterial: {fileID: 2100000, guid: f7713c4b9aa7c3b4b986f45da9ee0a67, type: 2}
 --- !u!4 &2033533677 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1363220667036926229, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
@@ -8159,6 +9328,14 @@ PrefabInstance:
       value: Plitka (13)
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.x
       value: 1
       objectReference: {fileID: 0}
@@ -8246,6 +9423,14 @@ PrefabInstance:
     - target: {fileID: 5175631142518486347, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
@@ -8350,6 +9535,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -8435,6 +9628,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8504,6 +9713,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (25)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8592,6 +9817,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: extendDirection.y
       value: 0
       objectReference: {fileID: 0}
@@ -8677,6 +9910,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8746,6 +9995,22 @@ PrefabInstance:
     - target: {fileID: 2534880615791549847, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
       propertyPath: m_Name
       value: Plitka (32)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8817,6 +10082,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plitka
       objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: rotationAxis.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5637105653374665419, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
+      propertyPath: extendDirection.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8838,6 +10119,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 668992404}
   - {fileID: 1011090144}
+  - {fileID: 1646884908}
   - {fileID: 1609364007}
   - {fileID: 9002123}
   - {fileID: 2060029065}

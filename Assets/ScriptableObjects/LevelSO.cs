@@ -14,6 +14,7 @@ public struct TileConfig
 {
     public RoomSurface surface;
     public Vector2Int coord;
+    public int rotation;
     public Base.PillarType type;
     public int defaultHeight; 
     public int activeHeight;

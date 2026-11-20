@@ -10,12 +10,10 @@ public class Base : MonoBehaviour
 
     public NavMeshSurface surface;
 
-    public enum PillarType { None, Target, Elevator, ElevatorUp, ElevatorDown, Controller, Button, LaserSender, LaserReceiver }
+    public enum PillarType { None, Target, Elevator, Controller, Button, LaserSender, LaserReceiver }
     //None - Плитка без особенностей
     //Target - Целевая плитка
     //Elevator - Плитка-лифт
-    //ElevatorUp - Плитка-лифт вверх
-    //ElevatorDown - Плитка-лифт вниз
     //Controller - Управляемая плитка
     //Button - Плитка-кнопка
     //LaserSender - Плитка-лазер

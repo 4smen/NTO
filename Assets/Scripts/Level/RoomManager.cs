@@ -76,7 +76,7 @@ public class RoomManager : MonoBehaviour
 
         foreach (var kvp in grid)
         {
-            kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, false);
+            kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, 0 ,false);
         }
 
         foreach (var tileCfg in level.tiles)
@@ -87,6 +87,7 @@ public class RoomManager : MonoBehaviour
                     tileCfg.type,
                     tileCfg.defaultHeight,
                     tileCfg.activeHeight,
+                    tileCfg.rotation,
                     tileCfg.startActive
                 );
             }
