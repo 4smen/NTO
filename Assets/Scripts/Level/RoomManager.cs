@@ -76,6 +76,7 @@ public class RoomManager : MonoBehaviour
 
         foreach (var kvp in grid)
         {
+            kvp.Value.ClearSources();
             kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, 0 ,false);
         }
 
@@ -99,6 +100,7 @@ public class RoomManager : MonoBehaviour
                 grid.TryGetValue((link.targetSurface, link.targetCoord), out Pillar target))
             {
                 bool invert = link.invertSignal;
+                target.AddSource(trigger, invert);
                 Action<bool> handler = (isActive) => target.SetActiveState(invert ? !isActive : isActive);
 
                 trigger.OnActivationChangedCallback += handler;
