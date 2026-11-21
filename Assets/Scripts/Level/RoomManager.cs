@@ -7,9 +7,9 @@ public class RoomManager : MonoBehaviour
     [SerializeField] private List<LevelSO> levels;
     [SerializeField] private Transform playerTransform;
 
-    [SerializeField] private Transform floorContainer;     // 49 плиток (7x7)
-    [SerializeField] private Transform eastWallContainer;  // 21 плитка (7x3)
-    [SerializeField] private Transform westWallContainer;  // 21 плитка (7x3)
+    [SerializeField] private Transform floorContainer;     // 49 пїЅпїЅпїЅпїЅпїЅпїЅ (7x7)
+    [SerializeField] private Transform eastWallContainer;  // 21 пїЅпїЅпїЅпїЅпїЅпїЅ (7x3)
+    [SerializeField] private Transform westWallContainer;  // 21 пїЅпїЅпїЅпїЅпїЅпїЅ (7x3)
 
     private Dictionary<(RoomSurface, Vector2Int), Pillar> grid = new Dictionary<(RoomSurface, Vector2Int), Pillar>();
     private List<Action> cleanupSubscriptions = new List<Action>();
@@ -27,7 +27,7 @@ public class RoomManager : MonoBehaviour
         if (levels.Count > 0)
         {
             LoadLevel(0);
-            print("закидываем 1-ый уровень");        
+            print("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ 1-пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ");        
         }
     }
 
@@ -121,6 +121,6 @@ public class RoomManager : MonoBehaviour
 
     public void CompleteCurrentLevel()
     {
-
+        LoadNextLevel();
     }
 }

@@ -3385,7 +3385,7 @@ Transform:
   m_GameObject: {fileID: 668992401}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.119, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -5.83}
   m_LocalScale: {x: 0.9629606, y: 0.9629606, z: 0.9629606}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8386,7 +8386,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!54 &1646884904
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9660,7 +9660,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomManager
   levels:
-  - {fileID: 11400000, guid: 58e8a594e53e4224c9f1ae69e17d0f69, type: 2}
+  - {fileID: 11400000, guid: 07263670553d4ae40b2d702cbb7a6709, type: 2}
+  - {fileID: 11400000, guid: 708db1e5f9111c646978186377b24ee6, type: 2}
   playerTransform: {fileID: 668992404}
   floorContainer: {fileID: 2060029065}
   eastWallContainer: {fileID: 1609364007}
@@ -10822,3 +10823,6 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1932158115}
   - {fileID: 1987187705}
+  - {fileID: 1140502441}
+  - {fileID: 1227955106}
+  - {fileID: 1577165722}
