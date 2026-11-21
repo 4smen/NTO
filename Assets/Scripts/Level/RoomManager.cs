@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using UnityEngine;
 
 public class RoomManager : MonoBehaviour
@@ -77,7 +78,7 @@ public class RoomManager : MonoBehaviour
         foreach (var kvp in grid)
         {
             kvp.Value.ClearSources();
-            kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, 0 ,false);
+            kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, 0, false, false);
         }
 
         foreach (var tileCfg in level.tiles)
@@ -89,7 +90,9 @@ public class RoomManager : MonoBehaviour
                     tileCfg.defaultHeight,
                     tileCfg.activeHeight,
                     tileCfg.rotation,
-                    tileCfg.startActive
+                    tileCfg.startActive,
+                    tileCfg.triggerDialogue,
+                    tileCfg.dialogSequence
                 );
             }
         }
@@ -114,9 +117,19 @@ public class RoomManager : MonoBehaviour
         {
             playerTransform.position = startPillar.transform.position + Vector3.up * 1f;
         }
+
+        if (level.timedSequence) GetComponent<TimedSequence>().StartTimer(level.timeLeft);
+
+        if (level.introDialogue != null) GetComponent<NarratorManager>().TriggerDialogue(level.introDialogue);
     }
 
     public void LoadNextLevel() => LoadLevel(currentLevelIndex + 1);
+    public void RestartLevel()
+    {
+        RewindManager.ClearAllHistory();
+        GetComponent<TimedSequence>().ResetLasers();
+        LoadLevel(currentLevelIndex);
+    }
 
 
     public void CompleteCurrentLevel()

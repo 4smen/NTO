@@ -18,6 +18,7 @@ public class Pillar : MonoBehaviour
 
     [SerializeField] private MeshRenderer[] markers;
     [SerializeField] private Transform rotatableContent;
+    [SerializeField] private DialogueTrigger trigger;
 
     [SerializeField] private float markerChangeDelay = 0.4f;
 
@@ -56,7 +57,6 @@ public class Pillar : MonoBehaviour
 
     Coroutine moveRoutine;
     Coroutine rotateRoutine;
-    Coroutine markerRoutine;
     Coroutine resyncRoutine;
 
 
@@ -130,7 +130,8 @@ public class Pillar : MonoBehaviour
         print($"жестоко проинициализировали {name}");
     }
 
-    public void ConfigureForLevel(Base.PillarType newType, int baseHeight, int targetActiveHeight, int rotation = 0, bool startActive = false)
+    public void ConfigureForLevel(Base.PillarType newType, int baseHeight, int targetActiveHeight, int rotation = 0, 
+        bool startActive = false, bool triggerDialogue = false, DialogueSequenceSO dialogSequence = null)
     {
         inactiveHeightCells = baseHeight;
         activeHeightCells = targetActiveHeight;
@@ -145,6 +146,12 @@ public class Pillar : MonoBehaviour
         RotateToQuaternion(rotation, instant: false);
 
         UpdateLaserState();
+
+        if (triggerDialogue)
+        {
+            trigger.gameObject.SetActive(true);
+            trigger.dialogueSequence = dialogSequence;
+        }
 
         print($"жестоко проконфигурировали {name}: помен€ли тип на {newType}");
     }
@@ -312,7 +319,7 @@ public class Pillar : MonoBehaviour
             {
                 if (targetPillar.CanReceiveLaserFrom(-direction, hit.distance)) hitReceiver = targetPillar;
             }
-            else if (hit.collider.CompareTag("Player")) print("мабой ты чЄ показал");
+            else if (hit.collider.CompareTag("Player")) Base.Singletone.GetComponent<RoomManager>().RestartLevel();
         }
         else
         {

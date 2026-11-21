@@ -8,9 +8,9 @@ using static UnityEngine.Rendering.DebugUI;
 
 public class RewindManager : MonoBehaviour
 {
-    public static RewindManager Instance { get; private set; }
-    public static bool IsActive => Instance != null && Instance.active;
+    public static bool IsActive => Singletone != null && Singletone.active;
 
+    [SerializeField] private PlayerMovement player;
     [SerializeField] private float startRewindSeconds = 3f;
     [SerializeField] private float hardCapSeconds = 20f;
     [SerializeField] private float cooldown = 8f;
@@ -34,20 +34,22 @@ public class RewindManager : MonoBehaviour
     public event Action<bool> OnModeChanged;
     public event Action<Rewindable> OnRewound;
 
-    private bool active;
-    private float cooldownEnd;
-    private Rewindable hovered;
+    bool active;
+    float cooldownEnd;
+    Rewindable hovered;
 
-    private readonly Dictionary<Transform, int> savedLayers = new Dictionary<Transform, int>();
-    private readonly Dictionary<Rewindable, GameObject> ghosts = new Dictionary<Rewindable, GameObject>();
+    public static RewindManager Singletone;
 
-    private void OnEnable()
+    readonly Dictionary<Transform, int> savedLayers = new Dictionary<Transform, int>();
+    readonly Dictionary<Rewindable, GameObject> ghosts = new Dictionary<Rewindable, GameObject>();
+
+    void OnEnable()
     {
         clickAction.action.Enable();
         clickAction.action.performed += ToggleState;
     }
 
-    private void OnDisable()
+    void OnDisable()
     {
         clickAction.action.performed -= ToggleState;
         clickAction.action.Disable();
@@ -55,7 +57,11 @@ public class RewindManager : MonoBehaviour
 
     void Awake()
     {
-        Instance = this;
+        if (Singletone == null) Singletone = this;
+        else Destroy(this);
+
+        DontDestroyOnLoad(Singletone);
+
         RewindSeconds = startRewindSeconds;
         Rewindable.HistorySeconds = hardCapSeconds;
     }

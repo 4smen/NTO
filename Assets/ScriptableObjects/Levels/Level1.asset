@@ -21,6 +21,8 @@ MonoBehaviour:
     defaultHeight: 0
     activeHeight: 1
     startActive: 0
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
   - surface: 0
     coord: {x: 2, y: 3}
     rotation: 0
@@ -28,6 +30,8 @@ MonoBehaviour:
     defaultHeight: 1
     activeHeight: 1
     startActive: 0
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
   - surface: 0
     coord: {x: 3, y: 1}
     rotation: 0
@@ -35,4 +39,18 @@ MonoBehaviour:
     defaultHeight: 0
     activeHeight: 0
     startActive: 0
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
+  - surface: 0
+    coord: {x: 0, y: 0}
+    rotation: 0
+    type: 0
+    defaultHeight: 0
+    activeHeight: 0
+    startActive: 0
+    triggerDialogue: 1
+    dialogSequence: {fileID: 11400000, guid: da1033bec30d8de41a04b7a7af3db187, type: 2}
   links: []
+  introDialogue: {fileID: 11400000, guid: dfe6fa28edc135d42abeff7067bb9439, type: 2}
+  timedSequence: 1
+  timeLeft: 5

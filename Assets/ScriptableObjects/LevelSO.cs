@@ -19,6 +19,8 @@ public struct TileConfig
     public int defaultHeight; 
     public int activeHeight;
     public bool startActive;
+    public bool triggerDialogue;
+    public DialogueSequenceSO dialogSequence;
 }
 
 [Serializable]
@@ -34,12 +36,14 @@ public struct TileLink
 [CreateAssetMenu(fileName = "LevelSO", menuName = "Scriptable Objects/LevelSO")]
 public class LevelSO : ScriptableObject
 {
-    [Header("Игрок")]
     public Vector2Int playerStartCoord = new Vector2Int(3, 0);
 
-    [Header("Плитки уровня (указываются только отличные от обычного пола)")]
     public List<TileConfig> tiles = new List<TileConfig>();
 
-    [Header("Логические связи (Кнопки / Лазеры -> Управляемые плитки)")]
     public List<TileLink> links = new List<TileLink>();
+
+    public DialogueSequenceSO introDialogue;
+
+    public bool timedSequence = false;
+    public float timeLeft;
 }

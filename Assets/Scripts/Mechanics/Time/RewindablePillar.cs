@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RewindablePillar : Rewindable
 {
-    private Pillar pillar;
+    Pillar pillar;
 
     void Awake() => pillar = GetComponent<Pillar>();
 

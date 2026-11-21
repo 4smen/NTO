@@ -1,0 +1,61 @@
+using System.Collections;
+using TMPro;
+using UnityEngine;
+
+public class TimedSequence : MonoBehaviour
+{
+    [SerializeField] private float timeForCell;
+    [SerializeField] private Transform laserPillars;
+    [SerializeField] private Transform Destination;
+    [SerializeField] private Vector3 startPosition;
+    [SerializeField] private GameObject timer;
+    [SerializeField] private TextMeshProUGUI timerText;
+    bool updateTime = false;
+
+    public float time;
+    float timeLeft;
+
+    void Update()
+    {
+        if (updateTime)
+        {
+            time -= Time.deltaTime;
+            timerText.text = string.Format("{0:00}:{1:00}", (int)((time % 3600f) / 60f), (int)(time % 60f));
+            if (time <= 0f)
+            {
+                StartCoroutine(ActivateSequence());
+                updateTime = false;
+            }
+        }
+    }
+
+    public void StartTimer(float newTime)
+    {
+        timeLeft = newTime;
+        time = timeLeft;
+        updateTime = true;
+    }
+
+    public IEnumerator ActivateSequence()
+    {
+        Vector3 currentStart = laserPillars.localPosition;
+        float distance = Vector3.Distance(currentStart, Destination.position);
+        float duration = distance / Mathf.Max(0.01f, 2 / timeForCell);
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float progress = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+            laserPillars.localPosition = Vector3.Lerp(currentStart, Destination.position, progress);
+            yield return null;
+        }
+
+        laserPillars.localPosition = Destination.position;
+    }
+
+    public void ResetLasers()
+    {
+        laserPillars.localPosition = startPosition;
+    }
+}
