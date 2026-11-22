@@ -110,6 +110,7 @@ Material:
     - _Parallax: 0.02
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _Range: 0.9
     - _ReceiveShadows: 1
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
@@ -127,6 +128,8 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0.4773063, g: 0.52903765, b: 0.90635145, a: 1}
     - _Color: {r: 0.4773063, g: 0.5290376, b: 0.90635145, a: 1}
+    - _Color_1: {r: 0.69803923, g: 0.7372549, b: 1, a: 1}
+    - _Color_2: {r: 1, g: 0.7137255, b: 0.99607843, a: 1}
     - _EmissionColor: {r: 0.19120172, g: 0.2422812, b: 0.79910296, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
