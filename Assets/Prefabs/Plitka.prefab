@@ -388,7 +388,7 @@ GameObject:
   - component: {fileID: 7180874218866062879}
   - component: {fileID: 1638344290325458371}
   - component: {fileID: 8891092743323596163}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -546,7 +546,7 @@ GameObject:
   - component: {fileID: 2046250194889991319}
   - component: {fileID: 5169728679011719458}
   - component: {fileID: 7502187424921454462}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -636,7 +636,7 @@ GameObject:
   - component: {fileID: 4225288057457258055}
   - component: {fileID: 5886324879455200026}
   - component: {fileID: 5985296973767218513}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

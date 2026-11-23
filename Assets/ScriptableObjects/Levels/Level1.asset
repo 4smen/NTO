@@ -52,5 +52,5 @@ MonoBehaviour:
     dialogSequence: {fileID: 11400000, guid: da1033bec30d8de41a04b7a7af3db187, type: 2}
   links: []
   introDialogue: {fileID: 11400000, guid: dfe6fa28edc135d42abeff7067bb9439, type: 2}
-  timedSequence: 1
+  timedSequence: 0
   timeLeft: 5

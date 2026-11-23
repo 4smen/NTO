@@ -20,10 +20,10 @@ public class TimedSequence : MonoBehaviour
         if (updateTime)
         {
             time -= Time.deltaTime;
-            timerText.text = string.Format("{0:00}:{1:00}", (int)((time % 3600f) / 60f), (int)(time % 60f));
+            timerText.SetText($"{(int)((time % 3600f) / 60f):00}:{(int)(time % 60f):00}");
             if (time <= 0f)
             {
-                StartCoroutine(ActivateSequence());
+                StartCoroutine(Sequence());
                 updateTime = false;
             }
         }
@@ -34,9 +34,16 @@ public class TimedSequence : MonoBehaviour
         timeLeft = newTime;
         time = timeLeft;
         updateTime = true;
+        timer.SetActive(true);
+    }
+    public void StopTimer()
+    {
+        updateTime = false;
+        StopCoroutine(Sequence());
+        laserPillars.localPosition = startPosition;
     }
 
-    public IEnumerator ActivateSequence()
+    public IEnumerator Sequence()
     {
         Vector3 currentStart = laserPillars.localPosition;
         float distance = Vector3.Distance(currentStart, Destination.position);
@@ -52,10 +59,5 @@ public class TimedSequence : MonoBehaviour
         }
 
         laserPillars.localPosition = Destination.position;
-    }
-
-    public void ResetLasers()
-    {
-        laserPillars.localPosition = startPosition;
     }
 }

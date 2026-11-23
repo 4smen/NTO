@@ -8,31 +8,29 @@ public class RoomManager : MonoBehaviour
     [SerializeField] private List<LevelSO> levels;
     [SerializeField] private Transform playerTransform;
 
-    [SerializeField] private Transform floorContainer;     // 49 ������ (7x7)
-    [SerializeField] private Transform eastWallContainer;  // 21 ������ (7x3)
-    [SerializeField] private Transform westWallContainer;  // 21 ������ (7x3)
+    [SerializeField] private Transform floorContainer;
+    [SerializeField] private Transform eastWallContainer;
+    [SerializeField] private Transform westWallContainer;
 
-    private Dictionary<(RoomSurface, Vector2Int), Pillar> grid = new Dictionary<(RoomSurface, Vector2Int), Pillar>();
-    private List<Action> cleanupSubscriptions = new List<Action>();
-    private int currentLevelIndex;
+    public int LevelCount => levels.Count;
 
-    private void Awake()
+    Dictionary<(RoomSurface, Vector2Int), Pillar> grid = new Dictionary<(RoomSurface, Vector2Int), Pillar>();
+    List<Action> cleanupSubscriptions = new List<Action>();
+    int currentLevelIndex;
+
+    public static RoomManager Singletone;
+
+    void Awake()
     {
+        if (Singletone == null) Singletone = this;
+        else Destroy(this);
+
         RegisterSurface(RoomSurface.Floor, floorContainer);
         RegisterSurface(RoomSurface.WallEast, eastWallContainer);
         RegisterSurface(RoomSurface.WallWest, westWallContainer);
     }
 
-    private void Start()
-    {
-        if (levels.Count > 0)
-        {
-            LoadLevel(0);
-            print("���������� 1-�� �������");        
-        }
-    }
-
-    private void RegisterSurface(RoomSurface surface, Transform container)
+    void RegisterSurface(RoomSurface surface, Transform container)
     {
         if (container == null) return;
 
@@ -66,26 +64,25 @@ public class RoomManager : MonoBehaviour
         }
     }
 
-    public void LoadLevel(int index)
+    public void LoadLevel(int index, bool beginLogic = true)
     {
         if (index < 0 || index >= levels.Count) return;
         currentLevelIndex = index;
         LevelSO level = levels[index];
 
+        GetComponent<TimedSequence>().StopTimer();
+        playerTransform.GetComponent<PlayerMovement>().ResetDestination();
+
         foreach (var unsubscribe in cleanupSubscriptions) unsubscribe?.Invoke();
         cleanupSubscriptions.Clear();
 
-        foreach (var kvp in grid)
-        {
-            kvp.Value.ClearSources();
-            kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, 0, false, false);
-        }
+        List<Pillar> configured = new List<Pillar>();
 
         foreach (var tileCfg in level.tiles)
         {
-            if (grid.TryGetValue((tileCfg.surface, tileCfg.coord), out Pillar pillar))
-            {
-                pillar.ConfigureForLevel(
+            if (!grid.TryGetValue((tileCfg.surface, tileCfg.coord), out Pillar pillar)) continue;
+            pillar.ClearSources();
+            pillar.ConfigureForLevel(
                     tileCfg.type,
                     tileCfg.defaultHeight,
                     tileCfg.activeHeight,
@@ -94,8 +91,16 @@ public class RoomManager : MonoBehaviour
                     tileCfg.triggerDialogue,
                     tileCfg.dialogSequence
                 );
-            }
+            configured.Add(pillar);
         }
+
+        foreach (var kvp in grid)
+        {
+            if (configured.Contains(kvp.Value)) continue;
+            kvp.Value.ClearSources();
+            kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, 0, false, false);
+        }
+
 
         foreach (var link in level.links)
         {
@@ -118,22 +123,32 @@ public class RoomManager : MonoBehaviour
             playerTransform.position = startPillar.transform.position + Vector3.up * 1f;
         }
 
-        if (level.timedSequence) GetComponent<TimedSequence>().StartTimer(level.timeLeft);
+        GameSession.SetCurrent(index);
+        if (beginLogic) BeginLevelLogic();
+    }
 
+    public void BeginLevelLogic()
+    {
+        LevelSO level = levels[currentLevelIndex];
+        if (level.timedSequence) GetComponent<TimedSequence>().StartTimer(level.timeLeft);
         if (level.introDialogue != null) GetComponent<NarratorManager>().TriggerDialogue(level.introDialogue);
+        Base.Singletone.UpdateNavMesh();
     }
 
     public void LoadNextLevel() => LoadLevel(currentLevelIndex + 1);
     public void RestartLevel()
     {
         RewindManager.ClearAllHistory();
-        GetComponent<TimedSequence>().ResetLasers();
+        GetComponent<TimedSequence>().StopTimer();
         LoadLevel(currentLevelIndex);
     }
 
 
     public void CompleteCurrentLevel()
     {
-        LoadNextLevel();
+        GameSession.MarkCompleted(currentLevelIndex);
+
+        if (currentLevelIndex + 1 < levels.Count) LoadNextLevel();
+        else GameSession.RaiseGameCompleted();
     }
 }

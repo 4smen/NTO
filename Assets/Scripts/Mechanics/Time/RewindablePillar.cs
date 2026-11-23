@@ -16,6 +16,8 @@ public class RewindablePillar : Rewindable
         }
     }
 
+    protected override bool HasChanged(RewindState last) => last.height != pillar.currentHeightCells || last.elevatorAtTop != pillar.elevatorAtTop;
+
     protected override RewindState Capture() => new RewindState
     {
         height = pillar.currentHeightCells,

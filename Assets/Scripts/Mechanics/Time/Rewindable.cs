@@ -19,6 +19,7 @@ public abstract class Rewindable : MonoBehaviour
     private float lastRecord = float.NegativeInfinity;
 
     public virtual bool CanRewind => true;
+    protected virtual bool HasChanged(RewindState last) => true;
 
     protected abstract RewindState Capture();
     public abstract bool Differs(RewindState past);
@@ -27,7 +28,7 @@ public abstract class Rewindable : MonoBehaviour
 
     void Update()
     {
-        if (Time.time - lastRecord < RecordInterval) return;
+        if (Time.time - lastRecord < RecordInterval || (history.Count > 0 && !HasChanged(history[history.Count - 1]))) return;
         lastRecord = Time.time;
 
         RewindState s = Capture();

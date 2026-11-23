@@ -9,6 +9,7 @@ public class Base : MonoBehaviour
     public List<PillarSO> pillars = new List<PillarSO>();
 
     public NavMeshSurface surface;
+    bool navOld;
 
     public enum PillarType { None, Target, Elevator, Controller, Button, LaserSender, LaserReceiver }
     //None - Плитка без особенностей
@@ -21,15 +22,9 @@ public class Base : MonoBehaviour
 
     public static Base Singletone;
 
-    void OnEnable()
-    {
-        Pillar.OnMovedCallback += surface.BuildNavMesh;
-    }
+    void OnEnable() => Pillar.OnMovedCallback += MarkNavOld;
 
-    void OnDestroy()
-    {
-        Pillar.OnMovedCallback -= surface.BuildNavMesh;
-    }
+    void OnDestroy() => Pillar.OnMovedCallback -= MarkNavOld;
 
     void Awake()
     {
@@ -39,12 +34,14 @@ public class Base : MonoBehaviour
         DontDestroyOnLoad(Singletone);
     }
 
-    void Update()
+    void LateUpdate() => UpdateNavMesh();
+
+    public void UpdateNavMesh()
     {
-        //для теста
-        if (Keyboard.current.gKey.wasPressedThisFrame)
-        {
-            surface.BuildNavMesh();
-        }
+        if (!navOld) return;
+        navOld = false;
+        surface.BuildNavMesh();
     }
+
+    void MarkNavOld() => navOld = true;
 }

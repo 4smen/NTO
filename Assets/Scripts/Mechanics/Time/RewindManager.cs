@@ -68,6 +68,11 @@ public class RewindManager : MonoBehaviour
 
     void Update()
     {
+        if (!GameSession.IsPlaying)
+        {
+            if (active) SetMode(false);
+            return;
+        }
         if (active)
         {
             UpdateHover(Mouse.current);

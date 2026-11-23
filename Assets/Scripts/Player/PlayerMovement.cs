@@ -22,7 +22,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private InputActionReference clickAction;
     public static event Action<RaycastHit> OnDestinationChangeCallback;
 
-    //создаём ссылки
     private void OnEnable()
     {
         clickAction.action.Enable();
@@ -37,66 +36,48 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (Physics.Raycast(transform.position + Vector3.up * 0.2f, Vector3.down, out RaycastHit hit, 1.0f))
+        if (Physics.Raycast(transform.position + Vector3.up * 0.2f, Vector3.down, 
+            out RaycastHit hit, 1.0f, walkableLayer, QueryTriggerInteraction.Ignore))
         {
             Pillar tileUnderFoot = hit.collider.GetComponentInParent<Pillar>();
 
             if (tileUnderFoot != currentTile)
             {
-                if (currentTile != null)
-                {
-                    currentTile.RemoveWeight();
-                }
+                if (currentTile != null) currentTile.RemoveWeight();
 
                 currentTile = tileUnderFoot;
 
-                if (currentTile != null)
-                {
-                    currentTile.AddWeight(transform);
-                }
+                if (currentTile != null) currentTile.AddWeight(transform);
             }
         }
     }
 
     void Move(InputAction.CallbackContext context)
     {
-        if (!canClick) return;
+        if (!canClick || !GameSession.IsPlaying || RewindManager.IsActive) return;
 
         StartCoroutine(ClickTimer());
 
-        //берём корды мышки и превращаем их в луч в пространстве
         var mousePosition = Mouse.current.position.ReadValue();
         Ray ray = Camera.main.ScreenPointToRay(mousePosition);
         RaycastHit hit;
 
         if (Physics.Raycast(ray.origin, ray.direction, out hit, 100f, walkableLayer))
         {
-            if (hit.collider.gameObject.TryGetComponent<RewindablePillar>(out var h))
-            {
-                //if (h.CanRewind) return;
-            }
-
             print(hit.collider.gameObject.name);
 
-            Instantiate(moveAnimation, hit.point, Quaternion.identity); //тестовая анимация указания точки
-            SetDestination(hit); //указываем цель передвижения
+            Instantiate(moveAnimation, hit.point, Quaternion.identity);
+            SetDestination(hit);
         }
     }
 
     public void SetDestination(RaycastHit hit)
     {
-        //if (Vector3.Distance(agent.destination, hit.point) >= minDistBetweenDestinations) agent.velocity = Vector3.zero;
-
         agent.destination = hit.point;
-
-        ////поворот
-        //Vector3 direction = hit.point - agent.transform.position;
-        //direction.y = 0f;
-
-        //if (direction.sqrMagnitude >= 0.0001f) agent.transform.rotation = Quaternion.LookRotation(direction);
 
         OnDestinationChangeCallback?.Invoke(hit);
     }
+    public void ResetDestination() => agent.ResetPath();
 
     IEnumerator ClickTimer()
     {
