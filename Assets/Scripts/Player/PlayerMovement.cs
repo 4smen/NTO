@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     Pillar currentTile;
     public bool canClick = true;
 
-    public InputActionReference clickAction;
+    [SerializeField] private InputActionReference clickAction;
     public static event Action<RaycastHit> OnDestinationChangeCallback;
 
     //создаём ссылки
@@ -71,6 +71,11 @@ public class PlayerMovement : MonoBehaviour
 
         if (Physics.Raycast(ray.origin, ray.direction, out hit, 100f, walkableLayer))
         {
+            if (hit.collider.gameObject.TryGetComponent<RewindablePillar>(out var h))
+            {
+                //if (h.CanRewind) return;
+            }
+
             print(hit.collider.gameObject.name);
 
             Instantiate(moveAnimation, hit.point, Quaternion.identity); //тестовая анимация указания точки

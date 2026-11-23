@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RewindablePillar : Rewindable
 {
-    private Pillar pillar;
+    Pillar pillar;
 
     void Awake() => pillar = GetComponent<Pillar>();
 
@@ -35,6 +35,7 @@ public class RewindablePillar : Rewindable
     public override bool Restore(RewindState past)
     {
         pillar.RestoreFromRewind(past.height, past.elevatorAtTop);
+        pillar.UpdateTypeAnimations(pillar.currentType);
         return true;
     }
 }

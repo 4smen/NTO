@@ -6,12 +6,19 @@ using UnityEngine.AI;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
+struct Source
+{
+    public Pillar trigger;
+    public bool invert;
+}
+
 public class Pillar : MonoBehaviour
 {
     [SerializeField] private PillarSO pillarSO;
 
     [SerializeField] private MeshRenderer[] markers;
     [SerializeField] private Transform rotatableContent;
+    [SerializeField] private DialogueTrigger trigger;
 
     [SerializeField] private float markerChangeDelay = 0.4f;
 
@@ -30,6 +37,10 @@ public class Pillar : MonoBehaviour
     [SerializeField] private Transform receiverFront;
     [SerializeField] private float maxReceiveAngle = 30f;
 
+    //[SerializeField] private float resyncDelay = 0.6f;
+
+    readonly List<Source> sources = new List<Source>();
+
     [SerializeField] private Animator animator;
 
     public Base.PillarType currentType => pillarSO != null ? pillarSO.type : Base.PillarType.None;
@@ -46,7 +57,7 @@ public class Pillar : MonoBehaviour
 
     Coroutine moveRoutine;
     Coroutine rotateRoutine;
-    Coroutine markerRoutine;
+    Coroutine resyncRoutine;
 
 
     public event Action<bool> OnActivationChangedCallback;
@@ -119,7 +130,8 @@ public class Pillar : MonoBehaviour
         print($"жестоко проинициализировали {name}");
     }
 
-    public void ConfigureForLevel(Base.PillarType newType, int baseHeight, int targetActiveHeight, int rotation = 0, bool startActive = false)
+    public void ConfigureForLevel(Base.PillarType newType, int baseHeight, int targetActiveHeight, int rotation = 0, 
+        bool startActive = false, bool triggerDialogue = false, DialogueSequenceSO dialogSequence = null)
     {
         inactiveHeightCells = baseHeight;
         activeHeightCells = targetActiveHeight;
@@ -134,6 +146,12 @@ public class Pillar : MonoBehaviour
         RotateToQuaternion(rotation, instant: false);
 
         UpdateLaserState();
+
+        if (triggerDialogue)
+        {
+            trigger.gameObject.SetActive(true);
+            trigger.dialogueSequence = dialogSequence;
+        }
 
         print($"жестоко проконфигурировали {name}: помен€ли тип на {newType}");
     }
@@ -188,6 +206,7 @@ public class Pillar : MonoBehaviour
         if (instant)
         {
             transform.localPosition = targetPos;
+            OnMovedCallback?.Invoke();
             return;
         }
 
@@ -300,7 +319,7 @@ public class Pillar : MonoBehaviour
             {
                 if (targetPillar.CanReceiveLaserFrom(-direction, hit.distance)) hitReceiver = targetPillar;
             }
-            else if (hit.collider.CompareTag("Player")) print("мабой ты чЄ показал");
+            else if (hit.collider.CompareTag("Player")) Base.Singletone.GetComponent<RoomManager>().RestartLevel();
         }
         else
         {
@@ -330,13 +349,58 @@ public class Pillar : MonoBehaviour
     }
 
 
-    public Vector3 LocalPosForHeight(int h) =>
-    baseLocalPos + extendDirection.normalized * (h * cellSize);
+    public Vector3 LocalPosForHeight(int h) => baseLocalPos + extendDirection.normalized * (h * cellSize);
 
     public void RestoreFromRewind(int height, bool wasElevatorAtTop, Transform passenger = null)
     {
         elevatorAtTop = wasElevatorAtTop;
-        MoveToHeight(height, carriedPassenger: passenger);
+        MoveToHeight(height, carriedPassenger: passenger, instant: true);
+        ResyncAfterRewind();
+    }
+
+    public void ClearSources() => sources.Clear();
+
+    public void AddSource(Pillar trigger, bool invert) =>
+        sources.Add(new Source { trigger = trigger, invert = invert });
+
+    public void ResyncAfterRewind()
+    {
+        if (resyncRoutine != null) StopCoroutine(resyncRoutine);
+        resyncRoutine = StartCoroutine(ResyncRoutine());
+    }
+
+    IEnumerator ResyncRoutine()
+    {
+        //yield return new WaitForSeconds(resyncDelay);
+        ApplyDesiredState();
+        resyncRoutine = null;
+        yield return null;
+    }
+
+    public void ApplyDesiredState()
+    {
+        bool desired = isActive;
+
+        if (sources.Count > 0)
+        {
+            desired = false;
+            foreach (var s in sources)
+            {
+                if (s.trigger != null && (s.trigger.isActive ^ s.invert))
+                {
+                    desired = true;
+                    break;
+                }
+            }
+        }
+
+        if (isActive != desired) SetActiveState(desired);
+
+        if (currentType == Base.PillarType.Controller)
+        {
+            int h = isActive ? activeHeightCells : inactiveHeightCells;
+            if (currentHeightCells != h) MoveToHeight(h);
+        }
     }
 
 
@@ -366,7 +430,7 @@ public class Pillar : MonoBehaviour
         laserRenderer.gameObject.SetActive(showLaser);
     }
 
-    void UpdateTypeAnimations(Base.PillarType newType)
+    public void UpdateTypeAnimations(Base.PillarType newType)
     {
         animator.SetInteger("PillarType", (int)newType);
         animator.SetBool("IsActive", isActive);

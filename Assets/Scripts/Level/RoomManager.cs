@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using UnityEngine;
 
 public class RoomManager : MonoBehaviour
@@ -7,9 +8,9 @@ public class RoomManager : MonoBehaviour
     [SerializeField] private List<LevelSO> levels;
     [SerializeField] private Transform playerTransform;
 
-    [SerializeField] private Transform floorContainer;     // 49 плиток (7x7)
-    [SerializeField] private Transform eastWallContainer;  // 21 плитка (7x3)
-    [SerializeField] private Transform westWallContainer;  // 21 плитка (7x3)
+    [SerializeField] private Transform floorContainer;     // 49 пїЅпїЅпїЅпїЅпїЅпїЅ (7x7)
+    [SerializeField] private Transform eastWallContainer;  // 21 пїЅпїЅпїЅпїЅпїЅпїЅ (7x3)
+    [SerializeField] private Transform westWallContainer;  // 21 пїЅпїЅпїЅпїЅпїЅпїЅ (7x3)
 
     private Dictionary<(RoomSurface, Vector2Int), Pillar> grid = new Dictionary<(RoomSurface, Vector2Int), Pillar>();
     private List<Action> cleanupSubscriptions = new List<Action>();
@@ -27,7 +28,7 @@ public class RoomManager : MonoBehaviour
         if (levels.Count > 0)
         {
             LoadLevel(0);
-            print("закидываем 1-ый уровень");        
+            print("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ 1-пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ");        
         }
     }
 
@@ -76,7 +77,8 @@ public class RoomManager : MonoBehaviour
 
         foreach (var kvp in grid)
         {
-            kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, 0 ,false);
+            kvp.Value.ClearSources();
+            kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, 0, false, false);
         }
 
         foreach (var tileCfg in level.tiles)
@@ -88,7 +90,9 @@ public class RoomManager : MonoBehaviour
                     tileCfg.defaultHeight,
                     tileCfg.activeHeight,
                     tileCfg.rotation,
-                    tileCfg.startActive
+                    tileCfg.startActive,
+                    tileCfg.triggerDialogue,
+                    tileCfg.dialogSequence
                 );
             }
         }
@@ -99,6 +103,7 @@ public class RoomManager : MonoBehaviour
                 grid.TryGetValue((link.targetSurface, link.targetCoord), out Pillar target))
             {
                 bool invert = link.invertSignal;
+                target.AddSource(trigger, invert);
                 Action<bool> handler = (isActive) => target.SetActiveState(invert ? !isActive : isActive);
 
                 trigger.OnActivationChangedCallback += handler;
@@ -112,13 +117,23 @@ public class RoomManager : MonoBehaviour
         {
             playerTransform.position = startPillar.transform.position + Vector3.up * 1f;
         }
+
+        if (level.timedSequence) GetComponent<TimedSequence>().StartTimer(level.timeLeft);
+
+        if (level.introDialogue != null) GetComponent<NarratorManager>().TriggerDialogue(level.introDialogue);
     }
 
     public void LoadNextLevel() => LoadLevel(currentLevelIndex + 1);
+    public void RestartLevel()
+    {
+        RewindManager.ClearAllHistory();
+        GetComponent<TimedSequence>().ResetLasers();
+        LoadLevel(currentLevelIndex);
+    }
 
 
     public void CompleteCurrentLevel()
     {
-
+        LoadNextLevel();
     }
 }

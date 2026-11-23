@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using UnityEngine.UI;
+using static UnityEngine.Rendering.DebugUI;
 
 public class RewindManager : MonoBehaviour
 {
-    public static RewindManager Instance { get; private set; }
-    public static bool IsActive => Instance != null && Instance.active;
+    public static bool IsActive => Singletone != null && Singletone.active;
 
+    [SerializeField] private PlayerMovement player;
     [SerializeField] private float startRewindSeconds = 3f;
     [SerializeField] private float hardCapSeconds = 20f;
     [SerializeField] private float cooldown = 8f;
@@ -18,6 +20,7 @@ public class RewindManager : MonoBehaviour
     [SerializeField] private int highlightLayer;
 
     [SerializeField] private Volume grayVolume;
+    [SerializeField] private Image cooldownImage;
     [SerializeField] private float fadeSpeed = 6f;
     [SerializeField] private Material ghostMaterial;
 
@@ -26,55 +29,66 @@ public class RewindManager : MonoBehaviour
     public float CooldownDuration => cooldown;
     public bool IsReady => CooldownRemaining <= 0f;
 
+    [SerializeField] private InputActionReference clickAction;
+
     public event Action<bool> OnModeChanged;
     public event Action<Rewindable> OnRewound;
 
-    private bool active;
-    private float cooldownEnd;
-    private Rewindable hovered;
+    bool active;
+    float cooldownEnd;
+    Rewindable hovered;
 
-    private readonly Dictionary<Transform, int> savedLayers = new Dictionary<Transform, int>();
-    private readonly Dictionary<Rewindable, GameObject> ghosts = new Dictionary<Rewindable, GameObject>();
+    public static RewindManager Singletone;
+
+    readonly Dictionary<Transform, int> savedLayers = new Dictionary<Transform, int>();
+    readonly Dictionary<Rewindable, GameObject> ghosts = new Dictionary<Rewindable, GameObject>();
+
+    void OnEnable()
+    {
+        clickAction.action.Enable();
+        clickAction.action.performed += ToggleState;
+    }
+
+    void OnDisable()
+    {
+        clickAction.action.performed -= ToggleState;
+        clickAction.action.Disable();
+    }
 
     void Awake()
     {
-        Instance = this;
+        if (Singletone == null) Singletone = this;
+        else Destroy(this);
+
+        DontDestroyOnLoad(Singletone);
+
         RewindSeconds = startRewindSeconds;
         Rewindable.HistorySeconds = hardCapSeconds;
-        if (cam == null) cam = Camera.main;
-    }
-
-    void OnDestroy()
-    {
-        if (Instance == this) Instance = null;
     }
 
     void Update()
     {
-        var mouse = Mouse.current;
-        if (mouse == null) return;
-
-        if (mouse.rightButton.wasPressedThisFrame)
-        {
-            if (active) SetMode(false);
-            else if (IsReady) SetMode(true);
-        }
-
         if (active)
         {
-            UpdateHover(mouse);
-            if (mouse.leftButton.wasPressedThisFrame) TryRewindHovered();
+            UpdateHover(Mouse.current);
+            if (Mouse.current.leftButton.wasPressedThisFrame) TryRewindHovered();
         }
 
-        if (grayVolume != null)
-            grayVolume.weight = Mathf.MoveTowards(grayVolume.weight, active ? 1f : 0f, fadeSpeed * Time.deltaTime);
+        if (grayVolume != null) grayVolume.weight = Mathf.MoveTowards(grayVolume.weight, active ? 1f : 0f, fadeSpeed * Time.deltaTime);
+    }
+
+    void ToggleState(InputAction.CallbackContext context)
+    {
+        if (active) SetMode(false);
+        else if (IsReady) SetMode(true);
     }
 
 
-    private void SetMode(bool value)
+    void SetMode(bool value)
     {
         if (active == value) return;
         active = value;
+        print($"поменяли состояние времени на {value}");
 
         if (!active)
         {
@@ -87,7 +101,7 @@ public class RewindManager : MonoBehaviour
     }
 
 
-    private void UpdateHover(Mouse mouse)
+    void UpdateHover(Mouse mouse)
     {
         Rewindable found = null;
         Ray ray = cam.ScreenPointToRay(mouse.position.ReadValue());
@@ -111,7 +125,7 @@ public class RewindManager : MonoBehaviour
         UpdateGhost();
     }
 
-    private void UpdateGhost()
+    void UpdateGhost()
     {
         if (hovered == null) return;
 
@@ -132,7 +146,7 @@ public class RewindManager : MonoBehaviour
     }
 
 
-    private void TryRewindHovered()
+    void TryRewindHovered()
     {
         if (hovered == null || !IsReady) return;
         if (!hovered.TryGetPast(RewindSeconds, out RewindState past) || !hovered.Differs(past)) return;
@@ -147,15 +161,17 @@ public class RewindManager : MonoBehaviour
     public void UpgradeRewindTime(float addSeconds)
     {
         RewindSeconds = Mathf.Min(RewindSeconds + addSeconds, hardCapSeconds);
+        print($"апнулись до {RewindSeconds + addSeconds}");
     }
 
     public static void ClearAllHistory()
     {
         foreach (var r in FindObjectsByType<Rewindable>(FindObjectsSortMode.None)) r.ClearHistory();
+        print("минус история");
     }
 
 
-    private void SetHighlight(Rewindable r, bool on)
+    void SetHighlight(Rewindable r, bool on)
     {
         if (on && r != null)
         {
@@ -173,7 +189,7 @@ public class RewindManager : MonoBehaviour
         }
     }
 
-    private GameObject BuildGhost(Rewindable source)
+    GameObject BuildGhost(Rewindable source)
     {
         var root = new GameObject("Ghost_" + source.name) { layer = highlightLayer };
         Transform src = source.transform;
@@ -196,7 +212,7 @@ public class RewindManager : MonoBehaviour
         return root;
     }
 
-    private void AddGhostPart(Transform ghostRoot, Transform part, Mesh mesh, Transform src, Quaternion invRot)
+    void AddGhostPart(Transform ghostRoot, Transform part, Mesh mesh, Transform src, Quaternion invRot)
     {
         var go = new GameObject(part.name) { layer = highlightLayer };
         go.transform.SetParent(ghostRoot, false);
