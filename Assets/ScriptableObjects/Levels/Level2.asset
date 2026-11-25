@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb38c186cffd7114fad3004591107316, type: 3}
   m_Name: Level2
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
-  playerStartCoord: {x: 6, y: 6}
+  playerStartCoord: {x: 0, y: 0}
   tiles:
   - surface: 0
     coord: {x: 5, y: 3}
@@ -21,6 +21,8 @@ MonoBehaviour:
     defaultHeight: 0
     activeHeight: 1
     startActive: 0
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
   - surface: 0
     coord: {x: 4, y: 3}
     rotation: 0
@@ -28,6 +30,8 @@ MonoBehaviour:
     defaultHeight: 0
     activeHeight: 1
     startActive: 1
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
   - surface: 0
     coord: {x: 4, y: 2}
     rotation: 0
@@ -35,20 +39,26 @@ MonoBehaviour:
     defaultHeight: 1
     activeHeight: 1
     startActive: 0
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
   - surface: 0
     coord: {x: 5, y: 1}
     rotation: 180
+    type: 6
+    defaultHeight: 0
+    activeHeight: 0
+    startActive: 0
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
+  - surface: 0
+    coord: {x: 5, y: 5}
+    rotation: 0
     type: 5
     defaultHeight: 0
     activeHeight: 0
     startActive: 0
-  - surface: 0
-    coord: {x: 5, y: 5}
-    rotation: 0
-    type: 6
-    defaultHeight: 0
-    activeHeight: 0
-    startActive: 1
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
   - surface: 0
     coord: {x: 2, y: 3}
     rotation: 0
@@ -56,6 +66,8 @@ MonoBehaviour:
     defaultHeight: 1
     activeHeight: 2
     startActive: 1
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
   - surface: 0
     coord: {x: 2, y: 4}
     rotation: 0
@@ -63,6 +75,8 @@ MonoBehaviour:
     defaultHeight: 1
     activeHeight: 1
     startActive: 0
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
   - surface: 0
     coord: {x: 3, y: 3}
     rotation: 0
@@ -70,6 +84,8 @@ MonoBehaviour:
     defaultHeight: 1
     activeHeight: 1
     startActive: 0
+    triggerDialogue: 0
+    dialogSequence: {fileID: 0}
   links:
   - triggerSurface: 0
     triggerCoord: {x: 4, y: 2}
@@ -81,3 +97,6 @@ MonoBehaviour:
     targetSurface: 0
     targetCoord: {x: 2, y: 3}
     invertSignal: 0
+  introDialogue: {fileID: 0}
+  timedSequence: 0
+  timeLeft: 0

@@ -16,10 +16,8 @@ struct Source
 public class Pillar : MonoBehaviour
 {
     [SerializeField] private PillarSO pillarSO;
-
-    [SerializeField] private MeshRenderer[] markers;
-    [SerializeField] private Transform rotatableContent;
-    [SerializeField] private DialogueTrigger trigger;
+    [SerializeField] private DialogueSequenceSO dialogueSequenceSO;
+    [SerializeField] private GameObject trigger;
 
     [SerializeField] private float markerChangeDelay = 0.4f;
 
@@ -31,16 +29,17 @@ public class Pillar : MonoBehaviour
     [SerializeField] private float anticipationDepth = 0.12f;
     [SerializeField] private float anticipationTime = 0.12f;
 
-    [SerializeField] private LineRenderer laserRenderer;
     [SerializeField] private Transform laserOrigin;
     [SerializeField] private float maxLaserDistance = 10f;
     [SerializeField] private LayerMask laserHitLayers;
     [SerializeField] private Transform receiverFront;
     [SerializeField] private float maxReceiveAngle = 30f;
 
-
     readonly List<Source> sources = new List<Source>();
 
+    [SerializeField] private MeshRenderer[] markers;
+    [SerializeField] private Transform rotatableContent;
+    [SerializeField] private LineRenderer laserRenderer;
     [SerializeField] private Animator animator;
 
     public Base.PillarType currentType => pillarSO != null ? pillarSO.type : Base.PillarType.None;
@@ -51,7 +50,7 @@ public class Pillar : MonoBehaviour
     Pillar currentHitReceiver;
     public int currentHeightCells;
     public bool elevatorAtTop;
-    int weightsCount = 0;
+    bool isDialogue;
     int inactiveHeightCells;
     int activeHeightCells;
 
@@ -80,81 +79,51 @@ public class Pillar : MonoBehaviour
 
     #region Collision
 
-    public void OnPlayerStepOn(Transform player)
-    {
-        if (currentType == Base.PillarType.Elevator)
-        {
-            elevatorAtTop = !elevatorAtTop;
-            int targetHeight = elevatorAtTop ? activeHeightCells : inactiveHeightCells;
-            MoveToHeight(targetHeight, carriedPassenger: player);
-        }
-        else if (currentType == Base.PillarType.Target)
-        {
-            RoomManager.Singletone.CompleteCurrentLevel();
-        }
-    }
-
     public void AddWeight(Transform player)
     {
         print("оооо зашли");
-        weightsCount++;
-        if (currentType == Base.PillarType.Button) SetActiveState(weightsCount > 0);
-        OnPlayerStepOn(player);
+        if (isDialogue) NarratorManager.Singletone.TriggerDialogue(dialogueSequenceSO);
+        switch (currentType)
+        {
+            case Base.PillarType.Target:
+                RoomManager.Singletone.CompleteCurrentLevel();
+                break;
+            case Base.PillarType.Elevator:
+                elevatorAtTop = !elevatorAtTop;
+                int targetHeight = elevatorAtTop ? activeHeightCells : inactiveHeightCells;
+                MoveToHeight(targetHeight, carriedPassenger: player);
+                break;
+            case Base.PillarType.Button:
+                SetActiveState(true);
+                break;
+        }
     }
 
     public void RemoveWeight()
     {
         print("оооо вышли");
-        weightsCount = Mathf.Max(0, weightsCount - 1);
-        if (currentType == Base.PillarType.Button) SetActiveState(weightsCount > 0);
+        if (currentType == Base.PillarType.Button) SetActiveState(false);
     }
 
     #endregion
 
     #region State Change 
 
-    public void InitializeGridCoord(Vector2Int coord)
-    {
-        GridCoord = coord;
-        print($"жестоко проинициализировали {name}");
-    }
+    public void InitializeGridCoord(Vector2Int coord) => GridCoord = coord;
 
     public void ConfigureForLevel(Base.PillarType newType, int baseHeight, int targetActiveHeight, int rotation = 0, 
-        bool startActive = false, bool triggerDialogue = false, DialogueSequenceSO dialogSequence = null)
+        bool startActive = false, bool triggerDialogue = false, DialogueSequenceSO dialogueSequence = null)
     {
         inactiveHeightCells = baseHeight;
         activeHeightCells = targetActiveHeight;
         isActive = startActive;
         elevatorAtTop = false;
-        weightsCount = 0;
 
-        ChangeState(newType);
-
-        int initialHeight = isActive ? activeHeightCells : inactiveHeightCells;
-        MoveToHeight(initialHeight, instant: false);
-        RotateToQuaternion(rotation, instant: false);
-
-        UpdateLaserState();
-
-        if (triggerDialogue)
-        {
-            trigger.gameObject.SetActive(true);
-            trigger.dialogueSequence = dialogSequence;
-        }
-        else
-        {
-            trigger.gameObject.SetActive(false);
-            trigger.dialogueSequence = null;
-        }
-
-        print($"жестоко проконфигурировали {name}: поменяли тип на {newType}");
-    }
-
-    public void ChangeState(Base.PillarType newType)
-    {
-        if (pillarSO != null && pillarSO.type == newType) 
+        if (pillarSO != null && pillarSO.type != Base.PillarType.None && pillarSO.type == newType)
         {
             UpdateTypeAnimations(newType);
+            UpdateLaserState();
+            print("ничяго не меняли");
             return;
         }
 
@@ -162,6 +131,21 @@ public class Pillar : MonoBehaviour
         UpdateTypeAnimations(newType);
 
         StartCoroutine(UpdateMarkers());
+
+        int initialHeight = isActive ? activeHeightCells : inactiveHeightCells;
+        MoveToHeight(initialHeight, instant: false);
+        RotateToQuaternion(rotation, instant: false);
+
+        UpdateLaserState();
+
+        if (pillarSO.type == Base.PillarType.None && isDialogue) trigger.SetActive(false);
+        else trigger.SetActive(true);
+
+        isDialogue = triggerDialogue;
+        if (isDialogue) dialogueSequenceSO = dialogueSequence;
+        else dialogueSequenceSO = null;
+
+        print($"жестоко проконфигурировали {name}: поменяли тип на {newType}");
     }
 
     public void SetActiveState(bool active)
@@ -170,10 +154,7 @@ public class Pillar : MonoBehaviour
 
         isActive = active;
 
-        if (currentType == Base.PillarType.Controller)
-        {
-            MoveToHeight(isActive ? activeHeightCells : inactiveHeightCells);
-        }
+        if (currentType == Base.PillarType.Controller) MoveToHeight(isActive ? activeHeightCells : inactiveHeightCells);
 
         UpdateTypeAnimations(currentType);
         UpdateLaserState();
@@ -208,8 +189,8 @@ public class Pillar : MonoBehaviour
     {
         if (passenger != null)
         {
-            passenger.position = new Vector3(transform.position.x, passenger.position.y, transform.position.z);
             passenger.GetComponent<NavMeshAgent>().enabled = false;
+            //passenger.position = new Vector3(transform.position.x, passenger.position.y, transform.position.z);
         }
 
         Vector3 startPos = transform.localPosition;
@@ -245,13 +226,13 @@ public class Pillar : MonoBehaviour
 
         transform.localPosition = targetPos;
 
+        OnMovedCallback?.Invoke();
         if (passenger != null)
         {
+            Base.Singletone.surface.BuildNavMesh();
             passenger.GetComponent<NavMeshAgent>().enabled = true;
-            Base.Singletone.UpdateNavMesh();
             yield return null;
         }
-        OnMovedCallback?.Invoke();
     }
 
     public void RotateToQuaternion(int rotation, bool instant = false)
@@ -412,7 +393,8 @@ public class Pillar : MonoBehaviour
         for (int i = 0; i < markers.Length; i++)
         {
             Material startMat = new Material(markers[i].sharedMaterial);
-            Material currentMat = new Material(markers[i].material);
+            Material currentMat = markers[i].material;
+
             float time = 0f;
             while (time < markerChangeDelay)
             {
@@ -434,7 +416,17 @@ public class Pillar : MonoBehaviour
 
     public void UpdateTypeAnimations(Base.PillarType newType)
     {
-        animator.SetInteger("PillarType", (int)newType);
+        string animName = $"is{newType}";
+        print(animName);
+
+        foreach (AnimatorControllerParameter param in animator.parameters)
+        {
+            if (param.type == AnimatorControllerParameterType.Bool && param.name != animName)
+            {
+                animator.SetBool(param.nameHash, false);
+            }
+        }
+        animator.SetBool(animName, true);
         animator.SetBool("IsActive", isActive);
     }
 

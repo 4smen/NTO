@@ -154,7 +154,6 @@ GameObject:
   - component: {fileID: 1726523605886997662}
   - component: {fileID: 4222009931200136263}
   - component: {fileID: -2026219209757009714}
-  - component: {fileID: -8858648636007499626}
   - component: {fileID: 7851955374153208315}
   - component: {fileID: 5637105653374665419}
   - component: {fileID: 6396350002420830862}
@@ -262,33 +261,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!54 &-8858648636007499626
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2534880615791549847}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!65 &7851955374153208315
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -323,12 +295,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plilar
   pillarSO: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
-  markers:
-  - {fileID: 8891092743323596163}
-  - {fileID: 5985296973767218513}
-  - {fileID: 7502187424921454462}
-  rotatableContent: {fileID: 4706960209887114766}
-  trigger: {fileID: 4199328805761417239}
+  dialogueSequenceSO: {fileID: 0}
+  trigger: {fileID: 4794017927997566623}
   markerChangeDelay: 0.4
   extendDirection: {x: 0, y: 1, z: 0}
   rotationAxis: {x: 0, y: 1, z: 0}
@@ -337,14 +305,19 @@ MonoBehaviour:
   rotationSpeed: 180
   anticipationDepth: 0.12
   anticipationTime: 0.12
-  laserRenderer: {fileID: 4999723863574579494}
   laserOrigin: {fileID: 1730452367132899541}
   maxLaserDistance: 20
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 2043
   receiverFront: {fileID: 5319646298678120079}
   maxReceiveAngle: 30
+  markers:
+  - {fileID: 8891092743323596163}
+  - {fileID: 5985296973767218513}
+  - {fileID: 7502187424921454462}
+  rotatableContent: {fileID: 4706960209887114766}
+  laserRenderer: {fileID: 4999723863574579494}
   animator: {fileID: -2026219209757009714}
   isActive: 0
   currentHeightCells: 0
@@ -388,7 +361,7 @@ GameObject:
   - component: {fileID: 7180874218866062879}
   - component: {fileID: 1638344290325458371}
   - component: {fileID: 8891092743323596163}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -477,10 +450,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8544578899171509972}
   - component: {fileID: 4877995203785975440}
-  - component: {fileID: 4199328805761417239}
-  m_Layer: 3
+  m_Layer: 2
   m_Name: Trigger
-  m_TagString: Untagged
+  m_TagString: PillarTrigger
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -495,7 +467,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.0178}
-  m_LocalScale: {x: 0.01965747, y: 0.01965747, z: 0.03559378}
+  m_LocalScale: {x: 0.004023884, y: 0.004023884, z: 0.03559378}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1363220667036926229}
@@ -521,20 +493,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0.9999996, z: 0.9999996}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &4199328805761417239
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4794017927997566623}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48a2814b907186141a1f18aab375d75a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
-  dialogueSequence: {fileID: 0}
-  interruptCurrent: 0
 --- !u!1 &4908375085631188247
 GameObject:
   m_ObjectHideFlags: 0
@@ -546,7 +504,7 @@ GameObject:
   - component: {fileID: 2046250194889991319}
   - component: {fileID: 5169728679011719458}
   - component: {fileID: 7502187424921454462}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -636,7 +594,7 @@ GameObject:
   - component: {fileID: 4225288057457258055}
   - component: {fileID: 5886324879455200026}
   - component: {fileID: 5985296973767218513}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -10,7 +10,7 @@ public class RewindManager : MonoBehaviour
 {
     public static bool IsActive => Singletone != null && Singletone.active;
 
-    [SerializeField] private PlayerMovement player;
+    [SerializeField] private Player player;
     [SerializeField] private float startRewindSeconds = 3f;
     [SerializeField] private float hardCapSeconds = 20f;
     [SerializeField] private float cooldown = 8f;

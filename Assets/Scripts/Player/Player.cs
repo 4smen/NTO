@@ -7,7 +7,7 @@ using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
-public class PlayerMovement : MonoBehaviour
+public class Player : MonoBehaviour
 {
     [SerializeField] private NavMeshAgent agent;
 
@@ -34,23 +34,41 @@ public class PlayerMovement : MonoBehaviour
         clickAction.action.Disable();
     }
 
-    void Update()
+    private void OnTriggerEnter(Collider other)
     {
-        if (Physics.Raycast(transform.position + Vector3.up * 0.2f, Vector3.down, 
-            out RaycastHit hit, 1.0f, walkableLayer, QueryTriggerInteraction.Ignore))
+        if (other.CompareTag("PillarTrigger"))
         {
-            Pillar tileUnderFoot = hit.collider.GetComponentInParent<Pillar>();
-
-            if (tileUnderFoot != currentTile)
-            {
-                if (currentTile != null) currentTile.RemoveWeight();
-
-                currentTile = tileUnderFoot;
-
-                if (currentTile != null) currentTile.AddWeight(transform);
-            }
+            Pillar pillar = other.GetComponentInParent<Pillar>();
+            if (pillar != null) pillar.AddWeight(transform);
         }
     }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("PillarTrigger"))
+        {
+            Pillar pillar = other.GetComponentInParent<Pillar>();
+            if (pillar != null) pillar.RemoveWeight();
+        }
+    }
+
+    //void Update()
+    //{
+    //    if (Physics.Raycast(transform.position + Vector3.up * 0.2f, Vector3.down, 
+    //        out RaycastHit hit, 1.0f, walkableLayer, QueryTriggerInteraction.Ignore))
+    //    {
+    //        Pillar tileUnderFoot = hit.collider.GetComponentInParent<Pillar>();
+
+    //        if (tileUnderFoot != currentTile)
+    //        {
+    //            if (currentTile != null) currentTile.RemoveWeight();
+
+    //            currentTile = tileUnderFoot;
+
+    //            if (currentTile != null) currentTile.AddWeight(transform);
+    //        }
+    //    }
+    //}
 
     void Move(InputAction.CallbackContext context)
     {

@@ -15,6 +15,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private float slideDuration = 1.2f;
     [SerializeField] private AnimationCurve ease = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
+    [SerializeField] private RectTransform teller;
     [SerializeField] private RectTransform menuPanel;
     [SerializeField] private GameObject mainButtons;
     [SerializeField] private GameObject levelsPanel;
@@ -26,6 +27,7 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private Vector3 menuCamPos, gameCamPos;
     [SerializeField] private Vector2 menuUIPos, gameUIPos;
+    [SerializeField] private Vector2 menuTellerPos, gameTellerPos;
     private bool busy;
     private readonly List<Button> levelButtons = new List<Button>();
 
@@ -175,6 +177,7 @@ public class UIManager : MonoBehaviour
     {
         cameraRig.position = Vector3.Lerp(menuCamPos, gameCamPos, p);
         menuPanel.anchoredPosition = Vector2.Lerp(menuUIPos, gameUIPos, p);
+        teller.anchoredPosition = Vector2.Lerp(menuTellerPos, gameTellerPos, p);
     }
 
     void SetHud(bool value)

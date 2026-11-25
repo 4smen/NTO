@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class RoomManager : MonoBehaviour
 {
@@ -71,7 +72,7 @@ public class RoomManager : MonoBehaviour
         LevelSO level = levels[index];
 
         GetComponent<TimedSequence>().StopTimer();
-        playerTransform.GetComponent<PlayerMovement>().ResetDestination();
+        playerTransform.GetComponent<Player>().ResetDestination();
 
         foreach (var unsubscribe in cleanupSubscriptions) unsubscribe?.Invoke();
         cleanupSubscriptions.Clear();
@@ -120,7 +121,11 @@ public class RoomManager : MonoBehaviour
 
         if (grid.TryGetValue((RoomSurface.Floor, level.playerStartCoord), out Pillar startPillar) && playerTransform != null)
         {
-            playerTransform.position = startPillar.transform.position + Vector3.up * 1f;
+            NavMeshAgent agent = playerTransform.GetComponent<NavMeshAgent>();
+            Vector3 startPos = startPillar.transform.position + Vector3.up * 1f;
+
+            if (index != 0) agent.ResetPath();
+            agent.Warp(startPos);
         }
 
         GameSession.SetCurrent(index);
@@ -131,7 +136,7 @@ public class RoomManager : MonoBehaviour
     {
         LevelSO level = levels[currentLevelIndex];
         if (level.timedSequence) GetComponent<TimedSequence>().StartTimer(level.timeLeft);
-        if (level.introDialogue != null) GetComponent<NarratorManager>().TriggerDialogue(level.introDialogue);
+        if (level.introDialogue != null) NarratorManager.Singletone.TriggerDialogue(level.introDialogue);
         Base.Singletone.UpdateNavMesh();
     }
 
