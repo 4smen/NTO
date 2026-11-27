@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23b331e67c018aa48a79199fa23a54ce, type: 3}
   m_Name: Level3_intro
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequenceSO
-  lines: []
+  lines:
+  - 
   playOnlyOnce: 1

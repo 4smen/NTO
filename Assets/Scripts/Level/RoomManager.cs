@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -12,6 +11,7 @@ public class RoomManager : MonoBehaviour
     [SerializeField] private Transform floorContainer;
     [SerializeField] private Transform eastWallContainer;
     [SerializeField] private Transform westWallContainer;
+    [SerializeField] private PillarSO pillarNone;
 
     public int LevelCount => levels.Count;
 
@@ -20,6 +20,18 @@ public class RoomManager : MonoBehaviour
     int currentLevelIndex;
 
     public static RoomManager Singletone;
+
+    void OnEnable()
+    {
+        GameEvents.OnTargetReachedCallback += CompleteCurrentLevel;
+        GameEvents.OnPlayerKilledByLaserCallback += RestartLevel;
+    }
+
+    void OnDisable()
+    {
+        GameEvents.OnTargetReachedCallback -= CompleteCurrentLevel;
+        GameEvents.OnPlayerKilledByLaserCallback -= RestartLevel;
+    }
 
     void Awake()
     {
@@ -67,7 +79,11 @@ public class RoomManager : MonoBehaviour
 
     public void LoadLevel(int index, bool beginLogic = true)
     {
-        if (index < 0 || index >= levels.Count) return;
+        if (levels == null || index < 0 || index >= levels.Count || levels[index] == null)
+        {
+            Debug.LogWarning($"Некорректный индекс уровня или пустой LevelSO: {index}");
+            return;
+        }
         currentLevelIndex = index;
         LevelSO level = levels[index];
 
@@ -84,7 +100,7 @@ public class RoomManager : MonoBehaviour
             if (!grid.TryGetValue((tileCfg.surface, tileCfg.coord), out Pillar pillar)) continue;
             pillar.ClearSources();
             pillar.ConfigureForLevel(
-                    tileCfg.type,
+                    tileCfg.pillarData,
                     tileCfg.defaultHeight,
                     tileCfg.activeHeight,
                     tileCfg.rotation,
@@ -98,19 +114,24 @@ public class RoomManager : MonoBehaviour
         foreach (var kvp in grid)
         {
             if (configured.Contains(kvp.Value)) continue;
+            kvp.Value.link = null;
             kvp.Value.ClearSources();
-            kvp.Value.ConfigureForLevel(Base.PillarType.None, 0, 0, 0, false, false);
+            kvp.Value.ConfigureForLevel(pillarNone, 0, 0, 0, false, false);
         }
 
 
         foreach (var link in level.links)
         {
+            if (link.triggerSurface == link.targetSurface && link.triggerCoord == link.targetCoord) continue;
             if (grid.TryGetValue((link.triggerSurface, link.triggerCoord), out Pillar trigger) &&
                 grid.TryGetValue((link.targetSurface, link.targetCoord), out Pillar target))
             {
                 bool invert = link.invertSignal;
                 target.AddSource(trigger, invert);
                 Action<bool> handler = (isActive) => target.SetActiveState(invert ? !isActive : isActive);
+
+                trigger.link = target;
+                target.link = trigger;
 
                 trigger.OnActivationChangedCallback += handler;
                 cleanupSubscriptions.Add(() => trigger.OnActivationChangedCallback -= handler);
@@ -124,8 +145,11 @@ public class RoomManager : MonoBehaviour
             NavMeshAgent agent = playerTransform.GetComponent<NavMeshAgent>();
             Vector3 startPos = startPillar.transform.position + Vector3.up * 1f;
 
-            if (index != 0) agent.ResetPath();
-            agent.Warp(startPos);
+            if (agent != null)
+            {
+                if (index != 0) agent.ResetPath();
+                agent.Warp(startPos);
+            }
         }
 
         GameSession.SetCurrent(index);
@@ -137,17 +161,18 @@ public class RoomManager : MonoBehaviour
         LevelSO level = levels[currentLevelIndex];
         if (level.timedSequence) GetComponent<TimedSequence>().StartTimer(level.timeLeft);
         if (level.introDialogue != null) NarratorManager.Singletone.TriggerDialogue(level.introDialogue);
-        Base.Singletone.UpdateNavMesh();
+        GameEvents.InvokeNavMeshExpired();
     }
 
+
     public void LoadNextLevel() => LoadLevel(currentLevelIndex + 1);
+
     public void RestartLevel()
     {
         RewindManager.ClearAllHistory();
         GetComponent<TimedSequence>().StopTimer();
         LoadLevel(currentLevelIndex);
     }
-
 
     public void CompleteCurrentLevel()
     {

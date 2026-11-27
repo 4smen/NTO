@@ -14,37 +14,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
   playerStartCoord: {x: 6, y: 6}
   tiles:
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: d9b0ac768c2d7bc469a59c3c287a34a2, type: 2}
+    surface: 0
     coord: {x: 3, y: 3}
     rotation: 0
-    type: 2
     defaultHeight: 0
     activeHeight: 1
     startActive: 0
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
     coord: {x: 2, y: 3}
     rotation: 0
-    type: 0
     defaultHeight: 1
     activeHeight: 1
     startActive: 0
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: 336f34aacd0baae4590465d34db32a06, type: 2}
+    surface: 0
     coord: {x: 3, y: 1}
     rotation: 0
-    type: 1
     defaultHeight: 0
     activeHeight: 0
     startActive: 0
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
     coord: {x: 0, y: 0}
     rotation: 0
-    type: 0
     defaultHeight: 0
     activeHeight: 0
     startActive: 0

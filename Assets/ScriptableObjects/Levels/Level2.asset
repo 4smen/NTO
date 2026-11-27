@@ -12,75 +12,75 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb38c186cffd7114fad3004591107316, type: 3}
   m_Name: Level2
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
-  playerStartCoord: {x: 0, y: 0}
+  playerStartCoord: {x: 3, y: 1}
   tiles:
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: d9b0ac768c2d7bc469a59c3c287a34a2, type: 2}
+    surface: 0
     coord: {x: 5, y: 3}
     rotation: 0
-    type: 2
     defaultHeight: 0
     activeHeight: 1
     startActive: 0
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
     coord: {x: 4, y: 3}
     rotation: 0
-    type: 0
     defaultHeight: 0
     activeHeight: 1
     startActive: 1
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: e9d8a161bccb07c4cb71a75353d3161b, type: 2}
+    surface: 0
     coord: {x: 4, y: 2}
     rotation: 0
-    type: 4
     defaultHeight: 1
     activeHeight: 1
     startActive: 0
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: e72312a3a3507f34e85eb81740aaf038, type: 2}
+    surface: 0
     coord: {x: 5, y: 1}
     rotation: 180
-    type: 6
     defaultHeight: 0
     activeHeight: 0
     startActive: 0
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: dd98f151a6c3dcc4693e866d007e7ca7, type: 2}
+    surface: 0
     coord: {x: 5, y: 5}
     rotation: 0
-    type: 5
     defaultHeight: 0
     activeHeight: 0
-    startActive: 0
+    startActive: 1
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
+    surface: 0
     coord: {x: 2, y: 3}
     rotation: 0
-    type: 3
     defaultHeight: 1
     activeHeight: 2
     startActive: 1
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: 336f34aacd0baae4590465d34db32a06, type: 2}
+    surface: 0
     coord: {x: 2, y: 4}
     rotation: 0
-    type: 1
     defaultHeight: 1
     activeHeight: 1
     startActive: 0
     triggerDialogue: 0
     dialogSequence: {fileID: 0}
-  - surface: 0
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
     coord: {x: 3, y: 3}
     rotation: 0
-    type: 0
     defaultHeight: 1
     activeHeight: 1
     startActive: 0

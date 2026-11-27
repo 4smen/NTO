@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Audio;
 
 public class NarratorManager : MonoBehaviour
 {
@@ -28,8 +27,16 @@ public class NarratorManager : MonoBehaviour
 
     public void TriggerDialogue(DialogueSequenceSO sequence, bool interruptCurrent = false)
     {
-        if (sequence == null || sequence.lines.Count == 0) return;
-        if (sequence.playOnlyOnce && playedSequences.Contains(sequence)) return;
+        if (sequence == null || sequence.lines.Count == 0)
+        {
+            Debug.LogWarning($"Не найден DialogueSequenceSO или диалог пустой");
+            return;
+        }
+        if (sequence.playOnlyOnce && playedSequences.Contains(sequence))
+        {
+            Debug.LogWarning($"Диалог уже был проигран");
+            return;
+        }
 
         if (interruptCurrent)
         {

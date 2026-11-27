@@ -11,8 +11,8 @@ public class RewindablePillar : Rewindable
         get
         {
             var t = pillar.currentType;
-            return t == Base.PillarType.Controller
-                || t == Base.PillarType.Elevator;
+            return t == PillarType.Controller
+                || t == PillarType.Elevator;
         }
     }
 

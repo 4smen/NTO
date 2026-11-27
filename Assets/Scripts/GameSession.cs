@@ -43,7 +43,7 @@ public static class GameSession
 
     public static void MarkCompleted(int index)
     {
-        completed.Add(index);
+        if (!completed.Contains(index)) completed.Add(index);
         HighestUnlocked = Mathf.Max(HighestUnlocked, index + 1);
     }
 

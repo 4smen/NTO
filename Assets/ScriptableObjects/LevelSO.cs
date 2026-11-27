@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public enum RoomSurface
@@ -12,10 +13,10 @@ public enum RoomSurface
 [Serializable]
 public struct TileConfig
 {
+    public PillarSO pillarData;
     public RoomSurface surface;
     public Vector2Int coord;
     public int rotation;
-    public Base.PillarType type;
     public int defaultHeight; 
     public int activeHeight;
     public bool startActive;
@@ -33,7 +34,7 @@ public struct TileLink
     public bool invertSignal;
 }
 
-[CreateAssetMenu(fileName = "LevelSO", menuName = "Scriptable Objects/LevelSO")]
+[CreateAssetMenu(fileName = "LevelSO", menuName = "Scriptable Objects/Level SO")]
 public class LevelSO : ScriptableObject
 {
     public Vector2Int playerStartCoord = new Vector2Int(3, 0);
@@ -46,4 +47,26 @@ public class LevelSO : ScriptableObject
 
     public bool timedSequence = false;
     public float timeLeft;
+
+#if UNITY_EDITOR
+    private const string DefaultPillarPath = "Assets/ScriptableObjects/Pillars/None.asset";
+
+    private void OnValidate()
+    {
+        if (tiles == null || tiles.Count == 0) return;
+
+        PillarSO defaultPillar = AssetDatabase.LoadAssetAtPath<PillarSO>(DefaultPillarPath);
+        if (defaultPillar == null) return;
+
+        for (int i = 0; i < tiles.Count; i++)
+        {
+            if (tiles[i].pillarData == null)
+            {
+                TileConfig tile = tiles[i];
+                tile.pillarData = defaultPillar;
+                tiles[i] = tile;
+            }
+        }
+    }
+#endif
 }

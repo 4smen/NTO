@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI;
 
 public class RewindManager : MonoBehaviour
 {
@@ -93,7 +92,7 @@ public class RewindManager : MonoBehaviour
     {
         if (active == value) return;
         active = value;
-        print($"поменяли состояние времени на {value}");
+        print($"Поменяли состояние времени на {value}");
 
         if (!active)
         {

@@ -1,8 +1,8 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PillarSO", menuName = "Scriptable Objects/PillarSO")]
+[CreateAssetMenu(fileName = "PillarSO", menuName = "Scriptable Objects/Pillar SO")]
 public class PillarSO : ScriptableObject
 {
-    public Base.PillarType type;
+    public PillarType type;
     public Material[] markersMaterials;
 }

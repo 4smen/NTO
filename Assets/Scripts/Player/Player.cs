@@ -16,11 +16,11 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float minDistBetweenDestinations = 2f;
 
-    Pillar currentTile;
+    Pillar currentPillar;
     public bool canClick = true;
 
     [SerializeField] private InputActionReference clickAction;
-    public static event Action<RaycastHit> OnDestinationChangeCallback;
+    public static event Action<Vector3> OnDestinationChangeCallback;
 
     private void OnEnable()
     {
@@ -52,23 +52,45 @@ public class Player : MonoBehaviour
         }
     }
 
-    //void Update()
-    //{
-    //    if (Physics.Raycast(transform.position + Vector3.up * 0.2f, Vector3.down, 
-    //        out RaycastHit hit, 1.0f, walkableLayer, QueryTriggerInteraction.Ignore))
-    //    {
-    //        Pillar tileUnderFoot = hit.collider.GetComponentInParent<Pillar>();
+    void Update()
+    {
+        if (!GameSession.IsPlaying || RewindManager.IsActive)
+        {
+            ClearHighlight();
+            return;
+        }
 
-    //        if (tileUnderFoot != currentTile)
-    //        {
-    //            if (currentTile != null) currentTile.RemoveWeight();
+        var mousePosition = Mouse.current.position.ReadValue();
+        Ray ray = Camera.main.ScreenPointToRay(mousePosition);
+        RaycastHit hit;
 
-    //            currentTile = tileUnderFoot;
+        if (Physics.Raycast(ray, out hit, 100f, walkableLayer))
+        {
+            Pillar pillar = hit.collider.GetComponentInParent<Pillar>();
 
-    //            if (currentTile != null) currentTile.AddWeight(transform);
-    //        }
-    //    }
-    //}
+            if (pillar != null && pillar.link != null && pillar.currentType != PillarType.Target)
+            {
+                if (currentPillar != pillar)
+                {
+                    ClearHighlight();
+                    currentPillar = pillar;
+                    currentPillar.Highlight(true);
+                }
+                return;
+            }
+        }
+
+        ClearHighlight();
+    }
+
+    void ClearHighlight()
+    {
+        if (currentPillar != null)
+        {
+            currentPillar.Highlight(false);
+            currentPillar = null;
+        }
+    }
 
     void Move(InputAction.CallbackContext context)
     {
@@ -83,17 +105,20 @@ public class Player : MonoBehaviour
         if (Physics.Raycast(ray.origin, ray.direction, out hit, 100f, walkableLayer))
         {
             print(hit.collider.gameObject.name);
-
-            Instantiate(moveAnimation, hit.point, Quaternion.identity);
-            SetDestination(hit);
+            Pillar pillar = hit.collider.GetComponent<Pillar>();
+            if (pillar != null)
+            {
+                Instantiate(moveAnimation, hit.point, Quaternion.identity);
+                SetDestination(pillar.trigger.transform.position);
+            }
         }
     }
 
-    public void SetDestination(RaycastHit hit)
+    public void SetDestination(Vector3 point)
     {
-        agent.destination = hit.point;
+        agent.destination = point;
 
-        OnDestinationChangeCallback?.Invoke(hit);
+        OnDestinationChangeCallback?.Invoke(point);
     }
     public void ResetDestination() => agent.ResetPath();
 

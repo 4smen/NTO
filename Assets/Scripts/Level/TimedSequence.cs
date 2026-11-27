@@ -15,6 +15,8 @@ public class TimedSequence : MonoBehaviour
     public float time;
     float timeLeft;
 
+    Coroutine sequenceRoutine;
+
     void Update()
     {
         if (updateTime)
@@ -23,7 +25,7 @@ public class TimedSequence : MonoBehaviour
             timerText.SetText($"{(int)((time % 3600f) / 60f):00}:{(int)(time % 60f):00}");
             if (time <= 0f)
             {
-                StartCoroutine(Sequence());
+                sequenceRoutine = StartCoroutine(Sequence());
                 updateTime = false;
             }
         }
@@ -31,6 +33,7 @@ public class TimedSequence : MonoBehaviour
 
     public void StartTimer(float newTime)
     {
+        if (timeLeft <= 0f) return;
         timeLeft = newTime;
         time = timeLeft;
         updateTime = true;
@@ -39,7 +42,7 @@ public class TimedSequence : MonoBehaviour
     public void StopTimer()
     {
         updateTime = false;
-        StopCoroutine(Sequence());
+        if (sequenceRoutine != null) StopCoroutine(sequenceRoutine);
         laserPillars.localPosition = startPosition;
     }
 
