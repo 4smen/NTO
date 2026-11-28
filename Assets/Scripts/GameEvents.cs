@@ -6,12 +6,12 @@ public static class GameEvents
     public static event Action OnTargetReachedCallback;
     public static event Action OnPlayerKilledByLaserCallback;
     public static event Action OnNavMeshExpiredCallback;
-    public static event Action<DialogueSequenceSO> OnDialogueTriggeredCallback;
+    public static event Action<DialogueSequenceSO, bool> OnDialogueTriggeredCallback;
 
     public static void InvokeTargetReached() => OnTargetReachedCallback?.Invoke();
     public static void InvokePlayerKilledByLaser() => OnPlayerKilledByLaserCallback?.Invoke();
     public static void InvokeNavMeshExpired() => OnNavMeshExpiredCallback?.Invoke();
-    public static void InvokeDialogueTriggered(DialogueSequenceSO seq) => OnDialogueTriggeredCallback?.Invoke(seq);
+    public static void InvokeDialogueTriggered(DialogueSequenceSO seq, bool interrupt = false) => OnDialogueTriggeredCallback?.Invoke(seq, interrupt);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()

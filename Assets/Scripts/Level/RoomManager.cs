@@ -12,6 +12,7 @@ public class RoomManager : MonoBehaviour
     [SerializeField] private Transform eastWallContainer;
     [SerializeField] private Transform westWallContainer;
     [SerializeField] private PillarSO pillarNone;
+    //public ParticleSystem spawnVFX;
 
     public int LevelCount => levels.Count;
 
@@ -106,7 +107,10 @@ public class RoomManager : MonoBehaviour
                     tileCfg.rotation,
                     tileCfg.startActive,
                     tileCfg.triggerDialogue,
-                    tileCfg.dialogSequence
+                    tileCfg.dialogSequence,
+                    tileCfg.accessory,
+                    tileCfg.upgrade,
+                    $"{currentLevelIndex}:{tileCfg.surface}:{tileCfg.coord.x},{tileCfg.coord.y}"
                 );
             configured.Add(pillar);
         }
@@ -160,7 +164,7 @@ public class RoomManager : MonoBehaviour
     {
         LevelSO level = levels[currentLevelIndex];
         if (level.timedSequence) GetComponent<TimedSequence>().StartTimer(level.timeLeft);
-        if (level.introDialogue != null) NarratorManager.Singletone.TriggerDialogue(level.introDialogue);
+        if (level.introDialogue != null) GameEvents.InvokeDialogueTriggered(level.introDialogue);
         GameEvents.InvokeNavMeshExpired();
     }
 
@@ -176,7 +180,9 @@ public class RoomManager : MonoBehaviour
 
     public void CompleteCurrentLevel()
     {
+        bool firstTime = !GameSession.IsCompleted(currentLevelIndex);
         GameSession.MarkCompleted(currentLevelIndex);
+        if (firstTime) GameSession.AddRewindUpgrade();
 
         if (currentLevelIndex + 1 < levels.Count) LoadNextLevel();
         else GameSession.RaiseGameCompleted();

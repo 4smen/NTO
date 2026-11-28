@@ -7,16 +7,16 @@ public static class AccessoryInventory
     private static readonly HashSet<AccessorySO> unlocked = new HashSet<AccessorySO>();
     private static readonly Dictionary<AccessorySlot, AccessorySO> equipped = new Dictionary<AccessorySlot, AccessorySO>();
 
-    public static event Action<AccessorySO> OnUnlocked;
-    public static event Action<AccessorySlot, AccessorySO> OnEquippedChanged;
+    public static event Action<AccessorySO> OnUnlockedCallback;
+    public static event Action<AccessorySlot, AccessorySO> OnEquippedChangedCallback;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
     {
         unlocked.Clear();
         equipped.Clear();
-        OnUnlocked = null;
-        OnEquippedChanged = null;
+        OnUnlockedCallback = null;
+        OnEquippedChangedCallback = null;
     }
 
     public static bool IsUnlocked(AccessorySO a) => a != null && unlocked.Contains(a);
@@ -24,7 +24,7 @@ public static class AccessoryInventory
     public static bool Unlock(AccessorySO a)
     {
         if (a == null || !unlocked.Add(a)) return false;
-        OnUnlocked?.Invoke(a);
+        OnUnlockedCallback?.Invoke(a);
         return true;
     }
 
@@ -37,13 +37,13 @@ public static class AccessoryInventory
     {
         if (a == null || !IsUnlocked(a) || IsEquipped(a)) return;
         equipped[a.slot] = a;
-        OnEquippedChanged?.Invoke(a.slot, a);
+        OnEquippedChangedCallback?.Invoke(a.slot, a);
     }
 
     public static void Unequip(AccessorySlot slot)
     {
         if (!equipped.Remove(slot)) return;
-        OnEquippedChanged?.Invoke(slot, null);
+        OnEquippedChangedCallback?.Invoke(slot, null);
     }
 
     public static IEnumerable<AccessorySO> Equipped => equipped.Values;

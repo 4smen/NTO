@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
@@ -13,25 +14,33 @@ public class RewindManager : MonoBehaviour
     [SerializeField] private float startRewindSeconds = 3f;
     [SerializeField] private float hardCapSeconds = 20f;
     [SerializeField] private float cooldown = 8f;
+    [SerializeField] private float minCooldown = 1f;
+    [SerializeField] private float upgradeStepSeconds = 0.2f;
 
     [SerializeField] private Camera cam;
     [SerializeField] private LayerMask rewindableMask;
     [SerializeField] private int highlightLayer;
 
     [SerializeField] private Volume grayVolume;
-    [SerializeField] private Image cooldownImage;
+    //[SerializeField] private Image cooldownImage;
     [SerializeField] private float fadeSpeed = 6f;
     [SerializeField] private Material ghostMaterial;
 
-    public float RewindSeconds { get; private set; }
+    public int Upgrades => GameSession.RewindUpgrades;
+    public int SelectedStep { get; private set; }
+    public bool SliderUnlocked => Upgrades >= 1;
+    public float RewindSeconds => StepToSeconds(SelectedStep);
+    public float MaxRewindSeconds => StepToSeconds(Upgrades);
+    public float StepToSeconds(int step) => Mathf.Min(startRewindSeconds + step * upgradeStepSeconds, hardCapSeconds);
     public float CooldownRemaining => Mathf.Max(0f, cooldownEnd - Time.time);
-    public float CooldownDuration => cooldown;
+    public float CooldownDuration => Mathf.Max(minCooldown, cooldown - GameSession.CooldownReduction);
     public bool IsReady => CooldownRemaining <= 0f;
 
     [SerializeField] private InputActionReference clickAction;
 
     public event Action<bool> OnModeChanged;
     public event Action<Rewindable> OnRewound;
+    public event Action<int> OnStepChanged;
 
     bool active;
     float cooldownEnd;
@@ -46,12 +55,14 @@ public class RewindManager : MonoBehaviour
     {
         clickAction.action.Enable();
         clickAction.action.performed += ToggleState;
+        GameSession.OnRewindUpgradesChangedCallback += HandleUpgrade;
     }
 
     void OnDisable()
     {
         clickAction.action.performed -= ToggleState;
         clickAction.action.Disable();
+        GameSession.OnRewindUpgradesChangedCallback -= HandleUpgrade;
     }
 
     void Awake()
@@ -61,7 +72,7 @@ public class RewindManager : MonoBehaviour
 
         DontDestroyOnLoad(Singletone);
 
-        RewindSeconds = startRewindSeconds;
+        SelectedStep = Upgrades;
         Rewindable.HistorySeconds = hardCapSeconds;
     }
 
@@ -74,8 +85,14 @@ public class RewindManager : MonoBehaviour
         }
         if (active)
         {
-            UpdateHover(Mouse.current);
-            if (Mouse.current.leftButton.wasPressedThisFrame) TryRewindHovered();
+            bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+
+            UpdateHover(Mouse.current, overUI);
+            if (!overUI)
+            {
+                HandleWheel();
+                if (Mouse.current.leftButton.wasPressedThisFrame) TryRewindHovered();
+            }
         }
 
         if (grayVolume != null) grayVolume.weight = Mathf.MoveTowards(grayVolume.weight, active ? 1f : 0f, fadeSpeed * Time.deltaTime);
@@ -105,13 +122,13 @@ public class RewindManager : MonoBehaviour
     }
 
 
-    void UpdateHover(Mouse mouse)
+    void UpdateHover(Mouse mouse, bool overUI)
     {
-        Rewindable found = null;
+        Rewindable found = overUI ? hovered : null;
         Ray ray = cam.ScreenPointToRay(mouse.position.ReadValue());
 
         int mask = rewindableMask | (1 << highlightLayer);
-        if (Physics.Raycast(ray, out RaycastHit hit, 200f, mask, QueryTriggerInteraction.Ignore))
+        if (!overUI && Physics.Raycast(ray, out RaycastHit hit, 200f, mask, QueryTriggerInteraction.Ignore))
         {
             var r = hit.collider.GetComponentInParent<Rewindable>();
             if (r != null && r.CanRewind) found = r;
@@ -156,16 +173,34 @@ public class RewindManager : MonoBehaviour
         if (!hovered.TryGetPast(RewindSeconds, out RewindState past) || !hovered.Differs(past)) return;
         if (!hovered.Restore(past)) return;
 
-        cooldownEnd = Time.time + cooldown;
+        cooldownEnd = Time.time + CooldownDuration;
         OnRewound?.Invoke(hovered);
         SetMode(false);
     }
 
 
-    public void UpgradeRewindTime(float addSeconds)
+    public void UpgradeRewindTime(float addSeconds) => GameSession.AddRewindUpgrade();
+
+    void HandleUpgrade(int upgrades)
     {
-        RewindSeconds = Mathf.Min(RewindSeconds + addSeconds, hardCapSeconds);
-        print($"апнулись до {RewindSeconds + addSeconds}");
+        SelectedStep = upgrades;
+        OnStepChanged?.Invoke(SelectedStep);
+    }
+
+    public void SetStep(int step)
+    {
+        step = Mathf.Clamp(step, 0, Upgrades);
+        if (step == SelectedStep) return;
+        SelectedStep = step;
+        OnStepChanged?.Invoke(SelectedStep);
+    }
+
+    void HandleWheel()
+    {
+        if (!SliderUnlocked) return;
+        float scroll = Mouse.current.scroll.ReadValue().y;
+        if (scroll > 0f) SetStep(SelectedStep + 1);
+        else if (scroll < 0f) SetStep(SelectedStep - 1);
     }
 
     public static void ClearAllHistory()

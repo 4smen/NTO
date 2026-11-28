@@ -1,10 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.AI;
 
-public enum PillarType { None, Target, Elevator, Controller, Button, LaserReceiver, LaserSender }
+public enum PillarType { None, Target, Elevator, Controller, Button, LaserReceiver, LaserSender, Accessory, Lever, Upgrade }
 
 struct Source
 {
@@ -34,6 +35,21 @@ public class Pillar : MonoBehaviour
     [SerializeField] private Transform receiverFront;
     [SerializeField] private float maxReceiveAngle = 30f;
 
+    [Header("Accessory")]
+    GameObject display;
+
+    public Transform accessoryAnchor;
+    AccessorySO tileAccessory;
+
+    UpgradeSO tileUpgrade;
+    string upgradeKey;
+    bool pickupAvailable;
+    bool pickupTaken;
+
+    [Header("Lever")]
+    [SerializeField] private Material pressedMaterial;
+    [SerializeField] private float leverPressTime = 0.12f;
+
     readonly List<Source> sources = new List<Source>();
 
     [Header("Links")]
@@ -61,6 +77,7 @@ public class Pillar : MonoBehaviour
     Coroutine moveRoutine;
     Coroutine rotateRoutine;
     Coroutine resyncRoutine;
+    Coroutine leverRoutine;
 
     public event Action<bool> OnActivationChangedCallback;
 
@@ -98,6 +115,16 @@ public class Pillar : MonoBehaviour
             case PillarType.Button:
                 SetActiveState(true);
                 break;
+            case PillarType.Lever:
+                SetActiveState(!isActive);
+                PressLever(isActive);
+                break;
+            case PillarType.Accessory:
+                CollectAccessory();
+                break;
+            case PillarType.Upgrade:
+                CollectUpgrade();
+                break;
         }
     }
 
@@ -105,13 +132,16 @@ public class Pillar : MonoBehaviour
     {
         print("оооо вышли");
         if (currentType == PillarType.Button) SetActiveState(false);
+        //else if (currentType == PillarType.Lever) PressLever(false);
     }
 
     public void Highlight(bool state)
     {
         if (highlightVFX == null) return;
 
-        bool finalState = (currentType == PillarType.Target) ? true : state;
+        bool alwaysOn = currentType == PillarType.Target
+                        || ((currentType == PillarType.Accessory || currentType == PillarType.Upgrade) && pickupAvailable);
+        bool finalState = alwaysOn ? true : state;
 
         if (isHighlighted == finalState) return;
         isHighlighted = finalState;
@@ -128,8 +158,17 @@ public class Pillar : MonoBehaviour
 
     public void InitializeGridCoord(Vector2Int coord) => GridCoord = coord;
 
-    public void ConfigureForLevel(PillarSO data, int baseHeight, int targetActiveHeight, int rotation = 0, 
-        bool startActive = false, bool triggerDialogue = false, DialogueSequenceSO dialogueSequence = null)
+    public void ConfigureForLevel(
+        PillarSO data, 
+        int baseHeight, 
+        int targetActiveHeight, 
+        int rotation = 0, 
+        bool startActive = false, 
+        bool triggerDialogue = false, 
+        DialogueSequenceSO dialogueSequence = null, 
+        AccessorySO accessory = null, 
+        UpgradeSO upgrade = null,
+        string pickupKey = null)
     {
         inactiveHeightCells = baseHeight;
         activeHeightCells = targetActiveHeight;
@@ -141,6 +180,9 @@ public class Pillar : MonoBehaviour
             Debug.LogWarning($"Не найден PillarSO в настройках уровня");
             return;
         }
+
+        ResetLeverCap();
+        SetupPickup(data.type, accessory, upgrade, pickupKey);
 
         if (pillarSO != null && pillarSO.type != PillarType.None && pillarSO.type == data.type)
         {
@@ -160,15 +202,15 @@ public class Pillar : MonoBehaviour
 
         UpdateLaserState();
 
-        if (pillarSO.type == PillarType.Target) Highlight(true);
-        else Highlight(false);
-
         if (pillarSO.type == PillarType.None && !triggerDialogue) trigger.SetActive(false);
         else trigger.SetActive(true);
 
         isDialogue = triggerDialogue;
         if (isDialogue) dialogueSequenceSO = dialogueSequence;
         else dialogueSequenceSO = null;
+
+        if (pillarSO.type == PillarType.Target) Highlight(true);
+        else Highlight(false);
 
         print($"Жестоко проконфигурировали {name}: поменяли тип на {data.type}");
     }
@@ -357,6 +399,62 @@ public class Pillar : MonoBehaviour
 
     #endregion
 
+    #region Lever
+
+    void PressLever(bool pressed)
+    {
+        if (leverRoutine != null) StopCoroutine(leverRoutine);
+        leverRoutine = StartCoroutine(LeverCapRoutine(pressed));
+    }
+
+    void ResetLeverCap()
+    {
+        if (leverRoutine != null) StopCoroutine(leverRoutine);
+        leverRoutine = null;
+    }
+
+    IEnumerator LeverCapRoutine(bool pressed)
+    {
+        if (pressed)
+        {
+            Material startMat = new Material(markers[1].sharedMaterial);
+            Material currentMat = markers[1].material;
+
+            float time = 0f;
+            while (time < leverPressTime)
+            {
+                time += Time.deltaTime;
+                float t = time / leverPressTime;
+                currentMat.Lerp(startMat, pressedMaterial, t);
+                yield return null;
+            }
+
+            markers[1].material = pressedMaterial;
+            print(pressed);
+        }
+        else
+        {
+            Material startMat = new Material(markers[1].sharedMaterial);
+            Material currentMat = markers[1].material;
+
+            float time = 0f;
+            while (time < leverPressTime)
+            {
+                time += Time.deltaTime;
+                float t = time / leverPressTime;
+                currentMat.Lerp(startMat, pillarSO.markersMaterials[1], t);
+                yield return null;
+            }
+
+            markers[1].material = pillarSO.markersMaterials[1];
+            print(pressed);
+        }
+
+        leverRoutine = null;
+    }
+
+    #endregion
+
     #region Rewind
 
     public Vector3 LocalPosForHeight(int h) => baseLocalPos + extendDirection.normalized * (h * cellSize);
@@ -410,6 +508,82 @@ public class Pillar : MonoBehaviour
             int h = isActive ? activeHeightCells : inactiveHeightCells;
             if (currentHeightCells != h) MoveToHeight(h);
         }
+    }
+
+    #endregion
+
+    #region Pickups (Accessory, Upgrade)
+
+    void SetupPickup(PillarType newType, AccessorySO accessory, UpgradeSO upgrade, string key)
+    {
+        tileAccessory = newType == PillarType.Accessory ? accessory : null;
+        tileUpgrade = newType == PillarType.Upgrade ? upgrade : null;
+        upgradeKey = key;
+        pickupTaken = false;
+
+        bool hadDisplay = display != null;
+        ClearPickupDisplay();
+
+        GameObject prefab = null;
+        pickupAvailable = false;
+
+        if (tileAccessory != null && !AccessoryInventory.IsUnlocked(tileAccessory))
+        {
+            pickupAvailable = true;
+            prefab = tileAccessory.pickupPrefab != null ? tileAccessory.pickupPrefab : tileAccessory.prefab;
+        }
+        else if (tileUpgrade != null && !GameSession.IsPickupCollected(upgradeKey))
+        {
+            pickupAvailable = true;
+            prefab = tileUpgrade.pickupPrefab;
+        }
+
+        if (pickupAvailable && prefab != null)
+        {
+            Transform anchor = accessoryAnchor != null ? accessoryAnchor : transform;
+            display = Instantiate(prefab, anchor, false);
+
+            foreach (var c in display.GetComponentsInChildren<Collider>()) Destroy(c);
+            if (!display.TryGetComponent<PickupVisual>(out _))
+                display.AddComponent<PickupVisual>();
+        }
+
+        if (tileAccessory != null || tileUpgrade != null || hadDisplay) Highlight(pickupAvailable);
+    }
+
+    void ClearPickupDisplay()
+    {
+        if (display == null) return;
+        Destroy(display);
+        display = null;
+    }
+
+    void CollectAccessory()
+    {
+        if (tileAccessory == null || !AccessoryInventory.Unlock(tileAccessory)) return;
+
+        pickupAvailable = false;
+        ClearPickupDisplay();
+        Highlight(false);
+
+        if (tileAccessory.pickupComment != null && NarratorManager.Singletone != null)
+            GameEvents.InvokeDialogueTriggered(tileAccessory.pickupComment, true);
+    }
+
+    void CollectUpgrade()
+    {
+        if (tileUpgrade == null || pickupTaken || GameSession.IsPickupCollected(upgradeKey)) return;
+
+        pickupTaken = true;
+        GameSession.MarkPickupCollected(upgradeKey);
+        tileUpgrade.Apply();
+
+        pickupAvailable = false;
+        ClearPickupDisplay();
+        Highlight(false);
+
+        if (tileUpgrade.pickupComment != null && NarratorManager.Singletone != null)
+            GameEvents.InvokeDialogueTriggered(tileUpgrade.pickupComment, true);
     }
 
     #endregion

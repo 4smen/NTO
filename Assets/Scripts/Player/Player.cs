@@ -105,11 +105,16 @@ public class Player : MonoBehaviour
         if (Physics.Raycast(ray.origin, ray.direction, out hit, 100f, walkableLayer))
         {
             print(hit.collider.gameObject.name);
-            Pillar pillar = hit.collider.GetComponent<Pillar>();
+
+            Pillar pillar = hit.collider.GetComponentInParent<Pillar>();
             if (pillar != null)
             {
+                NavMeshPath path = new NavMeshPath();
+                agent.CalculatePath(pillar.accessoryAnchor.transform.position, path);
+                if (path.status != NavMeshPathStatus.PathComplete) return;
+
                 Instantiate(moveAnimation, hit.point, Quaternion.identity);
-                SetDestination(pillar.trigger.transform.position);
+                SetDestination(pillar.accessoryAnchor.transform.position);
             }
         }
     }

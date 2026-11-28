@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class AccessoryPickupVisual : MonoBehaviour
+public class PickupVisual : MonoBehaviour
 {
     [SerializeField] private float spinSpeed = 90f;
     [SerializeField] private float bobHeight = 0.08f;

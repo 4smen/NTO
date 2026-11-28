@@ -22,6 +22,8 @@ public struct TileConfig
     public bool startActive;
     public bool triggerDialogue;
     public DialogueSequenceSO dialogSequence;
+    public AccessorySO accessory;
+    public UpgradeSO upgrade;
 }
 
 [Serializable]

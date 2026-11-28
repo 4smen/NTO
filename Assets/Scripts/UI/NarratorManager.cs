@@ -19,6 +19,12 @@ public class NarratorManager : MonoBehaviour
 
     public static NarratorManager Singletone;
 
+
+    void OnEnable() => GameEvents.OnDialogueTriggeredCallback += TriggerDialogue;
+
+    void OnDisable() => GameEvents.OnDialogueTriggeredCallback -= TriggerDialogue;
+
+
     void Awake()
     {
         if (Singletone == null) Singletone = this;

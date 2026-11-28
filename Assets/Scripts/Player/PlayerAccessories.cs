@@ -19,13 +19,12 @@ public class PlayerAccessories : MonoBehaviour
 
     void OnEnable()
     {
-        AccessoryInventory.OnEquippedChanged += HandleEquippedChanged;
+        AccessoryInventory.OnEquippedChangedCallback += HandleEquippedChanged;
         RefreshAll();
     }
 
-    void OnDisable() => AccessoryInventory.OnEquippedChanged -= HandleEquippedChanged;
+    void OnDisable() => AccessoryInventory.OnEquippedChangedCallback -= HandleEquippedChanged;
 
-    #region Accessory Preview
 
     public void SetPreview(AccessorySO accessory)
     {
@@ -41,9 +40,7 @@ public class PlayerAccessories : MonoBehaviour
         preview.Clear();
         foreach (var s in slots) Refresh(s);
     }
-    #endregion
 
-    #region Main Logic
 
     void HandleEquippedChanged(AccessorySlot slot, AccessorySO now)
     {
@@ -52,7 +49,7 @@ public class PlayerAccessories : MonoBehaviour
         if (now != null && NarratorManager.Singletone != null)
         {
             var comment = now.RandomEquipComment();
-            if (comment != null) NarratorManager.Singletone.TriggerDialogue(comment, true);
+            if (comment != null) GameEvents.InvokeDialogueTriggered(comment);
         }
     }
 
@@ -100,5 +97,4 @@ public class PlayerAccessories : MonoBehaviour
         t.gameObject.layer = layer;
         foreach (Transform child in t) SetLayerRecursive(child, layer);
     }
-    #endregion
 }

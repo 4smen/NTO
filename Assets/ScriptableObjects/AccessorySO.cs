@@ -1,40 +1,43 @@
 using System;
 using UnityEngine;
 
-public enum AccessorySlot { Head, Face, Neck, Body, Back }
+public enum AccessorySlot { Main, Trail }
 
 public enum DialogueOverrideMode
 {
-    Replace,
-    PlayAfter,
-    Skip
+    Replace,    // вместо оригинального диалога играет replacement
+    PlayAfter,  // оригинальный диалог играет как обычно, после него - replacement
+    Skip        // диалог не играет вообще (replacement не нужен)
 }
 
 [Serializable]
 public class DialogueOverride
 {
+    [Tooltip("Диалог, который хотим подменить (тот самый, что стоит на плитке / в LevelSO)")]
     public DialogueSequenceSO original;
     public DialogueSequenceSO replacement;
     public DialogueOverrideMode mode = DialogueOverrideMode.Replace;
 }
 
-[CreateAssetMenu(menuName = "Game/Accessory", fileName = "Accessory")]
+[CreateAssetMenu(fileName = "AccessorySO", menuName = "Scriptable Objects/Accessory SO")]
 public class AccessorySO : ScriptableObject
 {
-    [Header("Отображение")]
+    [Header("Main")]
     public string displayName;
+    [TextArea(2, 5)] public string description;
     public Sprite icon;
 
-    [Header("Модель")]
+    [Header("Links")]
     public AccessorySlot slot;
     public GameObject prefab;
     public GameObject pickupPrefab;
 
-    [Header("Логика")]
+    [Header("Logic")]
+    [Tooltip("Теги для своих условий в коде: AccessoryInventory.IsWearingTag(\"Hat\")")]
     public string[] tags;
     public int priority;
 
-    [Header("Комментарии ведущего")]
+    [Header("Dialogues")]
     public DialogueSequenceSO[] equipComments;
     public DialogueSequenceSO pickupComment;
     public DialogueOverride[] dialogueOverrides;

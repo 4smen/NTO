@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -24,7 +25,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI playLabel;
     [SerializeField] private Transform levelsContainer;
     [SerializeField] private Button levelButtonPrefab;
-    [Tooltip("Игровой интерфейс (кулдаун отката, таймер): скрывается в меню")]
     [SerializeField] private GameObject[] hudObjects;
 
     [SerializeField] private Color lockedLevelColor = new Color(0.3f, 0.3f, 0.3f, 0.6f);
@@ -41,9 +41,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] private RectTransform accPanel;
     [SerializeField] private Transform accContainer;
     [SerializeField] private AccessoryButton accButtonPrefab;
+    [SerializeField] private RectTransform descWindow;
+    [SerializeField] private TextMeshProUGUI descTitle;
+    [SerializeField] private TextMeshProUGUI descText;
     [SerializeField] private string lockedHint = "Этот аксессуар ещё не найден. Ищи его на уровнях.";
     [SerializeField] private float tryOnSideShift = 0.6f;
-    [SerializeField] private float tryOnDistance = 3f;
+    [Tooltip("Виртуальная камера Cinemachine: зум делаем через её Lens")]
+    [SerializeField] private CinemachineCamera vcam;
     [SerializeField] private float tryOnOrthoSize = 1.3f;
     [SerializeField] private float tryOnSpinSpeed = 25f;
     [SerializeField] private float tryOnDuration = 0.8f;
@@ -74,11 +78,13 @@ public class UIManager : MonoBehaviour
     readonly List<Button> levelButtons = new List<Button>();
     readonly List<AccessoryButton> accessoryButtons = new List<AccessoryButton>();
 
-    Coroutine descriptionRoutine;
+    Coroutine descRoutine;
 
-    void OnEnable() => GameSession.OnGameCompleted += ReturnToMenu;
 
-    void OnDisable() => GameSession.OnGameCompleted -= ReturnToMenu;
+    void OnEnable() => GameSession.OnGameCompletedCallback += ReturnToMenu;
+
+    void OnDisable() => GameSession.OnGameCompletedCallback -= ReturnToMenu;
+
 
     void Start()
     {
@@ -86,6 +92,7 @@ public class UIManager : MonoBehaviour
         SetHud(false);
 
         if (accPanel != null) accPanel.gameObject.SetActive(false);
+        if (descWindow != null) descWindow.anchoredPosition = descHiddenPos;
 
         Time.timeScale = 1f;
         GameSession.SetPlaying(false);
@@ -137,23 +144,10 @@ public class UIManager : MonoBehaviour
         }
     }
 
+
     public void OnPlay() => StartGame(GameSession.CurrentLevel);
 
     void OnPickLevel(int index) => StartGame(index);
-
-    public void OpenLevels()
-    {
-        RefreshLevelButtons();
-        mainButtons.SetActive(false);
-        levelsPanel.SetActive(true);
-    }
-
-    void ShowMain()
-    {
-        mainButtons.SetActive(true);
-        levelsPanel.SetActive(false);
-        playLabel.text = GameSession.HasStarted ? "Продолжить" : "Играть";
-    }
 
     public void Quit()
     {
@@ -164,6 +158,27 @@ public class UIManager : MonoBehaviour
 #endif //прикольная шняжность
     }
 
+    #region Levels
+
+    public void OpenLevels()
+    {
+        RefreshLevelButtons();
+        mainButtons.SetActive(false);
+        levelsPanel.SetActive(true);
+    }
+
+    public void CloseLevels()
+    {
+        if (busy || !levelsPanel.activeSelf) return;
+        ShowMain();
+    }
+
+    void ShowMain()
+    {
+        mainButtons.SetActive(true);
+        levelsPanel.SetActive(false);
+        playLabel.text = GameSession.HasStarted ? "Продолжить" : "Играть";
+    }
 
     void BuildLevelButtons()
     {
@@ -185,18 +200,18 @@ public class UIManager : MonoBehaviour
 
             levelButtons[i].interactable = isUnlocked;
 
-            if (levelButtons[i].TryGetComponent(out Image btnImage))
+            Image icon = levelButtons[i].GetComponentsInChildren<Image>()[1];
+            if (icon != null)
             {
-                if (isCompleted) btnImage.color = completedLevelColor;
-                else if (isUnlocked) btnImage.color = unlockedLevelColor;
-                else btnImage.color = lockedLevelColor;
+                if (isCompleted) icon.color = completedLevelColor;
+                else if (isUnlocked) icon.color = unlockedLevelColor;
+                else icon.color = lockedLevelColor;
             }
 
             string label = $"{i + 1}";
             levelButtons[i].GetComponentInChildren<TextMeshProUGUI>().text = label;
         }
     }
-
 
     void StartGame(int levelIndex)
     {
@@ -248,7 +263,6 @@ public class UIManager : MonoBehaviour
         busy = false;
     }
 
-
     IEnumerator Slide(bool toGame)
     {
         menuPanel.gameObject.SetActive(true);
@@ -275,6 +289,8 @@ public class UIManager : MonoBehaviour
     {
         foreach (var go in hudObjects) go.SetActive(value);
     }
+
+    #endregion
 
     #region Accessories
 
@@ -310,10 +326,19 @@ public class UIManager : MonoBehaviour
 
     void OnAccessoryEntered(AccessoryButton b)
     {
-        if (b.IsUnlocked) playerAcc.SetPreview(b.Data);
+        if (b.IsUnlocked)
+        {
+            playerAcc.SetPreview(b.Data);
+            ShowDescription(b.Data.DisplayName, b.Data.description);
+        }
+        else ShowDescription("???", lockedHint);
     }
 
-    void OnAccessoryExited(AccessoryButton b) => playerAcc.ClearPreview();
+    void OnAccessoryExited(AccessoryButton b)
+    {
+        playerAcc.ClearPreview();
+        SetDescriptionVisible(false);
+    }
 
     void OnAccessoryClicked(AccessoryButton b)
     {
@@ -326,6 +351,34 @@ public class UIManager : MonoBehaviour
         foreach (var x in accessoryButtons) x.Refresh();
     }
 
+    void ShowDescription(string title, string text)
+    {
+        if (descTitle == null || descText == null)
+            Debug.LogWarning("descTitle / descText не назначены в инспекторе");
+        if (descTitle != null) descTitle.text = title;
+        if (descText != null) descText.text = text;
+        SetDescriptionVisible(true);
+    }
+
+    void SetDescriptionVisible(bool visible)
+    {
+        if (descWindow == null)
+        {
+            Debug.LogWarning("descWindow не назначен в инспекторе");
+            return;
+        }
+        if (descRoutine != null) StopCoroutine(descRoutine);
+
+        if (visible) descWindow.gameObject.SetActive(true);
+        descRoutine = StartCoroutine(SlideDescription(visible));
+    }
+
+    IEnumerator SlideDescription(bool visible)
+    {
+        yield return SlideRect(descWindow, descWindow.anchoredPosition, visible ? descShownPos : descHiddenPos, 0.2f);
+        if (!visible) descWindow.gameObject.SetActive(false);
+    }
+
     IEnumerator SlideRect(RectTransform rt, Vector2 from, Vector2 to, float duration)
     {
         for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
@@ -334,6 +387,13 @@ public class UIManager : MonoBehaviour
             yield return null;
         }
         rt.anchoredPosition = to;
+    }
+
+    void SetVcamOrtho(float size)
+    {
+        var lens = vcam.Lens;
+        lens.OrthographicSize = size;
+        vcam.Lens = lens;
     }
 
     IEnumerator EnterTryOn()
@@ -345,6 +405,7 @@ public class UIManager : MonoBehaviour
         levelsPanel.SetActive(false);
         BuildAccessoryButtons();
 
+        if (descWindow != null) descWindow.anchoredPosition = descHiddenPos;
         accPanel.anchoredPosition = accHiddenPos;
         accPanel.gameObject.SetActive(true);
 
@@ -353,10 +414,10 @@ public class UIManager : MonoBehaviour
         if (playerWasHidden) spawner.ShowSilently();
         savedPlayerRotation = character.rotation;
 
-        Transform ct = cam.transform;
+        Transform ct = cameraRig.transform;
         savedCamPos = ct.position;
         savedCamRot = ct.rotation;
-        savedOrtho = cam.orthographicSize;
+        savedOrtho = vcam.Lens.OrthographicSize;
         savedCullingMask = cam.cullingMask;
         savedClearFlags = cam.clearFlags;
         savedBackground = cam.backgroundColor;
@@ -366,24 +427,22 @@ public class UIManager : MonoBehaviour
         cam.backgroundColor = tryOnBackground;
 
         Vector3 focus = character.position + tryOnFocusOffset - ct.right * tryOnSideShift;
-        float depth = cam.orthographic
-            ? Mathf.Max(0.1f, Vector3.Dot(focus - ct.position, ct.forward))
-            : tryOnDistance;
+        float depth = Mathf.Max(0.1f, Vector3.Dot(focus - ct.position, ct.forward));
         Vector3 toPos = focus - ct.forward * depth;
 
         Vector3 fromPos = ct.position;
-        float fromOrtho = cam.orthographicSize;
+        float fromOrtho = vcam.Lens.OrthographicSize;
 
         for (float t = 0f; t < tryOnDuration; t += Time.unscaledDeltaTime)
         {
             float p = ease.Evaluate(t / tryOnDuration);
             ct.position = Vector3.Lerp(fromPos, toPos, p);
-            if (cam.orthographic) cam.orthographicSize = Mathf.Lerp(fromOrtho, tryOnOrthoSize, p);
+            SetVcamOrtho(Mathf.Lerp(fromOrtho, tryOnOrthoSize, p));
             accPanel.anchoredPosition = Vector2.Lerp(accHiddenPos, accShownPos, p);
             yield return null;
         }
         ct.position = toPos;
-        if (cam.orthographic) cam.orthographicSize = tryOnOrthoSize;
+        SetVcamOrtho(tryOnOrthoSize);
         accPanel.anchoredPosition = accShownPos;
 
         busy = false;
@@ -394,6 +453,7 @@ public class UIManager : MonoBehaviour
         busy = true;
 
         playerAcc.ClearPreview();
+        SetDescriptionVisible(false);
 
         cam.cullingMask = savedCullingMask;
         cam.clearFlags = savedClearFlags;
@@ -403,20 +463,20 @@ public class UIManager : MonoBehaviour
         character.rotation = savedPlayerRotation;
         if (playerWasHidden) spawner.Hide();
 
-        Transform ct = cam.transform;
+        Transform ct = cameraRig.transform;
         Vector3 fromPos = ct.position;
-        float fromOrtho = cam.orthographicSize;
+        float fromOrtho = vcam.Lens.OrthographicSize;
 
         for (float t = 0f; t < tryOnDuration; t += Time.unscaledDeltaTime)
         {
             float p = ease.Evaluate(t / tryOnDuration);
             ct.position = Vector3.Lerp(fromPos, savedCamPos, p);
-            if (cam.orthographic) cam.orthographicSize = Mathf.Lerp(fromOrtho, savedOrtho, p);
+            SetVcamOrtho(Mathf.Lerp(fromOrtho, savedOrtho, p));
             accPanel.anchoredPosition = Vector2.Lerp(accShownPos, accHiddenPos, p);
             yield return null;
         }
         ct.SetPositionAndRotation(savedCamPos, savedCamRot);
-        if (cam.orthographic) cam.orthographicSize = savedOrtho;
+        SetVcamOrtho(savedOrtho);
 
         accPanel.gameObject.SetActive(false);
         inTryOn = false;
