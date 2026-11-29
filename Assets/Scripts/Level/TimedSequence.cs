@@ -39,6 +39,7 @@ public class TimedSequence : MonoBehaviour
         updateTime = true;
         timer.SetActive(true);
     }
+
     public void StopTimer()
     {
         updateTime = false;

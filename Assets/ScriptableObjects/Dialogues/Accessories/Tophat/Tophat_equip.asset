@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Tophat_equip
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequenceSO
   lines:
-  - "\u0441\u0442\u0430\u0440\u044C\u0451 \u0441\u0440\u0430\u043D\u043E\u0435"
+  - "\u0441\u0442\u0430\u0440\u044C\u0451"
   playOnlyOnce: 0

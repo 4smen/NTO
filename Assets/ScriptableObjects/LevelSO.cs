@@ -20,7 +20,7 @@ public struct TileConfig
     public int defaultHeight; 
     public int activeHeight;
     public bool startActive;
-    public bool triggerDialogue;
+    //public bool triggerDialogue;
     public DialogueSequenceSO dialogSequence;
     public AccessorySO accessory;
     public UpgradeSO upgrade;
@@ -46,9 +46,14 @@ public class LevelSO : ScriptableObject
     public List<TileLink> links = new List<TileLink>();
 
     public DialogueSequenceSO introDialogue;
+    public DialogueSequenceSO outroDialogue;
 
     public bool timedSequence = false;
     public float timeLeft;
+
+    public List<TutorialStep> tutorialSteps = new List<TutorialStep>();
+
+    public bool isFinale;
 
 #if UNITY_EDITOR
     private const string DefaultPillarPath = "Assets/ScriptableObjects/Pillars/None.asset";

@@ -13,6 +13,5 @@ MonoBehaviour:
   m_Name: Tophat_pickup
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequenceSO
   lines:
-  - "\u043E, \u043D\u0430\u0439\u0441 \u0448\u043B\u044F\u043F\u0430"
-  - "\u0444\u0438\u0433\u043D\u044F \u043F\u043E\u043B\u043D\u0430\u044F"
+  - "\u043D\u0430\u0439\u0441 \u0448\u043B\u044F\u043F\u0430"
   playOnlyOnce: 0

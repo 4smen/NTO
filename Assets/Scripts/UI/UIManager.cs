@@ -46,7 +46,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI descText;
     [SerializeField] private string lockedHint = "Этот аксессуар ещё не найден. Ищи его на уровнях.";
     [SerializeField] private float tryOnSideShift = 0.6f;
-    [Tooltip("Виртуальная камера Cinemachine: зум делаем через её Lens")]
     [SerializeField] private CinemachineCamera vcam;
     [SerializeField] private float tryOnOrthoSize = 1.3f;
     [SerializeField] private float tryOnSpinSpeed = 25f;
@@ -54,11 +53,11 @@ public class UIManager : MonoBehaviour
     [Range(0f, 0.2f)][SerializeField] private float leftEdgeFraction = 0.02f;
     [SerializeField] private float leftEdgeDelay = 0.35f;
 
-    [SerializeField] private Vector2 accHiddenPos, accShownPos;
-    [SerializeField] private Vector2 descHiddenPos, descShownPos;
     [SerializeField] private LayerMask tryOnMask;
     [SerializeField] private Color tryOnBackground = new Color(0.08f, 0.08f, 0.1f, 1f);
     [SerializeField] private Vector3 tryOnFocusOffset = new Vector3(0f, 0.9f, 0f);
+    [SerializeField] private Vector2 accHiddenPos, accShownPos;
+    [SerializeField] private Vector2 descHiddenPos, descShownPos;
 
     bool busy;
 
@@ -71,9 +70,6 @@ public class UIManager : MonoBehaviour
     Vector3 savedCamPos;
     Quaternion savedCamRot;
     float savedOrtho;
-    int savedCullingMask;
-    CameraClearFlags savedClearFlags;
-    Color savedBackground;
 
     readonly List<Button> levelButtons = new List<Button>();
     readonly List<AccessoryButton> accessoryButtons = new List<AccessoryButton>();
@@ -147,8 +143,6 @@ public class UIManager : MonoBehaviour
 
     public void OnPlay() => StartGame(GameSession.CurrentLevel);
 
-    void OnPickLevel(int index) => StartGame(index);
-
     public void Quit()
     {
 #if UNITY_EDITOR
@@ -158,7 +152,25 @@ public class UIManager : MonoBehaviour
 #endif //прикольная шняжность
     }
 
+    public void ResetToMenuAfterFinale()
+    {
+        busy = false;
+        GameSession.SetPlaying(false);
+        GameSession.ClearStarted();
+        SetHud(false);
+        Time.timeScale = 1f;
+
+        spawner.Hide();
+        roomManager.LoadLevel(0, false);
+
+        menuPanel.gameObject.SetActive(true);
+        ApplySlide(0f);
+        ShowMain();
+    }
+
     #region Levels
+
+    void OnPickLevel(int index) => StartGame(index);
 
     public void OpenLevels()
     {
@@ -177,7 +189,7 @@ public class UIManager : MonoBehaviour
     {
         mainButtons.SetActive(true);
         levelsPanel.SetActive(false);
-        playLabel.text = GameSession.HasStarted ? "Продолжить" : "Играть";
+        //playLabel.text = GameSession.HasStarted ? "Продолжить" : "Играть";
     }
 
     void BuildLevelButtons()
@@ -200,7 +212,7 @@ public class UIManager : MonoBehaviour
 
             levelButtons[i].interactable = isUnlocked;
 
-            Image icon = levelButtons[i].GetComponentsInChildren<Image>()[1];
+            Image icon = levelButtons[i].GetComponent<Image>();
             if (icon != null)
             {
                 if (isCompleted) icon.color = completedLevelColor;
@@ -418,13 +430,6 @@ public class UIManager : MonoBehaviour
         savedCamPos = ct.position;
         savedCamRot = ct.rotation;
         savedOrtho = vcam.Lens.OrthographicSize;
-        savedCullingMask = cam.cullingMask;
-        savedClearFlags = cam.clearFlags;
-        savedBackground = cam.backgroundColor;
-
-        cam.cullingMask = tryOnMask;
-        cam.clearFlags = CameraClearFlags.SolidColor;
-        cam.backgroundColor = tryOnBackground;
 
         Vector3 focus = character.position + tryOnFocusOffset - ct.right * tryOnSideShift;
         float depth = Mathf.Max(0.1f, Vector3.Dot(focus - ct.position, ct.forward));
@@ -454,10 +459,6 @@ public class UIManager : MonoBehaviour
 
         playerAcc.ClearPreview();
         SetDescriptionVisible(false);
-
-        cam.cullingMask = savedCullingMask;
-        cam.clearFlags = savedClearFlags;
-        cam.backgroundColor = savedBackground;
 
         Transform character = playerAcc.transform;
         character.rotation = savedPlayerRotation;

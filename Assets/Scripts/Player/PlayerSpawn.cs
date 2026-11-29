@@ -1,17 +1,18 @@
-using System.Collections;
 using UnityEngine;
 
 public class PlayerSpawn : MonoBehaviour
 {
     [SerializeField] private Transform player;
     [SerializeField] private Animator playerAnimator;
-    [SerializeField] private ParticleSystem spawnVfx;
+    [SerializeField] private GameObject spawnVfxPrefab;
+
+    Renderer[] cachedRenderers;
 
     public void Hide()
     {
-        if (spawnVfx != null)
+        if (spawnVfxPrefab != null)
         {
-            spawnVfx.transform.position = player.position;
+            ParticleSystem spawnVfx = Instantiate(spawnVfxPrefab, player.position, Quaternion.identity).GetComponent<ParticleSystem>();
             spawnVfx.Play();
         }
         player.gameObject.SetActive(false);
@@ -26,13 +27,41 @@ public class PlayerSpawn : MonoBehaviour
     public void Spawn()
     {
         player.gameObject.SetActive(true);
+        SetModelVisible(true);
 
-        if (spawnVfx != null)
+        if (spawnVfxPrefab != null)
         {
-            spawnVfx.transform.position = player.position;
+            ParticleSystem spawnVfx = Instantiate(spawnVfxPrefab, player.position, Quaternion.identity).GetComponent<ParticleSystem>();
             spawnVfx.Play();
         }
 
+        AudioManager.Play(Sfx.PlayerSpawn);
         playerAnimator.SetTrigger("spawn");
+    }
+
+    public void HideModel() => SetModelVisible(false);
+
+    public void Respawn()
+    {
+        SetModelVisible(true);
+
+        if (spawnVfxPrefab != null)
+        {
+            ParticleSystem spawnVfx = Instantiate(spawnVfxPrefab, player.position, Quaternion.identity).GetComponent<ParticleSystem>();
+            spawnVfx.Play();
+        }
+
+        AudioManager.Play(Sfx.PlayerSpawn);
+        playerAnimator.SetTrigger("spawn");
+    }
+
+    void SetModelVisible(bool visible)
+    {
+        cachedRenderers = player.GetComponentsInChildren<Renderer>(true);
+        foreach (var r in cachedRenderers)
+        {
+            if (r is ParticleSystemRenderer) continue;
+            r.enabled = visible;
+        }
     }
 }

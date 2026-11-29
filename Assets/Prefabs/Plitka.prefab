@@ -368,9 +368,6 @@ MonoBehaviour:
     m_Bits: 2043
   receiverFront: {fileID: 5319646298678120079}
   maxReceiveAngle: 30
-  accessoryAnchor: {fileID: 8286492934607399061}
-  pressedMaterial: {fileID: 2100000, guid: 6c806256b8ff0b243afb9998e9936003, type: 2}
-  leverPressTime: 0.12
   markers:
   - {fileID: 8891092743323596163}
   - {fileID: 5985296973767218513}
@@ -380,6 +377,10 @@ MonoBehaviour:
   rotatableContent: {fileID: 4706960209887114766}
   laserRenderer: {fileID: 4999723863574579494}
   animator: {fileID: -2026219209757009714}
+  accessoryAnchor: {fileID: 8286492934607399061}
+  pickupOffset: {x: 0, y: 0, z: 0}
+  leverPressTime: 0.12
+  pressedMaterial: {fileID: 2100000, guid: 6c806256b8ff0b243afb9998e9936003, type: 2}
   isActive: 0
   isHighlighted: 0
   currentHeightCells: 0

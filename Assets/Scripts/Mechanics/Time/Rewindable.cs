@@ -15,8 +15,8 @@ public abstract class Rewindable : MonoBehaviour
     public const float RecordInterval = 0.1f;
     public static float HistorySeconds = 20f;
 
-    private readonly List<RewindState> history = new List<RewindState>();
-    private float lastRecord = float.NegativeInfinity;
+    readonly List<RewindState> history = new List<RewindState>();
+    float lastRecord = float.NegativeInfinity;
 
     public virtual bool CanRewind => true;
     protected virtual bool HasChanged(RewindState last) => true;

@@ -10,6 +10,7 @@ public static class GameSession
     public static int HighestUnlocked { get; private set; }
     public static int RewindUpgrades { get; private set; }
     public static float CooldownReduction { get; private set; }
+    public static bool InputLocked { get; set; }
 
     private static readonly List<int> completed = new List<int>();
     private static readonly List<string> collectedPickups = new List<string>();
@@ -27,6 +28,7 @@ public static class GameSession
         HighestUnlocked = 0;
         RewindUpgrades = 0;
         CooldownReduction = 0f;
+        InputLocked = false;
         completed.Clear();
         collectedPickups.Clear();
         OnPlayingChangedCallback = null;
@@ -42,6 +44,7 @@ public static class GameSession
     }
 
     public static void MarkStarted() => HasStarted = true;
+    public static void ClearStarted() => HasStarted = false;
 
     public static void SetCurrent(int index)
     {

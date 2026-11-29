@@ -14,10 +14,15 @@ public class Player : MonoBehaviour
     [SerializeField] private Transform moveAnimation;
     [SerializeField] private LayerMask walkableLayer;
 
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private float fallCheckDistance = 0.6f;
+    [SerializeField] private float landingCheckDistance = 0.35f;
     [SerializeField] private float minDistBetweenDestinations = 2f;
 
     Pillar currentPillar;
     public bool canClick = true;
+    bool isGround;
+    bool isFalling;
 
     [SerializeField] private InputActionReference clickAction;
     public static event Action<Vector3> OnDestinationChangeCallback;
@@ -81,6 +86,76 @@ public class Player : MonoBehaviour
         }
 
         ClearHighlight();
+    }
+
+    void FixedUpdate()
+    {
+        if (!isFalling)
+        {
+            if (!agent.enabled) return;
+
+            bool hasGround = Physics.Raycast(
+                transform.position + Vector3.up * 0.25f,
+                Vector3.down,
+                fallCheckDistance,
+                walkableLayer,
+                QueryTriggerInteraction.Ignore
+            );
+
+            if (!hasGround)
+            {
+                StartFalling();
+            }
+        }
+        else
+        {
+            if (Physics.Raycast(
+                transform.position + Vector3.up * 0.2f,
+                Vector3.down,
+                out RaycastHit hit,
+                landingCheckDistance,
+                walkableLayer,
+                QueryTriggerInteraction.Ignore))
+            {
+                if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, 0.5f, NavMesh.AllAreas))
+                {
+                    LandOnNavMesh(navHit.position);
+                    return;
+                }
+            }
+        }
+    }
+
+    private void StartFalling()
+    {
+        isFalling = true;
+        canClick = false;
+        agent.ResetPath();
+        agent.enabled = false;
+
+        if (rb != null)
+        {
+            rb.isKinematic = false;
+            rb.useGravity = true;
+        }
+    }
+
+    private void LandOnNavMesh(Vector3 landPoint)
+    {
+        isFalling = false;
+        canClick = true;
+
+        if (rb != null)
+        {
+            rb.useGravity = false;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;
+        }
+
+        transform.position = landPoint;
+        agent.enabled = true;
+        agent.Warp(landPoint);
     }
 
     void ClearHighlight()

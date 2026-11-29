@@ -2,16 +2,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Ползунок длины отката. Виден только в режиме отката и только после первой прокачки.
-/// Делений столько, сколько прокачек: 1 прокачка = 1 деление (2 позиции: база и база+шаг), и т.д.
-///
-/// Сцена:  RewindSlider (этот скрипт, должен быть АКТИВЕН)
-///           └ Root (его включаем/выключаем)  - слева Text, справа Slider
-///               ├ ValueText (TMP)
-///               └ Slider (Whole Numbers включится сам)
-///                   └ Ticks (RectTransform, растянут по Handle Slide Area) + префаб риски
-/// </summary>
 public class RewindSliderUI : MonoBehaviour
 {
     [SerializeField] private RewindManager manager;
