@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Scarf
   m_EditorClassIdentifier: Assembly-CSharp::AccessorySO
   displayName: Scarf
-  description: "\u0412\u043E\u0442 \u0442\u0430\u043A \u0443\u043E\u0442"
+  description: "\u041C\u0438\u043B\u0430\u044F \u0448\u043B\u0430\u043F\u043A\u0430 \u0441 \u0448\u0430\u0440\u0444\u0438\u043A\u043E\u043C, \u0440\u0430\u0441\u0441\u043A\u0430\u0437\u0447\u0438\u043A\u0443 \u043E\u043D\u0438 \u043D\u0435 \u043D\u0440\u0430\u0432\u044F\u0442\u0441\u044F"
   icon: {fileID: 21300000, guid: e0500396f2f5179489fa1d46efc0e587, type: 3}
   slot: 0
-  prefab: {fileID: 4140321873701111515, guid: 06e5490e73227094a8af886018bed2a7, type: 3}
-  pickupPrefab: {fileID: 4140321873701111515, guid: 351fe28cf5031ea4db7d57be3f69876d, type: 3}
+  prefab: {fileID: 919132149155446097, guid: e6bf363981eeec44ba9446d5bc7f2c1d, type: 3}
+  pickupPrefab: {fileID: 919132149155446097, guid: e6bf363981eeec44ba9446d5bc7f2c1d, type: 3}
   tags: []
   priority: 0
   equipComments: []

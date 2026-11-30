@@ -12,140 +12,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb38c186cffd7114fad3004591107316, type: 3}
   m_Name: Level1
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
-  playerStartCoord: {x: 0, y: 0}
+  playerStartCoord: {x: 3, y: 2}
   tiles:
-  - pillarData: {fileID: 11400000, guid: 0e45499332140f948a21e8734701e820, type: 2}
-    surface: 0
-    coord: {x: 5, y: 4}
-    rotation: 0
-    defaultHeight: 3
-    activeHeight: 0
-    startActive: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
-    surface: 0
-    coord: {x: 4, y: 4}
-    rotation: 0
-    defaultHeight: 3
-    activeHeight: 0
-    startActive: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
-    surface: 0
-    coord: {x: 4, y: 5}
-    rotation: 0
-    defaultHeight: 3
-    activeHeight: 0
-    startActive: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: eaf8736282ec381469cad64c95c24acb, type: 2}
-    surface: 0
-    coord: {x: 5, y: 5}
-    rotation: 0
-    defaultHeight: 3
-    activeHeight: 0
-    startActive: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 11400000, guid: 1b51f6095a860e145902857b2b2f3b5c, type: 2}
-    upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: d9b0ac768c2d7bc469a59c3c287a34a2, type: 2}
-    surface: 0
-    coord: {x: 3, y: 5}
-    rotation: 0
-    defaultHeight: 0
-    activeHeight: 3
-    startActive: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
-    surface: 0
-    coord: {x: 2, y: 2}
-    rotation: 0
-    defaultHeight: 3
-    activeHeight: 0
-    startActive: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
-    surface: 0
-    coord: {x: 1, y: 3}
-    rotation: 0
-    defaultHeight: 3
-    activeHeight: 0
-    startActive: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
-    surface: 0
-    coord: {x: 3, y: 2}
-    rotation: 0
-    defaultHeight: 0
-    activeHeight: 1
-    startActive: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
   - pillarData: {fileID: 11400000, guid: 336f34aacd0baae4590465d34db32a06, type: 2}
     surface: 0
-    coord: {x: 1, y: 2}
+    coord: {x: 6, y: 6}
     rotation: 0
     defaultHeight: 0
-    activeHeight: 1
+    activeHeight: 0
     startActive: 0
     dialogSequence: {fileID: 0}
     accessory: {fileID: 0}
     upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: 247845bcb57bdbe4795af2f1b9ea02f0, type: 2}
+  - pillarData: {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
     surface: 0
-    coord: {x: 5, y: 2}
+    coord: {x: 5, y: 6}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
+    surface: 0
+    coord: {x: 6, y: 5}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 0e45499332140f948a21e8734701e820, type: 2}
+    surface: 0
+    coord: {x: 6, y: 3}
     rotation: 0
     defaultHeight: 0
     activeHeight: 0
     startActive: 0
     dialogSequence: {fileID: 0}
     accessory: {fileID: 0}
-    upgrade: {fileID: 11400000, guid: 2d04515a540912a479acddb12442b3be, type: 2}
-  - pillarData: {fileID: 11400000, guid: eaf8736282ec381469cad64c95c24acb, type: 2}
-    surface: 0
-    coord: {x: 0, y: 5}
-    rotation: 0
-    defaultHeight: 0
-    activeHeight: 0
-    startActive: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 11400000, guid: f2ebc1c690873d64f905b04cbb696b95, type: 2}
     upgrade: {fileID: 0}
   links:
   - triggerSurface: 0
-    triggerCoord: {x: 5, y: 4}
+    triggerCoord: {x: 6, y: 3}
     targetSurface: 0
-    targetCoord: {x: 2, y: 2}
+    targetCoord: {x: 6, y: 5}
     invertSignal: 0
   - triggerSurface: 0
-    triggerCoord: {x: 5, y: 4}
+    triggerCoord: {x: 6, y: 3}
     targetSurface: 0
-    targetCoord: {x: 1, y: 3}
+    targetCoord: {x: 5, y: 6}
     invertSignal: 0
-  introDialogue: {fileID: 0}
+  introDialogue: {fileID: 11400000, guid: dfe6fa28edc135d42abeff7067bb9439, type: 2}
   outroDialogue: {fileID: 0}
   timedSequence: 0
   timeLeft: 0
-  tutorialSteps:
-  - delay: 2
-    image: {fileID: 21300000, guid: bebf5292b841d074dad4b1c458c8731b, type: 3}
-    text: "\u0442\u044B\u043A\u0430\u0435\u0448\u044C \u043A\u043E\u0440\u043E\u0447 \u043D\u0430 \u043A\u043E\u043B\u043E\u043D\u043D\u0443 \u0432\u0441\u0435 \u0434\u0435\u043B\u0430"
-    video: {fileID: 0}
-    completeOn: 4
-    seconds: 5
-    minShowSeconds: 2
-    dialogueAfter: {fileID: 0}
+  tutorialSteps: []
   isFinale: 0

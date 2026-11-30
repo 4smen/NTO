@@ -12,64 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb38c186cffd7114fad3004591107316, type: 3}
   m_Name: Level3
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
-  playerStartCoord: {x: 6, y: 6}
+  playerStartCoord: {x: 0, y: 0}
   tiles:
-  - pillarData: {fileID: 11400000, guid: d9b0ac768c2d7bc469a59c3c287a34a2, type: 2}
-    surface: 0
-    coord: {x: 3, y: 3}
-    rotation: 0
-    defaultHeight: 0
-    activeHeight: 1
-    startActive: 0
-    triggerDialogue: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
-    surface: 0
-    coord: {x: 2, y: 3}
-    rotation: 0
-    defaultHeight: 1
-    activeHeight: 1
-    startActive: 0
-    triggerDialogue: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
   - pillarData: {fileID: 11400000, guid: 336f34aacd0baae4590465d34db32a06, type: 2}
     surface: 0
-    coord: {x: 3, y: 1}
+    coord: {x: 6, y: 6}
     rotation: 0
     defaultHeight: 0
     activeHeight: 0
     startActive: 0
-    triggerDialogue: 0
-    dialogSequence: {fileID: 0}
+    dialogSequence: {fileID: 11400000, guid: 6cd90fb387d2415469997cd0d9700a26, type: 2}
     accessory: {fileID: 0}
     upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
-    surface: 0
-    coord: {x: 0, y: 0}
-    rotation: 0
-    defaultHeight: 0
-    activeHeight: 0
-    startActive: 0
-    triggerDialogue: 1
-    dialogSequence: {fileID: 11400000, guid: da1033bec30d8de41a04b7a7af3db187, type: 2}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 0}
-  - pillarData: {fileID: 11400000, guid: 247845bcb57bdbe4795af2f1b9ea02f0, type: 2}
-    surface: 0
-    coord: {x: 4, y: 4}
-    rotation: 0
-    defaultHeight: 0
-    activeHeight: 0
-    startActive: 0
-    triggerDialogue: 0
-    dialogSequence: {fileID: 0}
-    accessory: {fileID: 0}
-    upgrade: {fileID: 11400000, guid: eb86e5151097c7d449c0559901c129ae, type: 2}
   links: []
-  introDialogue: {fileID: 11400000, guid: dfe6fa28edc135d42abeff7067bb9439, type: 2}
+  introDialogue: {fileID: 11400000, guid: 6cd90fb387d2415469997cd0d9700a26, type: 2}
+  outroDialogue: {fileID: 0}
   timedSequence: 0
-  timeLeft: 5
+  timeLeft: 0
+  tutorialSteps: []
+  isFinale: 0
