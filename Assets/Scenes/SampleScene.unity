@@ -750,6 +750,7 @@ GameObject:
   - component: {fileID: 73729715}
   - component: {fileID: 73729714}
   - component: {fileID: 73729717}
+  - component: {fileID: 73729718}
   m_Layer: 5
   m_Name: Start
   m_TagString: Untagged
@@ -895,6 +896,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &73729718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73729712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6f19c35e9b844948af85a44fda54169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSfx
 --- !u!1 &80605193
 GameObject:
   m_ObjectHideFlags: 0
@@ -4544,6 +4557,7 @@ GameObject:
   - component: {fileID: 348051459}
   - component: {fileID: 348051458}
   - component: {fileID: 348051457}
+  - component: {fileID: 348051460}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -4664,6 +4678,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 348051455}
   m_CullTransparentMesh: 1
+--- !u!114 &348051460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 348051455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6f19c35e9b844948af85a44fda54169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSfx
 --- !u!1 &352706919
 GameObject:
   m_ObjectHideFlags: 0
@@ -7114,6 +7140,7 @@ GameObject:
   - component: {fileID: 485231225}
   - component: {fileID: 485231224}
   - component: {fileID: 485231223}
+  - component: {fileID: 485231226}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -7234,6 +7261,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 485231221}
   m_CullTransparentMesh: 1
+--- !u!114 &485231226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485231221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6f19c35e9b844948af85a44fda54169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSfx
 --- !u!1 &491408109
 GameObject:
   m_ObjectHideFlags: 0
@@ -10547,19 +10586,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   sfx:
-  - id: 0
-    clips: []
-    volume: 0
-    pitch: {x: 0, y: 0}
-  - id: 0
-    clips: []
-    volume: 0
-    pitch: {x: 0, y: 0}
+  - id: 1
+    clips:
+    - {fileID: 8300000, guid: 99133d1a0679f614fa70a80b05a49d1f, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
   sfxVolume: 1
-  poolSize: 0
+  poolSize: 5
   minRepeatInterval: 0.04
-  menuMusic: {fileID: 0}
-  gameTracks: []
+  menuMusic: {fileID: 8300000, guid: 7ee02698de17c0c41a2d0ef646af0766, type: 3}
+  gameTracks:
+  - {fileID: 8300000, guid: 7ee02698de17c0c41a2d0ef646af0766, type: 3}
   trackInterval: 0
   musicVolume: 0.6
   fadeTime: 1.5
@@ -10574,8 +10611,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 7ee02698de17c0c41a2d0ef646af0766, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -15418,6 +15455,7 @@ GameObject:
   - component: {fileID: 1078027775}
   - component: {fileID: 1078027774}
   - component: {fileID: 1078027773}
+  - component: {fileID: 1078027777}
   m_Layer: 5
   m_Name: Accessories
   m_TagString: Untagged
@@ -15563,6 +15601,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1078027771}
   m_CullTransparentMesh: 1
+--- !u!114 &1078027777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078027771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6f19c35e9b844948af85a44fda54169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSfx
 --- !u!1001 &1081190908
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23232,6 +23282,7 @@ GameObject:
   - component: {fileID: 1508053712}
   - component: {fileID: 1508053711}
   - component: {fileID: 1508053710}
+  - component: {fileID: 1508053714}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -23377,6 +23428,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1508053708}
   m_CullTransparentMesh: 1
+--- !u!114 &1508053714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508053708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6f19c35e9b844948af85a44fda54169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSfx
 --- !u!4 &1531519249 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1363220667036926229, guid: ec02ffd8e87928742999ad396bbf4e90, type: 3}
@@ -23956,6 +24019,7 @@ GameObject:
   - component: {fileID: 1557426125}
   - component: {fileID: 1557426124}
   - component: {fileID: 1557426123}
+  - component: {fileID: 1557426127}
   m_Layer: 5
   m_Name: Levels
   m_TagString: Untagged
@@ -24101,6 +24165,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1557426121}
   m_CullTransparentMesh: 1
+--- !u!114 &1557426127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557426121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6f19c35e9b844948af85a44fda54169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSfx
 --- !u!1 &1560953968
 GameObject:
   m_ObjectHideFlags: 0
