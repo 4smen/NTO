@@ -12,9 +12,309 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb38c186cffd7114fad3004591107316, type: 3}
   m_Name: Level9
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
-  playerStartCoord: {x: 3, y: 0}
-  tiles: []
-  links: []
+  playerStartCoord: {x: 5, y: 1}
+  tiles:
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 5, y: 1}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 6, y: 1}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 6, y: 2}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 5, y: 2}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 0e45499332140f948a21e8734701e820, type: 2}
+    surface: 0
+    coord: {x: 4, y: 2}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 3, y: 2}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 0e45499332140f948a21e8734701e820, type: 2}
+    surface: 0
+    coord: {x: 2, y: 2}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 1, y: 2}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 0, y: 2}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 0, y: 3}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 0, y: 4}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 0, y: 5}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 1, y: 5}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 2, y: 5}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 3, y: 5}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 4, y: 5}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: d9b0ac768c2d7bc469a59c3c287a34a2, type: 2}
+    surface: 0
+    coord: {x: 5, y: 5}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 336f34aacd0baae4590465d34db32a06, type: 2}
+    surface: 0
+    coord: {x: 6, y: 5}
+    rotation: 0
+    defaultHeight: 0
+    activeHeight: 0
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
+    surface: 0
+    coord: {x: 4, y: 1}
+    rotation: 0
+    defaultHeight: 3
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
+    surface: 0
+    coord: {x: 3, y: 1}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 3
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
+    surface: 0
+    coord: {x: 2, y: 1}
+    rotation: 0
+    defaultHeight: 3
+    activeHeight: 1
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 161edbe9c5a234e4794949b523759c0e, type: 2}
+    surface: 0
+    coord: {x: 1, y: 1}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 3
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: e72312a3a3507f34e85eb81740aaf038, type: 2}
+    surface: 0
+    coord: {x: 4, y: 0}
+    rotation: 180
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 1
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: e72312a3a3507f34e85eb81740aaf038, type: 2}
+    surface: 0
+    coord: {x: 3, y: 0}
+    rotation: 180
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 1
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: e72312a3a3507f34e85eb81740aaf038, type: 2}
+    surface: 0
+    coord: {x: 2, y: 0}
+    rotation: 180
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 1
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: e72312a3a3507f34e85eb81740aaf038, type: 2}
+    surface: 0
+    coord: {x: 1, y: 0}
+    rotation: 180
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 1
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 2, y: 4}
+    rotation: 180
+    defaultHeight: 2
+    activeHeight: 2
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
+    surface: 0
+    coord: {x: 3, y: 4}
+    rotation: 180
+    defaultHeight: 2
+    activeHeight: 2
+    startActive: 0
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+    upgrade: {fileID: 0}
+  links:
+  - triggerSurface: 0
+    triggerCoord: {x: 4, y: 2}
+    targetSurface: 0
+    targetCoord: {x: 4, y: 1}
+    invertSignal: 0
+  - triggerSurface: 0
+    triggerCoord: {x: 4, y: 2}
+    targetSurface: 0
+    targetCoord: {x: 3, y: 1}
+    invertSignal: 0
+  - triggerSurface: 0
+    triggerCoord: {x: 2, y: 2}
+    targetSurface: 0
+    targetCoord: {x: 2, y: 1}
+    invertSignal: 0
+  - triggerSurface: 0
+    triggerCoord: {x: 2, y: 2}
+    targetSurface: 0
+    targetCoord: {x: 1, y: 1}
+    invertSignal: 0
   introDialogue: {fileID: 0}
   outroDialogue: {fileID: 0}
   timedSequence: 0

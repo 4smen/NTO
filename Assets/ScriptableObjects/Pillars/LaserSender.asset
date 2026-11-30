@@ -15,5 +15,5 @@ MonoBehaviour:
   type: 6
   markersMaterials:
   - {fileID: 2100000, guid: e8c2bd9c11641ea4689f314bdf426142, type: 2}
-  - {fileID: 2100000, guid: 0b2372c851796e647b0d5f424fb61594, type: 2}
+  - {fileID: 2100000, guid: e8c2bd9c11641ea4689f314bdf426142, type: 2}
   - {fileID: 2100000, guid: 0b2372c851796e647b0d5f424fb61594, type: 2}

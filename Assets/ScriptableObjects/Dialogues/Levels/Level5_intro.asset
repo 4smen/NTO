@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23b331e67c018aa48a79199fa23a54ce, type: 3}
   m_Name: Level5_intro
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequenceSO
-  lines: []
+  lines:
+  - "\u041F\u0440\u0438\u0434\u0443\u043C\u0430\u043B! \u0414\u0435\u0440\u0436\u0438 \u043F\u0440\u043E\u0441\u0442\u043E \u0431\u043E\u043B\u044C\u0448\u0435 \u043B\u0438\u0444\u0442\u043E\u0432!"
   playOnlyOnce: 1
