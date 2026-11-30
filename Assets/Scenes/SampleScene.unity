@@ -10589,15 +10589,30 @@ MonoBehaviour:
   - id: 1
     clips:
     - {fileID: 8300000, guid: 99133d1a0679f614fa70a80b05a49d1f, type: 3}
-    volume: 1
+    volume: 0.283
+    pitch: {x: 1, y: 1}
+  - id: 14
+    clips:
+    - {fileID: 8300000, guid: 68f1313cff8f7b044acdebd077ec6214, type: 3}
+    volume: 0.283
+    pitch: {x: 1, y: 1}
+  - id: 15
+    clips:
+    - {fileID: 8300000, guid: dc93e082ffd7e164caa11ee6463661c2, type: 3}
+    volume: 0.283
+    pitch: {x: 1, y: 1}
+  - id: 15
+    clips:
+    - {fileID: 8300000, guid: dc93e082ffd7e164caa11ee6463661c2, type: 3}
+    volume: 0.283
     pitch: {x: 1, y: 1}
   sfxVolume: 1
   poolSize: 5
   minRepeatInterval: 0.04
-  menuMusic: {fileID: 8300000, guid: 7ee02698de17c0c41a2d0ef646af0766, type: 3}
+  menuMusic: {fileID: 8300000, guid: 4500eff5ce2e45245837249b0a762f2d, type: 3}
   gameTracks:
   - {fileID: 8300000, guid: 7ee02698de17c0c41a2d0ef646af0766, type: 3}
-  trackInterval: 0
+  trackInterval: 0.1
   musicVolume: 0.6
   fadeTime: 1.5
 --- !u!82 &740422764
