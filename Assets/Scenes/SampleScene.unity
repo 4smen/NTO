@@ -32049,7 +32049,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomManager
   levels:
-  - {fileID: 11400000, guid: d9d3a55db411e7d4c90fca744e73c7bf, type: 2}
   - {fileID: 11400000, guid: dde2a7586d58c7b4b88772c857495bbb, type: 2}
   - {fileID: 11400000, guid: a17a1a2b303c9df4d99777caa3bd8224, type: 2}
   - {fileID: 11400000, guid: 708db1e5f9111c646978186377b24ee6, type: 2}
@@ -32058,6 +32057,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4528db7a67668b54cb33e24df295fbc3, type: 2}
   - {fileID: 11400000, guid: a17a1a2b303c9df4d99777caa3bd8224, type: 2}
   - {fileID: 11400000, guid: 1b954ec46769cf9459eea2eac6b38c7f, type: 2}
+  - {fileID: 11400000, guid: d9d3a55db411e7d4c90fca744e73c7bf, type: 2}
   - {fileID: 11400000, guid: 1b36559f7c7d8d548bc4b06cb2a8710d, type: 2}
   - {fileID: 11400000, guid: bfb43a61c476faa41af429a11a50ceb2, type: 2}
   playerTransform: {fileID: 4737728686976250814}
