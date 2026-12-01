@@ -28,6 +28,7 @@ public class RewindablePlayer : Rewindable
 
         agent.ResetPath();
         agent.velocity = Vector3.zero;
+        VFXManager.PlayRewind(agent.transform.position, hit.position);
         agent.Warp(hit.position);
         transform.rotation = past.rotation;
         return true;

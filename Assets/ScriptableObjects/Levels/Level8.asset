@@ -114,7 +114,7 @@ MonoBehaviour:
     triggerCoord: {x: 1, y: 2}
     targetSurface: 0
     targetCoord: {x: 4, y: 1}
-    invertSignal: 1
+    invertSignal: 0
   introDialogue: {fileID: 11400000, guid: 978159b3f1036674a9553ff3ac0aac80, type: 2}
   outroDialogue: {fileID: 0}
   storyEvents: []
