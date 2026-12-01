@@ -12,29 +12,53 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb38c186cffd7114fad3004591107316, type: 3}
   m_Name: Level4
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
-  playerStartCoord: {x: 3, y: 0}
+  playerStartCoord: {x: 6, y: 6}
   tiles:
-  - pillarData: {fileID: 11400000, guid: 336f34aacd0baae4590465d34db32a06, type: 2}
+  - pillarData: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
     surface: 0
-    coord: {x: 0, y: 0}
+    coord: {x: 3, y: 3}
     rotation: 0
     defaultHeight: 2
     activeHeight: 0
     startActive: 0
+    storyTriggerId: 
     dialogSequence: {fileID: 0}
     accessory: {fileID: 0}
-    upgrade: {fileID: 0}
   - pillarData: {fileID: 11400000, guid: d9b0ac768c2d7bc469a59c3c287a34a2, type: 2}
     surface: 0
-    coord: {x: 1, y: 0}
+    coord: {x: 3, y: 4}
     rotation: 0
     defaultHeight: 0
     activeHeight: 2
     startActive: 0
+    storyTriggerId: 
     dialogSequence: {fileID: 0}
     accessory: {fileID: 0}
-    upgrade: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: d9b0ac768c2d7bc469a59c3c287a34a2, type: 2}
+    surface: 0
+    coord: {x: 3, y: 2}
+    rotation: 0
+    defaultHeight: 2
+    activeHeight: 1
+    startActive: 0
+    storyTriggerId: 
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
+  - pillarData: {fileID: 11400000, guid: 336f34aacd0baae4590465d34db32a06, type: 2}
+    surface: 0
+    coord: {x: 3, y: 1}
+    rotation: 0
+    defaultHeight: 1
+    activeHeight: 1
+    startActive: 0
+    storyTriggerId: 
+    dialogSequence: {fileID: 0}
+    accessory: {fileID: 0}
   links: []
-  introDialogue: {fileID: 0}
+  introDialogue: {fileID: 11400000, guid: 4ba254146ff2779498e27c0793c07a62, type: 2}
+  outroDialogue: {fileID: 0}
+  storyEvents: []
   timedSequence: 0
   timeLeft: 0
+  tutorialSteps: []
+  isFinale: 0

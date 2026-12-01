@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Level1_pillar
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequenceSO
   lines:
-  - Lorem Ispum
+  - 
   - "\u041F\u043E\u043D\u044F\u043B?"
   playOnlyOnce: 1
