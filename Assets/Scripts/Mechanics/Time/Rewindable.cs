@@ -6,8 +6,10 @@ public struct RewindState
     public float time;
     public Vector3 position;
     public Quaternion rotation;
+    public bool active;
     public int height;
     public bool elevatorAtTop;
+    public object payload;
 }
 
 public abstract class Rewindable : MonoBehaviour
@@ -26,6 +28,8 @@ public abstract class Rewindable : MonoBehaviour
     public abstract Pose GetGhostPose(RewindState past);
     public abstract bool Restore(RewindState past);
 
+    public virtual string DebugState() => name;
+
     void Update()
     {
         if (Time.time - lastRecord < RecordInterval || (history.Count > 0 && !HasChanged(history[history.Count - 1]))) return;
@@ -37,7 +41,7 @@ public abstract class Rewindable : MonoBehaviour
 
         float cutoff = Time.time - HistorySeconds - 1f;
         int remove = 0;
-        while (remove < history.Count - 1 && history[remove].time < cutoff) remove++;
+        while (remove < history.Count - 1 && history[remove + 1].time <= cutoff) remove++;
         if (remove > 0) history.RemoveRange(0, remove);
     }
 

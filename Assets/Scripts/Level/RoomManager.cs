@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 using UnityEngine.VFX;
+using UnityEngine.Video;
 
 public class RoomManager : MonoBehaviour
 {
@@ -16,16 +18,20 @@ public class RoomManager : MonoBehaviour
     [SerializeField] private Transform westWallContainer;
     [SerializeField] private PillarSO pillarNone;
 
+    [SerializeField] private Color deathFlash = new Color(0.08f, 0.08f, 0.1f, 1f);
+    [SerializeField] private Color fadeColor = new Color(0.08f, 0.08f, 0.1f, 1f);
+
     [SerializeField] private float deathDelay = 0.9f;
-    [SerializeField] private float respawnDelay = 0.9f;
+    [SerializeField] private float fadeInDelay = 0.9f;
+    [SerializeField] private float fadeOutDelay = 0.9f;
 
     public int LevelCount => levels != null ? levels.Count : 0;
     public int CurrentLevelIndex => currentLevelIndex;
-    public LevelSO CurrentLevel =>
-        levels != null && currentLevelIndex >= 0 && currentLevelIndex < levels.Count ? levels[currentLevelIndex] : null;
+    public LevelSO CurrentLevel => levels != null && currentLevelIndex >= 0 && currentLevelIndex < levels.Count ? levels[currentLevelIndex] : null;
 
     Dictionary<(RoomSurface, Vector2Int), Pillar> grid = new Dictionary<(RoomSurface, Vector2Int), Pillar>();
     List<Action> cleanupSubscriptions = new List<Action>();
+    readonly List<string> firedStoryTriggers = new List<string>();
     int currentLevelIndex;
     bool restarting;
     bool levelCompleting;
@@ -40,12 +46,14 @@ public class RoomManager : MonoBehaviour
     {
         GameEvents.OnTargetReachedCallback += CompleteCurrentLevel;
         GameEvents.OnPlayerKilledByLaserCallback += RestartLevel;
+        GameEvents.OnStoryTriggerCallback += HandleStoryTrigger;
     }
 
     void OnDisable()
     {
         GameEvents.OnTargetReachedCallback -= CompleteCurrentLevel;
         GameEvents.OnPlayerKilledByLaserCallback -= RestartLevel;
+        GameEvents.OnStoryTriggerCallback -= HandleStoryTrigger;
     }
 
     void Awake()
@@ -112,8 +120,9 @@ public class RoomManager : MonoBehaviour
         levelCompleting = false;
         LevelSO level = levels[index];
 
-        if (TutorialManager.Instance != null) TutorialManager.Instance.Stop();
-        RewindManager.ClearAllHistory();
+        if (TutorialManager.Singletone != null) TutorialManager.Singletone.Stop();
+        FindFirstObjectByType<StoryLocationModifier>()?.ResetTriggers();
+        firedStoryTriggers.Clear();
         if (timed != null) timed.StopTimer();
         if (player != null) player.ResetDestination();
 
@@ -148,7 +157,8 @@ public class RoomManager : MonoBehaviour
                 tileCfg.dialogSequence,
                 tileCfg.accessory,
                 tileCfg.upgrade,
-                $"{index}:{tileCfg.surface}:{tileCfg.coord.x},{tileCfg.coord.y}"
+                $"{index}:{tileCfg.surface}:{tileCfg.coord.x},{tileCfg.coord.y}",
+                tileCfg.storyTriggerId
             );
         }
 
@@ -184,6 +194,8 @@ public class RoomManager : MonoBehaviour
 
         PlacePlayerAtStart(level, index);
 
+        RewindManager.ClearAllHistory();
+
         GameSession.SetCurrent(index);
         if (beginLogic) BeginLevelLogic();
     }
@@ -216,7 +228,7 @@ public class RoomManager : MonoBehaviour
         if (level.timedSequence && timed != null) timed.StartTimer(level.timeLeft);
         if (playIntro && level.introDialogue != null && NarratorManager.Singletone != null)
             NarratorManager.Singletone.TriggerDialogue(level.introDialogue);
-        if (TutorialManager.Instance != null) TutorialManager.Instance.StartFor(level, currentLevelIndex);
+        if (TutorialManager.Singletone != null) TutorialManager.Singletone.StartFor(level, currentLevelIndex);
         GameEvents.InvokeNavMeshExpired();
     }
 
@@ -230,13 +242,14 @@ public class RoomManager : MonoBehaviour
         }
     }
 
+
     public void RestartLevel()
     {
         if (restarting || !GameSession.IsPlaying) return;
-        StartCoroutine(RestartRoutine());
+        StartCoroutine(StartRestartRoutine());
     }
 
-    IEnumerator RestartRoutine()
+    IEnumerator StartRestartRoutine()
     {
         restarting = true;
         GameSession.InputLocked = true;
@@ -246,15 +259,16 @@ public class RoomManager : MonoBehaviour
         AudioManager.Play(Sfx.PlayerDeath);
         VFXManager.PlayDeath(deathPos);
         if (spawner != null) spawner.HideModel();
-        if (ScreenFader.Instance != null) ScreenFader.Instance.Flash(Color.white, 0.55f, 0.08f, 0.5f);
+        ScreenFader.Instance.Flash(deathFlash, 0.55f, 0.08f, 0.5f);
 
         yield return new WaitForSeconds(deathDelay);
 
+        yield return ScreenFader.Instance.FadeTo(1f, fadeInDelay, fadeColor);
+
         AudioManager.Play(Sfx.PlayerTeleport);
         LoadLevel(currentLevelIndex, false);
-        if (ScreenFader.Instance != null) ScreenFader.Instance.Flash(new Color(0.3f, 0.85f, 0.95f), 0.45f, 0.15f, 0.7f);
 
-        yield return new WaitForSeconds(respawnDelay);
+        yield return ScreenFader.Instance.FadeTo(0f, fadeOutDelay, fadeColor);
 
         if (playerTransform != null) VFXManager.PlayTeleportIn(playerTransform.position);
         if (spawner != null) spawner.Respawn();
@@ -267,18 +281,68 @@ public class RoomManager : MonoBehaviour
     }
 
 
+    public bool TryGetPillar(RoomSurface surface, Vector2Int coord, out Pillar pillar)
+    => grid.TryGetValue((surface, coord), out pillar);
+
+    void HandleStoryTrigger(string triggerId)
+    {
+        print("истоооория");
+        if (string.IsNullOrEmpty(triggerId)) return;
+        LevelSO level = CurrentLevel;
+        if (level == null || level.storyEvents == null) return;
+
+        bool changed = false;
+        int evIndex = -1;
+        foreach (var ev in level.storyEvents)
+        {
+            evIndex++;
+            if (ev.triggerId != triggerId) continue;
+            if (ev.oneTimeOnly)
+            {
+                string fireKey = $"{triggerId}#{evIndex}";
+                if (firedStoryTriggers.Contains(fireKey)) continue;
+                firedStoryTriggers.Add(fireKey);
+            }
+
+            foreach (var mod in ev.modifications)
+            {
+                if (!grid.TryGetValue((mod.surface, mod.coord), out Pillar pillar)) continue;
+                PillarSO data = mod.pillarData != null ? mod.pillarData : pillarNone;
+
+                Pillar.ConfigSnapshot cur = pillar.CurrentConfig;
+                pillar.ConfigureForLevel(
+                    data,
+                    mod.defaultHeight,
+                    mod.activeHeight,
+                    mod.rotation,
+                    mod.startActive,
+                    cur.dialogue,
+                    cur.accessory,
+                    cur.upgrade,
+                    cur.pickupKey,
+                    cur.storyTrigger,
+                    keepOccupancy: true
+                );
+                changed = true;
+            }
+        }
+
+        if (changed) GameEvents.InvokeNavMeshExpired();
+    }
+
+
     public void CompleteCurrentLevel()
     {
         if (levelCompleting || restarting) return;
         levelCompleting = true;
 
         LevelSO level = CurrentLevel;
-        bool firstTime = !GameSession.IsCompleted(currentLevelIndex);
+        //bool firstTime = !GameSession.IsCompleted(currentLevelIndex);
         GameSession.MarkCompleted(currentLevelIndex);
 
         AudioManager.Play(Sfx.LevelComplete);
         if (level != null && level.outroDialogue != null && NarratorManager.Singletone != null)
-            NarratorManager.Singletone.TriggerDialogue(level.outroDialogue);
+            GameEvents.InvokeDialogueTriggered(level.outroDialogue);
 
         if (currentLevelIndex + 1 < LevelCount) LoadNextLevel();
         else GameSession.RaiseGameCompleted();

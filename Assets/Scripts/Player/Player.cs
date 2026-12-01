@@ -169,7 +169,7 @@ public class Player : MonoBehaviour
 
     void Move(InputAction.CallbackContext context)
     {
-        if (!canClick || !GameSession.IsPlaying || RewindManager.IsActive) return;
+        if (!canClick || !GameSession.IsPlaying || RewindManager.IsActive || !agent.enabled) return;
 
         StartCoroutine(ClickTimer());
 

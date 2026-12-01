@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerSpawn : MonoBehaviour
 {
     [SerializeField] private Transform player;
+    [SerializeField] private CapsuleCollider collider;
     [SerializeField] private Animator playerAnimator;
     [SerializeField] private GameObject spawnVfxPrefab;
 
@@ -57,6 +58,7 @@ public class PlayerSpawn : MonoBehaviour
 
     void SetModelVisible(bool visible)
     {
+        collider.enabled = visible;
         cachedRenderers = player.GetComponentsInChildren<Renderer>(true);
         foreach (var r in cachedRenderers)
         {

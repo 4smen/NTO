@@ -143,6 +143,8 @@ public class UIManager : MonoBehaviour
 
     public void OnPlay() => StartGame(GameSession.CurrentLevel);
 
+    public void OnRestart() => RoomManager.Singletone.RestartLevel();
+
     public void Quit()
     {
 #if UNITY_EDITOR
@@ -288,6 +290,7 @@ public class UIManager : MonoBehaviour
             yield return null;
         }
         ApplySlide(to);
+        AudioManager.Play(Sfx.MenuSlide);
     }
 
     void ApplySlide(float p)
@@ -399,6 +402,7 @@ public class UIManager : MonoBehaviour
             yield return null;
         }
         rt.anchoredPosition = to;
+        AudioManager.Play(Sfx.MenuSlide);
     }
 
     void SetVcamOrtho(float size)
@@ -449,6 +453,7 @@ public class UIManager : MonoBehaviour
         ct.position = toPos;
         SetVcamOrtho(tryOnOrthoSize);
         accPanel.anchoredPosition = accShownPos;
+        AudioManager.Play(Sfx.MenuSlide);
 
         busy = false;
     }

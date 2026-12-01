@@ -18,7 +18,6 @@ public struct TutorialStep
 {
     public float delay;
     public Sprite image;
-    public string text;
     public VideoClip video;
     public TutorialCondition completeOn;
     public float seconds;
@@ -28,16 +27,16 @@ public struct TutorialStep
 
 public class TutorialManager : MonoBehaviour
 {
-    public static TutorialManager Instance { get; private set; }
+    public static TutorialManager Singletone;
 
     [SerializeField] private HintPanel hint;
 
     Coroutine routine;
     readonly List<Action> unsubscribe = new List<Action>();
 
-    void Awake() => Instance = this;
+    void Awake() => Singletone = this;
 
-    void OnDestroy() { if (Instance == this) Instance = null; }
+    void OnDestroy() { if (Singletone == this) Singletone = null; }
 
     public void StartFor(LevelSO level, int levelIndex)
     {
@@ -68,7 +67,7 @@ public class TutorialManager : MonoBehaviour
             bool done = false;
             Subscribe(step.completeOn, () => done = true);
 
-            if (hint != null) hint.Show(step.image, step.text, step.video);
+            if (hint != null) hint.Show(step.image, step.video);
             AudioManager.Play(Sfx.HintShow);
 
             float shown = 0f;
@@ -86,7 +85,7 @@ public class TutorialManager : MonoBehaviour
             AudioManager.Play(Sfx.HintHide);
 
             if (step.dialogueAfter != null && NarratorManager.Singletone != null)
-                NarratorManager.Singletone.TriggerDialogue(step.dialogueAfter);
+                GameEvents.InvokeDialogueTriggered(step.dialogueAfter);
         }
         routine = null;
     }

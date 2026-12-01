@@ -20,7 +20,7 @@ public struct TileConfig
     public int defaultHeight; 
     public int activeHeight;
     public bool startActive;
-    //public bool triggerDialogue;
+    public string storyTriggerId;
     public DialogueSequenceSO dialogSequence;
     public AccessorySO accessory;
     public UpgradeSO upgrade;
@@ -36,6 +36,26 @@ public struct TileLink
     public bool invertSignal;
 }
 
+[Serializable]
+public struct StoryTileModification
+{
+    public RoomSurface surface;
+    public Vector2Int coord;
+    public PillarSO pillarData;
+    public int defaultHeight;
+    public int activeHeight;
+    public int rotation;
+    public bool startActive;
+}
+
+[Serializable]
+public class StoryTriggerEvent
+{
+    public string triggerId;
+    public bool oneTimeOnly = true;
+    public List<StoryTileModification> modifications = new List<StoryTileModification>();
+}
+
 [CreateAssetMenu(fileName = "LevelSO", menuName = "Scriptable Objects/Level SO")]
 public class LevelSO : ScriptableObject
 {
@@ -47,6 +67,8 @@ public class LevelSO : ScriptableObject
 
     public DialogueSequenceSO introDialogue;
     public DialogueSequenceSO outroDialogue;
+
+    public List<StoryTriggerEvent> storyEvents = new List<StoryTriggerEvent>();
 
     public bool timedSequence = false;
     public float timeLeft;

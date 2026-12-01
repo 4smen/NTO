@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85edb6150b062a34ba9a9e56035c3752, type: 3}
   m_Name: Ears
   m_EditorClassIdentifier: Assembly-CSharp::AccessorySO
-  displayName: 
+  displayName: "\u0423\u0448\u043A\u0438"
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 773678f06adbc6a4c8cc9b0c02091ce8, type: 3}
   slot: 0
-  prefab: {fileID: 0}
-  pickupPrefab: {fileID: 0}
+  prefab: {fileID: 3818161200253031412, guid: 530831bedfdfead45b61d34cdbc504cb, type: 3}
+  pickupPrefab: {fileID: 3677635212297028066, guid: 944e9e22ba802a7479b41f20da085e92, type: 3}
   tags: []
   priority: 0
   equipComments: []

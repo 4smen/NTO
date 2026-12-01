@@ -27,7 +27,7 @@ MonoBehaviour:
   links: []
   introDialogue: {fileID: 0}
   outroDialogue: {fileID: 0}
-  timedSequence: 0
-  timeLeft: 0
+  timedSequence: 1
+  timeLeft: 10
   tutorialSteps: []
   isFinale: 1

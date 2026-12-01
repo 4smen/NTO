@@ -5,21 +5,74 @@ public class VFXManager : MonoBehaviour
 {
     public static VFXManager Singletone;
 
+    [System.Serializable]
+    public struct BeamSettings
+    {
+        [Tooltip("Количество сегментов луча")]
+        [Range(8, 64)] public int beamPoints;
+        [Tooltip("Количество сегментов колец")]
+        [Range(12, 64)] public int ringPoints;
+        [Tooltip("Время появления луча (сек)")]
+        public float fadeInDuration;
+        [Tooltip("Время затухания луча (сек)")]
+        public float fadeOutDuration;
+        [Tooltip("Базовая толщина луча")]
+        public float baseWidth;
+        [Tooltip("Амплитуда пульсации толщины")]
+        public float pulseAmplitude;
+        [Tooltip("Частота пульсации толщины")]
+        public float pulseSpeed;
+        [Tooltip("Скорость бегущего блика по лучу")]
+        public float scrollSpeed;
+        [Tooltip("Базовая прозрачность луча")]
+        [Range(0f, 1f)] public float baseAlpha;
+        [Tooltip("Высота дуги прогиба луча")]
+        public float arcHeightMultiplier;
+    }
+
     [SerializeField] private GameObject deathPrefab;
     [SerializeField] private GameObject rewindPastPrefab;
     [SerializeField] private GameObject rewindPresentPrefab;
     [SerializeField] private GameObject teleportInPrefab;
     [SerializeField] private GameObject pickupPrefab;
 
+    [Header("Materials")]
     [SerializeField] private Material particleMaterial;
     [SerializeField] private Material ringMaterial;
     [SerializeField] private Material beamMaterial;
 
-    [Header("Цвета")]
+    [Header("Colors")]
     public Color accent = new Color(0.29f, 0.84f, 0.94f);
     public Color warm = new Color(1f, 0.72f, 0.3f);
 
+    [Header("Link Beam Settings")]
+    public BeamSettings beamSettings = new BeamSettings
+    {
+        beamPoints = 28,
+        ringPoints = 40,
+        fadeInDuration = 0.12f,
+        fadeOutDuration = 0.15f,
+        baseWidth = 0.17f,
+        pulseAmplitude = 0.05f,
+        pulseSpeed = 9f,
+        scrollSpeed = 0.9f,
+        baseAlpha = 0.55f,
+        arcHeightMultiplier = 0.12f
+    };
+
+    [Header("Procedural Effects Settings")]
+    [SerializeField, Range(12, 64)] private int ringSegments = 48;
+    [SerializeField] private float ringStartWidth = 0.16f;
+    [SerializeField] private float ringEndWidth = 0.02f;
+    [SerializeField] private int particlesSortingOrder = 50;
+
     bool warned;
+
+    void Awake()
+    {
+        if (Singletone == null) Singletone = this;
+        else Destroy(gameObject);
+    }
 
     public static void PlayDeath(Vector3 pos) { var v = Singletone; if (v != null) v.DoDeath(pos); }
     public static void PlayTeleportIn(Vector3 pos) { var v = Singletone; if (v != null) v.DoTeleportIn(pos); }
@@ -126,7 +179,7 @@ public class VFXManager : MonoBehaviour
 
         var r = go.GetComponent<ParticleSystemRenderer>();
         r.sharedMaterial = mat;
-        r.sortingOrder = 50;
+        r.sortingOrder = particlesSortingOrder;
 
         ps.Play();
         Destroy(go, life + 1.5f);
@@ -141,7 +194,7 @@ public class VFXManager : MonoBehaviour
         var lr = go.AddComponent<LineRenderer>();
         lr.useWorldSpace = true;
         lr.loop = true;
-        lr.positionCount = 48;
+        lr.positionCount = ringSegments;
         lr.sharedMaterial = mat;
         lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         lr.receiveShadows = false;
@@ -152,13 +205,13 @@ public class VFXManager : MonoBehaviour
         u.Normalize();
         Vector3 v = Vector3.Cross(normal, u);
 
-        var pts = new Vector3[48];
+        var pts = new Vector3[ringSegments];
         for (float t = 0f; t < duration; t += Time.deltaTime)
         {
             float k = t / duration;
             float e = 1f - (1f - k) * (1f - k);
             float rad = Mathf.Lerp(r0, r1, e);
-            lr.widthMultiplier = Mathf.Lerp(0.16f, 0.02f, k);
+            lr.widthMultiplier = Mathf.Lerp(ringStartWidth, ringEndWidth, k);
             Color c = color; c.a = 1f - k;
             lr.startColor = c; lr.endColor = c;
             for (int i = 0; i < pts.Length; i++)
@@ -185,4 +238,10 @@ public class VFXManager : MonoBehaviour
         }
         return m;
     }
+
+#if UNITY_EDITOR
+    [ContextMenu("Test/Play Death")] void TestDeath() => DoDeath(transform.position);
+    [ContextMenu("Test/Play Teleport In")] void TestTeleport() => DoTeleportIn(transform.position);
+    [ContextMenu("Test/Play Pickup")] void TestPickup() => DoPickup(transform.position);
+#endif
 }

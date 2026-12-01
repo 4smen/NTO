@@ -20,9 +20,7 @@ public class HintPanel : MonoBehaviour
     RenderTexture rt;
     Coroutine routine;
 
-    //void Awake() => HideImmediate();
-
-    public void Show(Sprite sprite, string text, VideoClip clip)
+    public void Show(Sprite sprite, VideoClip clip)
     {
         bool isVideo = clip != null && videoPlayer != null && videoImage != null;
 
@@ -32,7 +30,6 @@ public class HintPanel : MonoBehaviour
             image.sprite = sprite; 
         }
         if (videoImage != null) videoImage.gameObject.SetActive(isVideo);
-        if (text != "") textField.SetText(text);
 
         if (isVideo)
         {

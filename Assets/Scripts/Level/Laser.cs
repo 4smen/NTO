@@ -17,7 +17,7 @@ public class Laser : MonoBehaviour
         {
             endWorldPoint = hit.point;
 
-            if (hit.collider.CompareTag("Player")) RoomManager.Singletone.RestartLevel();
+            if (hit.collider.CompareTag("Player")) GameEvents.InvokePlayerKilledByLaser();
         }
         else
         {

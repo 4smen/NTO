@@ -21,6 +21,7 @@ public class Pillar : MonoBehaviour
     public Pillar link;
 
     [Header("Settings")]
+    [SerializeField] private float hintDelay = 1.2f;
     [SerializeField] private float markerChangeDelay = 0.4f;
     public Vector3 extendDirection = Vector3.up;
     [SerializeField] private Vector3 rotationAxis = Vector3.up;
@@ -42,6 +43,7 @@ public class Pillar : MonoBehaviour
     public GameObject trigger;
     [SerializeField] private ParticleSystem highlightVFX;
     [SerializeField] private Transform rotatableContent;
+    public Transform effectsOrigin;
     [SerializeField] private LineRenderer laserRenderer;
     [SerializeField] private Animator animator;
 
@@ -52,6 +54,7 @@ public class Pillar : MonoBehaviour
     [Header("Lever")]
     [SerializeField] private float leverPressTime = 0.12f;
     [SerializeField] private Material pressedMaterial;
+    [SerializeField] private Material noneMaterial;
 
     [Header("States")]
     public bool isActive;
@@ -64,17 +67,18 @@ public class Pillar : MonoBehaviour
     public int currentHeightCells;
     public bool elevatorAtTop;
     bool isDialogue;
+    string storyTriggerId;
     int inactiveHeightCells;
     int activeHeightCells;
 
     Coroutine moveRoutine;
     Coroutine rotateRoutine;
     Coroutine resyncRoutine;
+    Coroutine leverRoutine;
+    Coroutine markersRoutine;
 
     AccessorySO tileAccessory;
     GameObject accessoryDisplay;
-    Vector3 leverCapRestPos;
-    Coroutine leverRoutine;
     int weightCount;
 
     UpgradeSO tileUpgrade;
@@ -85,13 +89,45 @@ public class Pillar : MonoBehaviour
     Transform currentPassenger;
     NavMeshAgent ridingAgent;
     LinkBeam beam;
-    Coroutine markersRoutine;
     bool laserWasOn;
 
     public bool IsMoving { get; private set; }
     public bool HasPassenger => weightCount > 0;
 
     public event Action<bool> OnActivationChangedCallback;
+
+    [SerializeField] private bool resyncControllersAfterRewind = false;
+
+    int configuredRotation;
+    ConfigSnapshot cachedConfig;
+
+    public sealed class ConfigSnapshot
+    {
+        public PillarSO data;
+        public int inactiveHeight, activeHeight, rotation;
+        public DialogueSequenceSO dialogue;
+        public AccessorySO accessory;
+        public UpgradeSO upgrade;
+        public string pickupKey, storyTrigger;
+
+        public bool SameAs(ConfigSnapshot o) =>
+            o != null && data == o.data && inactiveHeight == o.inactiveHeight && activeHeight == o.activeHeight
+            && rotation == o.rotation && dialogue == o.dialogue && accessory == o.accessory && upgrade == o.upgrade
+            && pickupKey == o.pickupKey && storyTrigger == o.storyTrigger;
+    }
+
+    public ConfigSnapshot CurrentConfig => cachedConfig ??= new ConfigSnapshot
+    {
+        data = pillarSO,
+        inactiveHeight = inactiveHeightCells,
+        activeHeight = activeHeightCells,
+        rotation = configuredRotation,
+        dialogue = dialogueSequenceSO,
+        accessory = tileAccessory,
+        upgrade = tileUpgrade,
+        pickupKey = upgradeKey,
+        storyTrigger = storyTriggerId
+    };
 
     void Awake()
     {
@@ -118,6 +154,7 @@ public class Pillar : MonoBehaviour
         weightCount++;
         currentPassenger = player;
         if (isDialogue) GameEvents.InvokeDialogueTriggered(dialogueSequenceSO);
+        if (!string.IsNullOrEmpty(storyTriggerId)) GameEvents.InvokeStoryTrigger(storyTriggerId);
         switch (currentType)
         {
             case PillarType.Target:
@@ -144,7 +181,7 @@ public class Pillar : MonoBehaviour
             case PillarType.Lever:
                 if (weightCount == 1)
                 {
-                    PressLever(true);
+                    PressLever();
                     AudioManager.Play(isActive ? Sfx.LeverOff : Sfx.LeverOn);
                     SetActiveState(!isActive);
                 }
@@ -162,7 +199,7 @@ public class Pillar : MonoBehaviour
             AudioManager.Play(Sfx.ButtonUp);
             SetActiveState(false);
         }
-        else if (currentType == PillarType.Lever && weightCount == 0) PressLever(false);
+        else if (currentType == PillarType.Lever && weightCount == 0) PressLever();
     }
 
     public void Highlight(bool state)
@@ -188,7 +225,11 @@ public class Pillar : MonoBehaviour
     {
         if (!on)
         {
-            if (beam != null) { beam.Stop(); beam = null; }
+            if (beam != null)
+            {
+                beam.Stop();
+                beam = null;
+            }
             return;
         }
         if (beam != null) return;
@@ -197,7 +238,7 @@ public class Pillar : MonoBehaviour
         {
             if (link.beam == null)
             {
-                beam = LinkBeam.Create(this, link);
+                beam = LinkBeam.Create(this, link, hintDelay);
                 if (beam != null) AudioManager.Play(Sfx.LinkShow);
             }
         }
@@ -206,7 +247,11 @@ public class Pillar : MonoBehaviour
 
     void ForceHighlightOff()
     {
-        if (beam != null) { beam.Stop(); beam = null; }
+        if (beam != null)
+        {
+            beam.Stop();
+            beam = null;
+        }
         if (highlightVFX != null) highlightVFX.Stop();
         isHighlighted = false;
     }
@@ -219,7 +264,8 @@ public class Pillar : MonoBehaviour
 
     public void ConfigureForLevel(PillarSO data, int baseHeight, int targetActiveHeight, int rotation = 0,
         bool startActive = false, DialogueSequenceSO dialogueSequence = null,
-        AccessorySO accessory = null, UpgradeSO upgrade = null, string pickupKey = null)
+        AccessorySO accessory = null, UpgradeSO upgrade = null, string pickupKey = null, string storyTrigger = null,
+        bool keepOccupancy = false)
     {
         if (data == null)
         {
@@ -232,11 +278,16 @@ public class Pillar : MonoBehaviour
 
         inactiveHeightCells = baseHeight;
         activeHeightCells = targetActiveHeight;
+        storyTriggerId = storyTrigger;
         isActive = startActive;
         elevatorAtTop = false;
-        weightCount = 0;
-        currentPassenger = null;
+        if (!keepOccupancy)
+        {
+            weightCount = 0;
+            currentPassenger = null;
+        }
         currentHitReceiver = null;
+        configuredRotation = rotation;
         ForceHighlightOff();
         ResetLeverCap();
         SetupPickup(data.type, accessory, upgrade, pickupKey);
@@ -257,10 +308,14 @@ public class Pillar : MonoBehaviour
 
         if (data.type == PillarType.Target || pickupAvailable) Highlight(true);
 
-        if (trigger != null) trigger.SetActive(!(data.type == PillarType.None && !(dialogueSequenceSO != null)));
+        bool hasTrigger = data.type != PillarType.None || dialogueSequence != null || !string.IsNullOrEmpty(storyTriggerId);
+        if (trigger != null) trigger.SetActive(hasTrigger);
 
-        isDialogue = !(dialogueSequenceSO == null);
-        dialogueSequenceSO = isDialogue ? dialogueSequence : null;
+        isDialogue = dialogueSequence != null;
+        dialogueSequenceSO = dialogueSequence;
+
+        if (data.type == PillarType.Lever) ApplyLeverVisual();
+        cachedConfig = null;
     }
 
     public void SetActiveState(bool active)
@@ -530,16 +585,6 @@ public class Pillar : MonoBehaviour
                 accessoryDisplay.AddComponent<PickupVisual>();
         }
 
-        // диагностика: почему на плитке ничего не видно
-        if (newType == PillarType.Accessory || newType == PillarType.Upgrade)
-        {
-            if (!pickupAvailable)
-                Debug.LogWarning($"[{name}] Плитка {newType}: показывать нечего - в LevelSO не назначен предмет (accessory/upgrade) или он уже подобран", this);
-            else if (prefab == null)
-                Debug.LogWarning($"[{name}] Плитка {newType}: у предмета не задан префаб модели (pickupPrefab)", this);
-        }
-
-        // подсветка колонны, пока на ней что-то лежит
         if (tileAccessory != null || tileUpgrade != null || hadDisplay) Highlight(pickupAvailable);
     }
 
@@ -558,10 +603,10 @@ public class Pillar : MonoBehaviour
         ClearPickupDisplay();
         Highlight(false);
         AudioManager.Play(Sfx.AccessoryPickup);
-        VFXManager.PlayPickup(EffectPoint);
+        VFXManager.PlayPickup(effectsOrigin.position);
 
         if (tileAccessory.pickupComment != null && NarratorManager.Singletone != null)
-            NarratorManager.Singletone.TriggerDialogue(tileAccessory.pickupComment);
+            GameEvents.InvokeDialogueTriggered(tileAccessory.pickupComment);
     }
 
     void CollectUpgrade()
@@ -576,20 +621,27 @@ public class Pillar : MonoBehaviour
         ClearPickupDisplay();
         Highlight(false);
         AudioManager.Play(Sfx.UpgradePickup);
-        VFXManager.PlayPickup(EffectPoint);
+        VFXManager.PlayPickup(effectsOrigin.position);
 
         if (tileUpgrade.pickupComment != null && NarratorManager.Singletone != null)
-            NarratorManager.Singletone.TriggerDialogue(tileUpgrade.pickupComment);
+            GameEvents.InvokeDialogueTriggered(tileUpgrade.pickupComment);
     }
 
     #endregion
 
     #region Lever
 
-    void PressLever(bool pressed)
+    void PressLever()
     {
         if (leverRoutine != null) StopCoroutine(leverRoutine);
         leverRoutine = StartCoroutine(LeverCapRoutine());
+    }
+
+    void ApplyLeverVisual()
+    {
+        if (markers == null || markers.Length < 2 || markers[1] == null) return;
+        Material m = isActive ? pressedMaterial : noneMaterial;
+        if (m != null) markers[1].material = m;
     }
 
     void ResetLeverCap()
@@ -600,6 +652,9 @@ public class Pillar : MonoBehaviour
 
     IEnumerator LeverCapRoutine()
     {
+        if (markers == null || markers.Length < 2 || markers[1] == null) yield break;
+        Material neededMaterial = isActive ? pressedMaterial : noneMaterial;
+
         Material startMat = new Material(markers[1].sharedMaterial);
         Material currentMat = markers[1].material;
 
@@ -607,31 +662,12 @@ public class Pillar : MonoBehaviour
         while (time < markerChangeDelay)
         {
             time += Time.deltaTime;
-            float t = time / leverPressTime;
-            currentMat.Lerp(startMat, pressedMaterial, t);
+            float t = time / markerChangeDelay;
+            currentMat.Lerp(startMat, neededMaterial, t);
             yield return null;
         }
 
-        markers[1].material = pressedMaterial;
-    }
-
-    #endregion
-
-    #region Points
-
-    public Vector3 EffectPoint =>
-        accessoryAnchor != null ? accessoryAnchor.position
-        : (trigger != null ? trigger.transform.position : transform.position);
-
-    public Vector3 WalkTarget => EffectPoint;
-
-    public Vector3 EffectNormal
-    {
-        get
-        {
-            Vector3 n = extendDirection.sqrMagnitude > 0.001f ? extendDirection.normalized : Vector3.up;
-            return transform.parent != null ? transform.parent.TransformDirection(n) : n;
-        }
+        markers[1].material = neededMaterial;
     }
 
     #endregion
@@ -640,11 +676,31 @@ public class Pillar : MonoBehaviour
 
     public Vector3 LocalPosForHeight(int h) => baseLocalPos + extendDirection.normalized * (h * cellSize);
 
-    public void RestoreFromRewind(int height, bool wasElevatorAtTop, Transform passenger = null)
+    public void RestoreFromRewind(ConfigSnapshot config, int height, bool wasElevatorAtTop, bool wasActive, Transform passenger = null)
     {
+        bool activeBefore = isActive;
+        bool reconfigured = false;
+
+        if (config != null && config.data != null && !config.SameAs(CurrentConfig))
+        {
+            ConfigureForLevel(config.data, config.inactiveHeight, config.activeHeight, config.rotation, wasActive,
+                config.dialogue, config.accessory, config.upgrade, config.pickupKey, config.storyTrigger,
+                keepOccupancy: true);
+            reconfigured = true;
+        }
+
+        isActive = wasActive;
         elevatorAtTop = wasElevatorAtTop;
-        MoveToHeight(height, carriedPassenger: passenger, instant: true);
-        ResyncAfterRewind();
+        MoveToHeight(height, instant: true, carriedPassenger: passenger);
+        if (reconfigured) RotateToQuaternion(config.rotation, instant: true);
+
+        UpdateTypeAnimations(currentType);
+        UpdateLaserState();
+        if (currentType == PillarType.Lever) ApplyLeverVisual();
+
+        if (activeBefore != isActive) OnActivationChangedCallback?.Invoke(isActive);
+
+        if (resyncControllersAfterRewind) ResyncAfterRewind();
     }
 
     public void ClearSources() => sources.Clear();
@@ -696,6 +752,7 @@ public class Pillar : MonoBehaviour
 
     IEnumerator UpdateMarkers()
     {
+        if (markers == null) yield break;
         for (int i = 0; i < markers.Length; i++)
         {
             if (markers[i] == null || pillarSO == null || pillarSO.markersMaterials == null || i >= pillarSO.markersMaterials.Length) continue;
@@ -713,6 +770,7 @@ public class Pillar : MonoBehaviour
 
             markers[i].material = pillarSO.markersMaterials[i];
         }
+        if (currentType == PillarType.Lever) ApplyLeverVisual();
         yield return null;
     }
 

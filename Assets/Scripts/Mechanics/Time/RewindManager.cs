@@ -43,6 +43,7 @@ public class RewindManager : MonoBehaviour
     public event Action<int> OnStepChanged;
 
     bool active;
+    Rewindable debugBlocked;
     float cooldownEnd;
     Rewindable hovered;
 
@@ -78,7 +79,7 @@ public class RewindManager : MonoBehaviour
 
     void Update()
     {
-        if (!GameSession.IsPlaying)
+        if (!GameSession.IsPlaying || GameSession.InputLocked)
         {
             if (active) SetMode(false);
             return;
@@ -100,6 +101,7 @@ public class RewindManager : MonoBehaviour
 
     void ToggleState(InputAction.CallbackContext context)
     {
+        if (GameSession.InputLocked) return;
         if (active) SetMode(false);
         else if (IsReady) SetMode(true);
     }
@@ -169,10 +171,14 @@ public class RewindManager : MonoBehaviour
 
     void TryRewindHovered()
     {
-        if (hovered == null || !IsReady) return;
-        if (!hovered.TryGetPast(RewindSeconds, out RewindState past) || !hovered.Differs(past)) return;
+        if (hovered == null) return;
+        if (!IsReady) return;
+        if (!hovered.CanRewind) return;
+        if (!hovered.TryGetPast(RewindSeconds, out RewindState past)) return;
+        if (!hovered.Differs(past)) return;
         if (!hovered.Restore(past)) return;
 
+        AudioManager.Play(Sfx.RewindExecute);
         cooldownEnd = Time.time + CooldownDuration;
         OnRewound?.Invoke(hovered);
         SetMode(false);
@@ -206,9 +212,17 @@ public class RewindManager : MonoBehaviour
     public static void ClearAllHistory()
     {
         foreach (var r in FindObjectsByType<Rewindable>(FindObjectsSortMode.None)) r.ClearHistory();
+        if (Singletone != null) Singletone.ClearGhosts();
         print("минус история");
     }
 
+    void ClearGhosts()
+    {
+        SetHighlight(hovered, false);
+        hovered = null;
+        foreach (var g in ghosts.Values) if (g != null) Destroy(g);
+        ghosts.Clear();
+    }
 
     void SetHighlight(Rewindable r, bool on)
     {

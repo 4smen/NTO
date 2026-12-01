@@ -68,11 +68,17 @@ public class AudioManager : MonoBehaviour
 
         menuSrc = gameObject.AddComponent<AudioSource>();
         menuSrc.loop = true; menuSrc.playOnAwake = false; menuSrc.volume = 0f;
+
         trackSrc = gameObject.AddComponent<AudioSource>();
         trackSrc.loop = false; trackSrc.playOnAwake = false; trackSrc.volume = 0f;
 
-        if (menuMusic != null) { menuSrc.clip = menuMusic; menuSrc.Play(); }
+        if (menuMusic != null)
+        {
+            menuSrc.clip = menuMusic;
+            menuSrc.Play();
+        }
     }
+
 
     void OnDestroy() { if (Instance == this) Instance = null; }
 
@@ -106,32 +112,46 @@ public class AudioManager : MonoBehaviour
         bool inGame = GameSession.IsPlaying;
         float fadeSpeed = musicVolume / Mathf.Max(0.05f, fadeTime);
 
-        if (menuMusic != null && menuSrc.clip == menuMusic)
+        if (menuMusic != null)
         {
             menuSrc.volume = Mathf.MoveTowards(menuSrc.volume, inGame ? 0f : musicVolume, fadeSpeed * dt);
-            if (!menuSrc.isPlaying) menuSrc.Play();
+            if (!inGame && !menuSrc.isPlaying) menuSrc.Play();
         }
 
         if (inGame)
         {
-            timer += dt;
-            if (timer >= trackInterval && gameTracks.Count > 0)
+            if (trackPaused)
+            {
+                trackSrc.UnPause();
+                trackPaused = false;
+            }
+
+            if (!trackSrc.isPlaying && trackIndex == 0 && gameTracks.Count > 0)
             {
                 timer = 0f;
                 PlayNextTrack();
             }
-        }
 
-        trackSrc.volume = Mathf.MoveTowards(trackSrc.volume, inGame ? musicVolume : 0f, fadeSpeed * dt);
-        if (!inGame && trackSrc.isPlaying && trackSrc.volume <= 0f) 
-        { 
-            trackSrc.Pause(); 
-            trackPaused = true; 
+            else if (!trackSrc.isPlaying && gameTracks.Count > 0)
+            {
+                timer += dt;
+                if (timer >= trackInterval)
+                {
+                    timer = 0f;
+                    PlayNextTrack();
+                }
+            }
+
+            trackSrc.volume = Mathf.MoveTowards(trackSrc.volume, musicVolume, fadeSpeed * dt);
         }
-        else if (inGame && trackPaused) 
-        { 
-            trackSrc.UnPause(); 
-            trackPaused = false; 
+        else
+        {
+            trackSrc.volume = Mathf.MoveTowards(trackSrc.volume, 0f, fadeSpeed * dt);
+            if (trackSrc.isPlaying && trackSrc.volume <= 0.001f)
+            {
+                trackSrc.Pause();
+                trackPaused = true;
+            }
         }
     }
 
