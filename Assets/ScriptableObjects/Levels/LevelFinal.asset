@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb38c186cffd7114fad3004591107316, type: 3}
   m_Name: LevelFinal
   m_EditorClassIdentifier: Assembly-CSharp::LevelSO
-  playerStartCoord: {x: 3, y: 0}
+  playerStartCoord: {x: 6, y: 5}
   tiles:
   - pillarData: {fileID: 11400000, guid: d9b0ac768c2d7bc469a59c3c287a34a2, type: 2}
     surface: 0
-    coord: {x: 6, y: 5}
+    coord: {x: 3, y: 3}
     rotation: 0
     defaultHeight: 0
     activeHeight: 50
