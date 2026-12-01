@@ -228,9 +228,11 @@ public class RoomManager : MonoBehaviour
 
         if (level.timedSequence && timed != null) timed.StartTimer(level.timeLeft);
         if (playIntro && level.introDialogue != null && NarratorManager.Singletone != null)
-            NarratorManager.Singletone.TriggerDialogue(level.introDialogue);
+            GameEvents.InvokeDialogueTriggered(level.introDialogue);
         if (TutorialManager.Singletone != null) TutorialManager.Singletone.StartFor(level, currentLevelIndex);
         GameEvents.InvokeNavMeshExpired();
+
+        VFXManager.PlayTeleportIn(playerTransform.position);
     }
 
     public void LoadNextLevel()
@@ -239,7 +241,6 @@ public class RoomManager : MonoBehaviour
         if (GameSession.IsPlaying && playerTransform != null)
         {
             AudioManager.Play(Sfx.PlayerTeleport);
-            VFXManager.PlayTeleportIn(playerTransform.position);
         }
     }
 

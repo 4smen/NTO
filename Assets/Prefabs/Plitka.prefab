@@ -213,7 +213,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 2043
+    m_Bits: 4091
 --- !u!1 &2534880615791549847
 GameObject:
   m_ObjectHideFlags: 0
@@ -385,7 +385,7 @@ MonoBehaviour:
   maxLaserDistance: 20
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 2043
+    m_Bits: 4091
   receiverFront: {fileID: 5319646298678120079}
   maxReceiveAngle: 30
   markers:

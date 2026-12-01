@@ -3256,7 +3256,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &270564520
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9156,7 +9156,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &442462418
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10716,7 +10716,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &546626859
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11116,7 +11116,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &553528036
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13598,19 +13598,19 @@ MonoBehaviour:
     pitch: {x: 1, y: 1}
   - id: 13
     clips:
-    - {fileID: 8300000, guid: ed24091ff3c95d74c81b9475ff457576, type: 3}
+    - {fileID: 8300000, guid: b1684b0bda632a140bc9c68a90f2365d, type: 3}
     volume: 0.23
-    pitch: {x: 1, y: 1}
+    pitch: {x: 0.5, y: 0.5}
   - id: 19
     clips:
-    - {fileID: 8300000, guid: ed24091ff3c95d74c81b9475ff457576, type: 3}
+    - {fileID: 8300000, guid: 6928bb63dc06d0d4fab87db35a428895, type: 3}
     volume: 0.23
-    pitch: {x: 1, y: 1}
+    pitch: {x: 1.5, y: 1.5}
   - id: 20
     clips:
-    - {fileID: 8300000, guid: ed24091ff3c95d74c81b9475ff457576, type: 3}
+    - {fileID: 8300000, guid: 6928bb63dc06d0d4fab87db35a428895, type: 3}
     volume: 0.23
-    pitch: {x: 1, y: 1}
+    pitch: {x: 0.5, y: 0.5}
   sfxVolume: 1
   poolSize: 12
   minRepeatInterval: 0.04
@@ -13618,7 +13618,7 @@ MonoBehaviour:
   gameTracks:
   - {fileID: 8300000, guid: d3a020a4f9f86aa4aacf690d8d51aa6a, type: 3}
   trackInterval: 180
-  musicVolume: 0.6
+  musicVolume: 0.1
   fadeTime: 1.5
 --- !u!82 &740422764
 AudioSource:
@@ -14411,7 +14411,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &785767605
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15205,7 +15205,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &850386217
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15848,7 +15848,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &885206845
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16915,7 +16915,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &951746739
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20456,7 +20456,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &1193192400
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21206,7 +21206,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &1218617061
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21744,7 +21744,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &1252435282
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27999,7 +27999,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &1602669236
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -32050,7 +32050,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomManager
   levels:
   - {fileID: 11400000, guid: dde2a7586d58c7b4b88772c857495bbb, type: 2}
-  - {fileID: 11400000, guid: a17a1a2b303c9df4d99777caa3bd8224, type: 2}
+  - {fileID: 11400000, guid: 07263670553d4ae40b2d702cbb7a6709, type: 2}
   - {fileID: 11400000, guid: 708db1e5f9111c646978186377b24ee6, type: 2}
   - {fileID: 11400000, guid: 888063d36491b7c499057813a20d8f4f, type: 2}
   - {fileID: 11400000, guid: 31a086ca8c73fb047bc51b916dddd7e5, type: 2}
@@ -36746,7 +36746,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!65 &7851955375231388992
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -36785,7 +36785,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 4091
 --- !u!33 &7960769798484602841
 MeshFilter:
   m_ObjectHideFlags: 0
