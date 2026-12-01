@@ -23,7 +23,7 @@ public struct TileConfig
     public string storyTriggerId;
     public DialogueSequenceSO dialogSequence;
     public AccessorySO accessory;
-    public UpgradeSO upgrade;
+    //public UpgradeSO upgrade;
 }
 
 [Serializable]
@@ -53,6 +53,7 @@ public class StoryTriggerEvent
 {
     public string triggerId;
     public bool oneTimeOnly = true;
+    public bool startTimer = false;
     public List<StoryTileModification> modifications = new List<StoryTileModification>();
 }
 

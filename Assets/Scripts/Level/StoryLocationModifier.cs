@@ -19,7 +19,6 @@ public class StoryLocationModifier : MonoBehaviour
     [Serializable]
     public class StoryEventReaction
     {
-        [Tooltip("ID триггера (например: 'bridge_appear' или 'wall_open')")]
         public string triggerId;
         public bool oneTimeOnly = true;
         public List<TileModification> modifications = new List<TileModification>();
@@ -45,6 +44,7 @@ public class StoryLocationModifier : MonoBehaviour
         {
             if (reaction.triggerId != id) continue;
             if (reaction.oneTimeOnly && reaction.triggered) continue;
+            //if (reaction.startTimer) RoomManager.Singletone.GetComponent<TimedSequence>().StartTimer(RoomManager.Singletone.CurrentLevel.timeLeft);
 
             reaction.triggered = true;
             foreach (var mod in reaction.modifications)

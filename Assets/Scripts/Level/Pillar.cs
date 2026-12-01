@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.VFX;
 
-public enum PillarType { None, Target, Elevator, Controller, Button, LaserReceiver, LaserSender, Accessory, Lever, Upgrade }
+public enum PillarType { None, Target, Elevator, Controller, Button, LaserReceiver, LaserSender, Accessory, Lever }
 
 struct Source
 {
@@ -107,12 +107,11 @@ public class Pillar : MonoBehaviour
         public int inactiveHeight, activeHeight, rotation;
         public DialogueSequenceSO dialogue;
         public AccessorySO accessory;
-        public UpgradeSO upgrade;
         public string pickupKey, storyTrigger;
 
         public bool SameAs(ConfigSnapshot o) =>
             o != null && data == o.data && inactiveHeight == o.inactiveHeight && activeHeight == o.activeHeight
-            && rotation == o.rotation && dialogue == o.dialogue && accessory == o.accessory && upgrade == o.upgrade
+            && rotation == o.rotation && dialogue == o.dialogue && accessory == o.accessory
             && pickupKey == o.pickupKey && storyTrigger == o.storyTrigger;
     }
 
@@ -124,7 +123,6 @@ public class Pillar : MonoBehaviour
         rotation = configuredRotation,
         dialogue = dialogueSequenceSO,
         accessory = tileAccessory,
-        upgrade = tileUpgrade,
         pickupKey = upgradeKey,
         storyTrigger = storyTriggerId
     };
@@ -175,9 +173,9 @@ public class Pillar : MonoBehaviour
             case PillarType.Accessory:
                 CollectAccessory();
                 break;
-            case PillarType.Upgrade:
-                CollectUpgrade();
-                break;
+            //case PillarType.Upgrade:
+            //    CollectUpgrade();
+            //    break;
             case PillarType.Lever:
                 if (weightCount == 1)
                 {
@@ -205,7 +203,7 @@ public class Pillar : MonoBehaviour
     public void Highlight(bool state)
     {
         bool alwaysOn = currentType == PillarType.Target
-                        || ((currentType == PillarType.Accessory || currentType == PillarType.Upgrade) && pickupAvailable);
+                        || ((currentType == PillarType.Accessory) && pickupAvailable);
         bool finalState = alwaysOn ? true : state;
 
         if (isHighlighted == finalState) return;
@@ -264,7 +262,7 @@ public class Pillar : MonoBehaviour
 
     public void ConfigureForLevel(PillarSO data, int baseHeight, int targetActiveHeight, int rotation = 0,
         bool startActive = false, DialogueSequenceSO dialogueSequence = null,
-        AccessorySO accessory = null, UpgradeSO upgrade = null, string pickupKey = null, string storyTrigger = null,
+        AccessorySO accessory = null, string pickupKey = null, string storyTrigger = null,
         bool keepOccupancy = false)
     {
         if (data == null)
@@ -290,7 +288,7 @@ public class Pillar : MonoBehaviour
         configuredRotation = rotation;
         ForceHighlightOff();
         ResetLeverCap();
-        SetupPickup(data.type, accessory, upgrade, pickupKey);
+        SetupPickup(data.type, accessory, pickupKey);
 
         if (assetChanged)
         {
@@ -550,10 +548,10 @@ public class Pillar : MonoBehaviour
 
     #region Pickups
 
-    void SetupPickup(PillarType newType, AccessorySO accessory, UpgradeSO upgrade, string key)
+    void SetupPickup(PillarType newType, AccessorySO accessory, string key)
     {
         tileAccessory = newType == PillarType.Accessory ? accessory : null;
-        tileUpgrade = newType == PillarType.Upgrade ? upgrade : null;
+        //tileUpgrade = newType == PillarType.Upgrade ? upgrade : null;
         upgradeKey = key;
         pickupTaken = false;
 
@@ -568,11 +566,11 @@ public class Pillar : MonoBehaviour
             pickupAvailable = true;
             prefab = tileAccessory.pickupPrefab != null ? tileAccessory.pickupPrefab : tileAccessory.prefab;
         }
-        else if (tileUpgrade != null && !GameSession.IsPickupCollected(upgradeKey))
-        {
-            pickupAvailable = true;
-            prefab = tileUpgrade.pickupPrefab;
-        }
+        //else if (tileUpgrade != null && !GameSession.IsPickupCollected(upgradeKey))
+        //{
+        //    pickupAvailable = true;
+        //    prefab = tileUpgrade.pickupPrefab;
+        //}
 
         if (pickupAvailable && prefab != null)
         {
@@ -609,23 +607,23 @@ public class Pillar : MonoBehaviour
             GameEvents.InvokeDialogueTriggered(tileAccessory.pickupComment);
     }
 
-    void CollectUpgrade()
-    {
-        if (tileUpgrade == null || pickupTaken || GameSession.IsPickupCollected(upgradeKey)) return;
+    //void CollectUpgrade()
+    //{
+    //    if (tileUpgrade == null || pickupTaken || GameSession.IsPickupCollected(upgradeKey)) return;
 
-        pickupTaken = true;
-        GameSession.MarkPickupCollected(upgradeKey);
-        tileUpgrade.Apply();
+    //    pickupTaken = true;
+    //    GameSession.MarkPickupCollected(upgradeKey);
+    //    tileUpgrade.Apply();
 
-        pickupAvailable = false;
-        ClearPickupDisplay();
-        Highlight(false);
-        AudioManager.Play(Sfx.UpgradePickup);
-        VFXManager.PlayPickup(effectsOrigin.position);
+    //    pickupAvailable = false;
+    //    ClearPickupDisplay();
+    //    Highlight(false);
+    //    AudioManager.Play(Sfx.UpgradePickup);
+    //    VFXManager.PlayPickup(effectsOrigin.position);
 
-        if (tileUpgrade.pickupComment != null && NarratorManager.Singletone != null)
-            GameEvents.InvokeDialogueTriggered(tileUpgrade.pickupComment);
-    }
+    //    if (tileUpgrade.pickupComment != null && NarratorManager.Singletone != null)
+    //        GameEvents.InvokeDialogueTriggered(tileUpgrade.pickupComment);
+    //}
 
     #endregion
 
@@ -684,7 +682,7 @@ public class Pillar : MonoBehaviour
         if (config != null && config.data != null && !config.SameAs(CurrentConfig))
         {
             ConfigureForLevel(config.data, config.inactiveHeight, config.activeHeight, config.rotation, wasActive,
-                config.dialogue, config.accessory, config.upgrade, config.pickupKey, config.storyTrigger,
+                config.dialogue, config.accessory, config.pickupKey, config.storyTrigger,
                 keepOccupancy: true);
             reconfigured = true;
         }

@@ -156,11 +156,12 @@ public class RoomManager : MonoBehaviour
                 tileCfg.startActive,
                 tileCfg.dialogSequence,
                 tileCfg.accessory,
-                tileCfg.upgrade,
                 $"{index}:{tileCfg.surface}:{tileCfg.coord.x},{tileCfg.coord.y}",
                 tileCfg.storyTriggerId
             );
         }
+
+        //tileCfg.upgrade
 
         foreach (var kvp in grid)
         {
@@ -303,6 +304,7 @@ public class RoomManager : MonoBehaviour
                 if (firedStoryTriggers.Contains(fireKey)) continue;
                 firedStoryTriggers.Add(fireKey);
             }
+            if (ev.startTimer && timed != null) timed.StartTimer(level.timeLeft);
 
             foreach (var mod in ev.modifications)
             {
@@ -318,7 +320,6 @@ public class RoomManager : MonoBehaviour
                     mod.startActive,
                     cur.dialogue,
                     cur.accessory,
-                    cur.upgrade,
                     cur.pickupKey,
                     cur.storyTrigger,
                     keepOccupancy: true
@@ -337,8 +338,9 @@ public class RoomManager : MonoBehaviour
         levelCompleting = true;
 
         LevelSO level = CurrentLevel;
-        //bool firstTime = !GameSession.IsCompleted(currentLevelIndex);
+        bool firstTime = !GameSession.IsCompleted(currentLevelIndex);
         GameSession.MarkCompleted(currentLevelIndex);
+        if (firstTime) GameSession.AddRewindUpgrade();
 
         AudioManager.Play(Sfx.LevelComplete);
         if (level != null && level.outroDialogue != null && NarratorManager.Singletone != null)

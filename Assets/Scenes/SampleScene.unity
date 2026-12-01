@@ -29674,7 +29674,7 @@ MonoBehaviour:
   westWallContainer: {fileID: 9002123}
   pillarNone: {fileID: 11400000, guid: 9bc3ffa6cc6824e468a00a638770ffbe, type: 2}
   deathFlash: {r: 1, g: 1, b: 1, a: 0.68235296}
-  fadeColor: {r: 0, g: 0, b: 0, a: 1}
+  fadeColor: {r: 0.84313726, g: 0.85490197, b: 1, a: 1}
   deathDelay: 0.9
   fadeInDelay: 0.9
   fadeOutDelay: 0.9
@@ -30180,7 +30180,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b5aacff92591c0d4ca06c9c5f4797d54, type: 2}
   accPanel: {fileID: 2103009601}
   accContainer: {fileID: 480050747}
-  accButtonPrefab: {fileID: 6241175025071663023, guid: 253691c884f9fff448201142bdc8d0ae, type: 3}
+  accButtonPrefab: {fileID: 4555189820603042196, guid: 253691c884f9fff448201142bdc8d0ae, type: 3}
   descWindow: {fileID: 144937974}
   descTitle: {fileID: 1184112423}
   descText: {fileID: 264189543}
