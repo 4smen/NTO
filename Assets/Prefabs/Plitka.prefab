@@ -213,7 +213,7 @@ MonoBehaviour:
   maxLaserDistance: 100
   laserHitLayers:
     serializedVersion: 2
-    m_Bits: 4031
+    m_Bits: 2043
 --- !u!1 &2534880615791549847
 GameObject:
   m_ObjectHideFlags: 0
@@ -407,6 +407,7 @@ MonoBehaviour:
   isHighlighted: 0
   currentHeightCells: 0
   elevatorAtTop: 0
+  resyncControllersAfterRewind: 0
 --- !u!114 &6396350002420830862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,6 +420,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a06012848c595b40b8b496d654641a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RewindablePillar
+  excludedTypes: 
+  ghostLift: 0.25
 --- !u!114 &6010538618888511055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -535,7 +538,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8544578899171509972}
   - component: {fileID: 4877995203785975440}
-  m_Layer: 6
+  m_Layer: 2
   m_Name: Trigger
   m_TagString: PillarTrigger
   m_Icon: {fileID: 0}
